@@ -1,19 +1,30 @@
 #!/usr/bin/env bash
 # Carga repetible, ordenada y todo-o-nada de la base de Gestión Deportiva.
-# Uso:   PGHOST=localhost PGPORT=5432 PGDATABASE=practica4 PGUSER=app_deportes PGPASSWORD=... ./poblar/poblar.sh
-# Sin credenciales dentro del script: la conexión sale de las variables de entorno.
+# Uso: PGDATABASE=practica4_5 PGUSER=postgres ./poblar/poblar.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
-: "${PGDATABASE:?Defina PGDATABASE}" "${PGUSER:?Defina PGUSER (use el rol de la aplicación)}"
+
+: "${PGDATABASE:?Defina PGDATABASE}" "${PGUSER:?Defina PGUSER}"
+CONTAINER="${PGCONTAINER:-BD-practica1}"
+
 [ -f datos/estudiante.csv ] || python3 poblar/generar_datos.py
-inicio=$(date +%s.%N)
-if ! psql -X -q -1 -v ON_ERROR_STOP=1 -f poblar/carga.sql 2>&1; then
+
+inicio=$(python3 -c 'import time; print(time.time())')
+
+# Copiar datos y script al contenedor para que \copy los encuentre
+docker cp datos "$CONTAINER":/tmp/datos
+docker cp poblar/carga.sql "$CONTAINER":/tmp/carga.sql
+
+if ! docker exec -w /tmp -i "$CONTAINER" psql -U "$PGUSER" -d "$PGDATABASE" -X -q -1 -v ON_ERROR_STOP=1 -f carga.sql 2>&1; then
     echo "ERROR: la carga se revirtió completa (todo o nada). Revise el renglón indicado arriba." >&2
     exit 1
 fi
-printf 'Carga completada en %.2f s\n' "$(echo "$(date +%s.%N) - $inicio" | bc)"
+
+fin=$(python3 -c 'import time; print(time.time())')
+python3 -c "print(f'Carga completada en {$fin - $inicio:.2f} s')"
+
 echo "--- Renglones por tabla ---"
-psql -X -At -F ' | ' -c "
+docker exec -i "$CONTAINER" psql -U "$PGUSER" -d "$PGDATABASE" -X -At -F ' | ' -c "
 SELECT 'deporte', count(*) FROM deporte UNION ALL SELECT 'personal_deportivo', count(*) FROM personal_deportivo
 UNION ALL SELECT 'entrenador', count(*) FROM entrenador UNION ALL SELECT 'gestor_deportivo', count(*) FROM gestor_deportivo
 UNION ALL SELECT 'estudiante_telefono_emergencia', count(*) FROM estudiante_telefono_emergencia UNION ALL SELECT 'seleccion', count(*) FROM seleccion

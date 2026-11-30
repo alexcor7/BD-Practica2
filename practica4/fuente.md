@@ -61,3 +61,17 @@ No aplica a datos reales. Lo que sí se hizo:
 | Renglones rechazados por las restricciones | **Ninguno** en la carga final: 0 rechazados en las 13 tablas. Para probar el comportamiento ante un renglón inválido se hizo la prueba de `evidencias/02-carga-todo-o-nada.txt`, con un promedio de 11.50 inyectado a propósito: el gestor lo rechazó y la carga se revirtió completa |
 
 Como los errores en datos reales casi siempre son del dato y no de la restricción, la regla que se siguió es: el dato se corrige antes de cargar; la restricción solo se cambia (con una migración numerada) si la regla del dominio resulta mal planteada.
+
+## Poblado de la base de datos
+
+La base de datos se puebla en un solo paso mediante el script `poblar/poblar.sh`, el cual genera los datos sintéticos (si no existen), los transfiere al contenedor Docker y ejecuta la carga masiva transaccional (`carga.sql`).
+
+### Requisitos
+* Contenedor de PostgreSQL en ejecución (por defecto `BD-practica1`).
+* Python 3 y terminal Bash (Git Bash en Windows, o terminal nativa en Linux/macOS).
+
+### Comando de ejecución
+Desde la carpeta `practica4/`, ejecutar:
+
+```bash
+PGDATABASE=practica4_5 PGUSER=postgres ./poblar/poblar.sh
