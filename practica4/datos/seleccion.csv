@@ -1,0 +1,15 @@
+id_seleccion,nombre,rama,estado,id_deporte,id_entrenador
+1,Futbol soccer varonil,varonil,activa,1,1
+2,Futbol soccer femenil,femenil,activa,1,2
+3,Basquetbol varonil,varonil,activa,2,3
+4,Basquetbol femenil,femenil,activa,2,4
+5,Voleibol varonil,varonil,activa,3,5
+6,Voleibol femenil,femenil,activa,3,6
+7,Natacion varonil,varonil,activa,4,7
+8,Natacion femenil,femenil,activa,4,8
+9,Atletismo varonil,varonil,inactiva,5,9
+10,Atletismo femenil,femenil,activa,5,10
+11,Beisbol varonil,varonil,activa,6,11
+12,Beisbol femenil,femenil,activa,6,12
+13,Tae kwon do varonil,varonil,activa,7,13
+14,Tae kwon do femenil,femenil,activa,7,14

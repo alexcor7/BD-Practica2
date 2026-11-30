@@ -1,0 +1,601 @@
+id_solicitud,boleta,id_seleccion,num_actividad,fecha_solicitud,motivo,estado,fecha_respuesta
+1,2023630831,13,17,2026-12-02,Competencia interpolitecnica,autorizada,2026-12-02
+2,2024630790,12,1,2026-08-03,Concentracion de la seleccion,autorizada,2026-08-04
+3,2023630298,10,6,2026-09-24,Viaje a competencia,pendiente,
+4,2022630988,12,3,2026-08-12,Concentracion de la seleccion,autorizada,2026-08-14
+5,2023630511,5,18,2026-12-09,Torneo estatal,autorizada,2026-12-09
+6,2022630769,9,1,2026-08-01,Entrenamiento en horario de clase,pendiente,
+7,2025630539,14,10,2026-09-20,Viaje a competencia,autorizada,2026-09-22
+8,2022630643,7,4,2026-08-25,Torneo estatal,autorizada,2026-08-28
+9,2022630245,3,16,2026-12-17,Examen medico deportivo,pendiente,
+10,2022630605,3,10,2026-10-21,Entrenamiento en horario de clase,rechazada,2026-10-22
+11,2023630820,11,11,2026-11-04,Viaje a competencia,pendiente,
+12,2024630080,1,8,2026-10-20,Viaje a competencia,autorizada,2026-10-23
+13,2022630204,14,2,2026-08-05,Torneo estatal,rechazada,2026-08-05
+14,2024630832,5,16,2026-11-29,Viaje a competencia,autorizada,2026-11-29
+15,2025630973,7,10,2026-10-11,Concentracion de la seleccion,autorizada,2026-10-14
+16,2025630071,12,4,2026-08-14,Torneo estatal,rechazada,2026-08-17
+17,2022630483,12,6,2026-08-25,Viaje a competencia,pendiente,
+18,2025630852,12,12,2026-09-21,Entrenamiento en horario de clase,autorizada,2026-09-24
+19,2022630979,12,9,2026-09-05,Torneo estatal,autorizada,2026-09-07
+20,2023630790,9,4,2026-08-25,Partido oficial,autorizada,2026-08-27
+21,2025630485,2,9,2026-10-20,Concentracion de la seleccion,autorizada,2026-10-22
+22,2023630023,14,2,2026-08-02,Competencia interpolitecnica,pendiente,
+23,2023630265,10,11,2026-10-20,Examen medico deportivo,rechazada,2026-10-23
+24,2022630836,4,7,2026-09-14,Viaje a competencia,pendiente,
+25,2024630038,14,6,2026-08-27,Competencia interpolitecnica,autorizada,2026-08-30
+26,2025630796,5,2,2026-08-04,Concentracion de la seleccion,autorizada,2026-08-05
+27,2022630782,13,18,2026-12-20,Concentracion de la seleccion,rechazada,2026-12-20
+28,2022630936,8,7,2026-08-21,Examen medico deportivo,autorizada,2026-08-23
+29,2022630239,8,14,2026-10-10,Entrenamiento en horario de clase,autorizada,2026-10-13
+30,2024630567,8,10,2026-09-12,Examen medico deportivo,pendiente,
+31,2024630839,12,1,2026-07-30,Examen medico deportivo,autorizada,2026-07-30
+32,2022630151,9,11,2026-10-19,Viaje a competencia,pendiente,
+33,2024630103,13,12,2026-10-25,Concentracion de la seleccion,rechazada,2026-10-26
+34,2023630790,9,18,2026-12-18,Partido oficial,pendiente,
+35,2025630369,7,7,2026-09-09,Torneo estatal,autorizada,2026-09-12
+36,2022630270,2,11,2026-11-05,Partido oficial,autorizada,2026-11-08
+37,2025630177,2,1,2026-08-06,Concentracion de la seleccion,pendiente,
+38,2025630331,10,9,2026-10-16,Examen medico deportivo,pendiente,
+39,2022630878,4,2,2026-08-09,Examen medico deportivo,autorizada,2026-08-11
+40,2023630298,10,8,2026-10-02,Torneo estatal,autorizada,2026-10-03
+41,2024630395,6,11,2026-11-25,Competencia interpolitecnica,autorizada,2026-11-25
+42,2025630970,6,2,2026-08-22,Viaje a competencia,pendiente,
+43,2025630796,5,12,2026-10-15,Examen medico deportivo,autorizada,2026-10-15
+44,2022630178,1,7,2026-09-25,Torneo estatal,autorizada,2026-09-27
+45,2025630284,8,18,2026-12-19,Torneo estatal,pendiente,
+46,2022630825,6,2,2026-08-22,Concentracion de la seleccion,autorizada,2026-08-24
+47,2022630962,4,5,2026-08-28,Examen medico deportivo,pendiente,
+48,2024630303,3,9,2026-10-10,Partido oficial,pendiente,
+49,2022630245,3,6,2026-09-26,Torneo estatal,pendiente,
+50,2024630567,8,12,2026-09-24,Partido oficial,pendiente,
+51,2022630239,8,16,2026-11-26,Entrenamiento en horario de clase,autorizada,2026-11-26
+52,2024630636,10,6,2026-09-20,Examen medico deportivo,autorizada,2026-09-21
+53,2024630347,3,18,2026-12-26,Examen medico deportivo,autorizada,2026-12-26
+54,2025630371,6,5,2026-09-26,Examen medico deportivo,autorizada,2026-09-28
+55,2025630066,5,10,2026-10-06,Examen medico deportivo,pendiente,
+56,2022630977,4,18,2026-12-12,Competencia interpolitecnica,pendiente,
+57,2024630080,1,1,2026-07-31,Concentracion de la seleccion,autorizada,2026-08-01
+58,2025630091,13,3,2026-08-16,Torneo estatal,autorizada,2026-08-19
+59,2024630472,5,6,2026-09-10,Partido oficial,pendiente,
+60,2025630255,2,8,2026-10-08,Partido oficial,rechazada,2026-10-10
+61,2022630676,8,15,2026-11-21,Concentracion de la seleccion,autorizada,2026-11-21
+62,2024630890,1,5,2026-09-13,Viaje a competencia,autorizada,2026-09-14
+63,2022630395,4,9,2026-09-24,Torneo estatal,rechazada,2026-09-27
+64,2023630272,3,13,2026-10-30,Torneo estatal,autorizada,2026-10-31
+65,2023630821,7,9,2026-10-04,Partido oficial,autorizada,2026-10-06
+66,2024630636,10,13,2026-10-24,Viaje a competencia,autorizada,2026-10-26
+67,2023630110,4,9,2026-09-25,Viaje a competencia,rechazada,2026-09-26
+68,2022630644,12,14,2026-09-22,Torneo estatal,autorizada,2026-09-24
+69,2023630865,5,11,2026-10-07,Concentracion de la seleccion,autorizada,2026-10-09
+70,2025630539,14,15,2026-12-12,Concentracion de la seleccion,rechazada,2026-12-12
+71,2025630674,10,9,2026-10-21,Examen medico deportivo,autorizada,2026-10-24
+72,2023630475,13,2,2026-08-15,Partido oficial,rechazada,2026-08-18
+73,2023630677,14,10,2026-09-26,Competencia interpolitecnica,autorizada,2026-09-29
+74,2022630126,11,4,2026-09-12,Torneo estatal,autorizada,2026-09-14
+75,2024630439,3,18,2026-12-26,Concentracion de la seleccion,pendiente,
+76,2023630565,8,8,2026-09-12,Entrenamiento en horario de clase,pendiente,
+77,2024630816,14,14,2026-12-07,Torneo estatal,autorizada,2026-12-07
+78,2023630257,4,15,2026-11-04,Partido oficial,autorizada,2026-11-07
+79,2022630906,10,3,2026-08-27,Torneo estatal,rechazada,2026-08-29
+80,2023630757,6,14,2026-12-01,Entrenamiento en horario de clase,rechazada,2026-12-01
+81,2024630148,9,8,2026-09-21,Competencia interpolitecnica,autorizada,2026-09-22
+82,2023630629,1,12,2026-11-18,Competencia interpolitecnica,pendiente,
+83,2023630257,4,6,2026-09-06,Concentracion de la seleccion,autorizada,2026-09-07
+84,2025630485,2,4,2026-09-13,Entrenamiento en horario de clase,autorizada,2026-09-15
+85,2024630347,3,6,2026-09-25,Concentracion de la seleccion,autorizada,2026-09-28
+86,2023630236,1,2,2026-08-18,Examen medico deportivo,autorizada,2026-08-19
+87,2023630821,7,12,2026-11-13,Viaje a competencia,pendiente,
+88,2022630358,6,6,2026-10-19,Concentracion de la seleccion,autorizada,2026-10-19
+89,2024630290,8,3,2026-08-03,Examen medico deportivo,autorizada,2026-08-06
+90,2025630196,8,6,2026-08-18,Viaje a competencia,autorizada,2026-08-21
+91,2023630998,11,6,2026-09-22,Competencia interpolitecnica,autorizada,2026-09-24
+92,2022630189,10,8,2026-10-01,Entrenamiento en horario de clase,pendiente,
+93,2025630318,14,16,2026-12-18,Concentracion de la seleccion,autorizada,2026-12-18
+94,2024630118,3,3,2026-08-13,Partido oficial,autorizada,2026-08-15
+95,2025630360,5,8,2026-09-26,Entrenamiento en horario de clase,autorizada,2026-09-29
+96,2024630866,8,10,2026-09-09,Concentracion de la seleccion,autorizada,2026-09-12
+97,2025630707,14,12,2026-10-24,Competencia interpolitecnica,autorizada,2026-10-27
+98,2025630741,10,3,2026-08-21,Torneo estatal,pendiente,
+99,2022630212,5,7,2026-09-21,Concentracion de la seleccion,pendiente,
+100,2025630594,13,11,2026-10-21,Viaje a competencia,autorizada,2026-10-24
+101,2024630193,11,9,2026-10-20,Concentracion de la seleccion,pendiente,
+102,2022630979,12,2,2026-08-10,Concentracion de la seleccion,autorizada,2026-08-11
+103,2022630020,12,18,2026-12-15,Viaje a competencia,rechazada,2026-12-15
+104,2024630439,3,8,2026-10-03,Partido oficial,autorizada,2026-10-06
+105,2024630523,13,1,2026-08-09,Torneo estatal,autorizada,2026-08-12
+106,2023630120,8,1,2026-07-27,Examen medico deportivo,autorizada,2026-07-27
+107,2025630588,8,6,2026-08-20,Entrenamiento en horario de clase,autorizada,2026-08-23
+108,2023630123,4,13,2026-10-28,Viaje a competencia,pendiente,
+109,2023630671,11,5,2026-09-12,Concentracion de la seleccion,autorizada,2026-09-13
+110,2023630397,9,10,2026-10-03,Competencia interpolitecnica,autorizada,2026-10-06
+111,2023630142,12,5,2026-08-24,Competencia interpolitecnica,autorizada,2026-08-25
+112,2022630746,9,14,2026-11-20,Entrenamiento en horario de clase,autorizada,2026-11-20
+113,2022630837,9,12,2026-11-09,Viaje a competencia,autorizada,2026-11-11
+114,2023630397,9,14,2026-11-22,Viaje a competencia,autorizada,2026-11-22
+115,2023630475,13,1,2026-08-09,Competencia interpolitecnica,autorizada,2026-08-11
+116,2023630613,13,8,2026-09-29,Viaje a competencia,autorizada,2026-10-02
+117,2022630358,6,3,2026-09-09,Entrenamiento en horario de clase,autorizada,2026-09-10
+118,2022630483,12,14,2026-09-27,Partido oficial,autorizada,2026-09-29
+119,2025630462,2,1,2026-08-09,Torneo estatal,autorizada,2026-08-10
+120,2024630349,9,4,2026-08-25,Partido oficial,pendiente,
+121,2023630629,1,16,2026-12-01,Torneo estatal,pendiente,
+122,2024630322,1,18,2026-12-13,Partido oficial,autorizada,2026-12-13
+123,2025630970,6,18,2026-12-12,Competencia interpolitecnica,rechazada,2026-12-12
+124,2023630120,8,18,2026-12-13,Torneo estatal,rechazada,2026-12-13
+125,2023630971,6,9,2026-11-08,Concentracion de la seleccion,autorizada,2026-11-10
+126,2023630757,6,1,2026-08-11,Viaje a competencia,autorizada,2026-08-14
+127,2023630293,10,5,2026-09-18,Partido oficial,autorizada,2026-09-20
+128,2024630248,14,6,2026-09-05,Concentracion de la seleccion,autorizada,2026-09-08
+129,2023630820,11,1,2026-08-10,Concentracion de la seleccion,autorizada,2026-08-12
+130,2025630709,11,2,2026-08-17,Examen medico deportivo,rechazada,2026-08-17
+131,2024630894,11,15,2026-11-30,Partido oficial,autorizada,2026-11-30
+132,2025630037,14,16,2026-12-13,Entrenamiento en horario de clase,autorizada,2026-12-13
+133,2025630095,14,8,2026-09-13,Viaje a competencia,rechazada,2026-09-16
+134,2023630397,9,15,2026-11-28,Entrenamiento en horario de clase,rechazada,2026-11-28
+135,2025630460,8,18,2026-12-19,Torneo estatal,rechazada,2026-12-19
+136,2023630621,8,11,2026-09-14,Entrenamiento en horario de clase,autorizada,2026-09-14
+137,2022630062,12,17,2026-10-28,Examen medico deportivo,pendiente,
+138,2023630779,11,8,2026-10-23,Examen medico deportivo,autorizada,2026-10-25
+139,2024630936,3,6,2026-09-19,Partido oficial,pendiente,
+140,2023630621,8,15,2026-11-28,Entrenamiento en horario de clase,autorizada,2026-11-28
+141,2022630290,5,4,2026-08-09,Entrenamiento en horario de clase,rechazada,2026-08-10
+142,2025630043,4,3,2026-08-19,Viaje a competencia,rechazada,2026-08-22
+143,2024630262,9,7,2026-09-17,Partido oficial,autorizada,2026-09-20
+144,2024630322,1,3,2026-08-23,Entrenamiento en horario de clase,autorizada,2026-08-25
+145,2025630502,4,7,2026-09-11,Examen medico deportivo,autorizada,2026-09-13
+146,2023630794,3,12,2026-10-29,Torneo estatal,autorizada,2026-11-01
+147,2024630615,10,3,2026-08-27,Viaje a competencia,rechazada,2026-08-27
+148,2025630853,14,5,2026-09-02,Concentracion de la seleccion,pendiente,
+149,2025630636,8,14,2026-10-09,Examen medico deportivo,rechazada,2026-10-12
+150,2023630397,9,7,2026-09-13,Examen medico deportivo,rechazada,2026-09-14
+151,2023630790,9,3,2026-08-18,Examen medico deportivo,autorizada,2026-08-18
+152,2022630520,8,2,2026-07-30,Examen medico deportivo,autorizada,2026-08-02
+153,2025630604,2,17,2026-11-30,Torneo estatal,autorizada,2026-11-30
+154,2024630293,10,15,2026-11-26,Concentracion de la seleccion,rechazada,2026-11-26
+155,2023630428,10,3,2026-08-21,Torneo estatal,rechazada,2026-08-24
+156,2025630636,8,15,2026-11-23,Viaje a competencia,autorizada,2026-11-23
+157,2024630746,5,16,2026-12-03,Viaje a competencia,rechazada,2026-12-03
+158,2024630193,11,14,2026-12-01,Entrenamiento en horario de clase,rechazada,2026-12-01
+159,2023630565,8,13,2026-10-06,Torneo estatal,pendiente,
+160,2022630370,14,14,2026-12-05,Entrenamiento en horario de clase,pendiente,
+161,2023630064,14,5,2026-08-30,Viaje a competencia,autorizada,2026-09-01
+162,2024630100,9,5,2026-09-04,Concentracion de la seleccion,autorizada,2026-09-04
+163,2023630881,8,14,2026-10-10,Competencia interpolitecnica,pendiente,
+164,2023630506,1,12,2026-11-17,Partido oficial,autorizada,2026-11-17
+165,2022630095,8,7,2026-08-27,Entrenamiento en horario de clase,pendiente,
+166,2022630352,7,2,2026-08-14,Concentracion de la seleccion,autorizada,2026-08-16
+167,2022630483,12,12,2026-09-24,Concentracion de la seleccion,pendiente,
+168,2023630914,12,3,2026-08-15,Concentracion de la seleccion,rechazada,2026-08-17
+169,2023630998,11,3,2026-08-25,Competencia interpolitecnica,autorizada,2026-08-27
+170,2023630090,1,1,2026-08-05,Torneo estatal,pendiente,
+171,2024630859,1,10,2026-11-06,Examen medico deportivo,autorizada,2026-11-08
+172,2022630525,3,16,2026-12-12,Examen medico deportivo,pendiente,
+173,2023630090,1,12,2026-11-10,Partido oficial,autorizada,2026-11-13
+174,2025630660,12,18,2026-12-16,Viaje a competencia,autorizada,2026-12-16
+175,2023630865,5,4,2026-08-07,Viaje a competencia,pendiente,
+176,2023630801,11,4,2026-09-08,Partido oficial,pendiente,
+177,2022630673,4,6,2026-09-10,Competencia interpolitecnica,autorizada,2026-09-13
+178,2025630799,11,18,2026-12-17,Concentracion de la seleccion,autorizada,2026-12-17
+179,2023630511,5,1,2026-07-28,Examen medico deportivo,rechazada,2026-07-29
+180,2022630884,9,5,2026-09-05,Torneo estatal,pendiente,
+181,2024630076,7,12,2026-11-09,Torneo estatal,autorizada,2026-11-12
+182,2025630999,1,4,2026-09-05,Viaje a competencia,autorizada,2026-09-08
+183,2022630270,2,9,2026-10-21,Viaje a competencia,pendiente,
+184,2022630259,4,14,2026-10-25,Competencia interpolitecnica,pendiente,
+185,2022630368,3,17,2026-12-22,Concentracion de la seleccion,autorizada,2026-12-22
+186,2023630835,11,16,2026-12-06,Concentracion de la seleccion,autorizada,2026-12-06
+187,2023630428,10,4,2026-09-15,Examen medico deportivo,rechazada,2026-09-17
+188,2023630475,13,8,2026-09-30,Concentracion de la seleccion,pendiente,
+189,2023630907,7,2,2026-08-14,Entrenamiento en horario de clase,autorizada,2026-08-17
+190,2022630988,12,4,2026-08-16,Torneo estatal,rechazada,2026-08-17
+191,2022630676,8,17,2026-11-28,Torneo estatal,autorizada,2026-11-28
+192,2024630039,1,17,2026-12-03,Competencia interpolitecnica,autorizada,2026-12-03
+193,2023630625,13,13,2026-11-08,Entrenamiento en horario de clase,autorizada,2026-11-11
+194,2023630771,13,13,2026-11-12,Concentracion de la seleccion,rechazada,2026-11-15
+195,2025630360,5,1,2026-07-28,Viaje a competencia,rechazada,2026-07-31
+196,2025630879,12,1,2026-07-31,Viaje a competencia,pendiente,
+197,2024630262,9,14,2026-11-21,Concentracion de la seleccion,autorizada,2026-11-21
+198,2024630652,13,2,2026-08-16,Concentracion de la seleccion,autorizada,2026-08-19
+199,2025630915,6,2,2026-08-27,Concentracion de la seleccion,autorizada,2026-08-29
+200,2025630080,11,8,2026-10-23,Torneo estatal,pendiente,
+201,2023630256,2,3,2026-08-18,Concentracion de la seleccion,autorizada,2026-08-20
+202,2024630080,1,18,2026-12-14,Viaje a competencia,autorizada,2026-12-14
+203,2024630653,8,7,2026-08-26,Examen medico deportivo,autorizada,2026-08-26
+204,2022630946,9,1,2026-08-05,Concentracion de la seleccion,autorizada,2026-08-08
+205,2024630439,3,4,2026-09-02,Entrenamiento en horario de clase,autorizada,2026-09-05
+206,2023630506,1,18,2026-12-11,Partido oficial,pendiente,
+207,2024630303,3,3,2026-08-08,Competencia interpolitecnica,autorizada,2026-08-11
+208,2022630087,14,16,2026-12-21,Examen medico deportivo,autorizada,2026-12-21
+209,2022630096,9,15,2026-12-04,Concentracion de la seleccion,autorizada,2026-12-04
+210,2022630219,3,6,2026-09-25,Viaje a competencia,autorizada,2026-09-27
+211,2023630175,14,13,2026-11-11,Concentracion de la seleccion,pendiente,
+212,2025630284,8,17,2026-12-01,Competencia interpolitecnica,rechazada,2026-12-01
+213,2022630173,10,2,2026-08-09,Entrenamiento en horario de clase,rechazada,2026-08-12
+214,2022630916,11,11,2026-10-29,Viaje a competencia,pendiente,
+215,2025630781,12,5,2026-08-21,Examen medico deportivo,pendiente,
+216,2024630103,13,13,2026-11-08,Entrenamiento en horario de clase,autorizada,2026-11-11
+217,2022630543,5,12,2026-10-14,Entrenamiento en horario de clase,pendiente,
+218,2023630120,8,16,2026-11-23,Viaje a competencia,pendiente,
+219,2023630397,9,17,2026-12-12,Entrenamiento en horario de clase,autorizada,2026-12-12
+220,2023630123,4,9,2026-09-25,Concentracion de la seleccion,autorizada,2026-09-26
+221,2023630966,14,10,2026-09-24,Examen medico deportivo,autorizada,2026-09-27
+222,2022630544,2,14,2026-11-28,Entrenamiento en horario de clase,pendiente,
+223,2023630177,7,13,2026-11-22,Entrenamiento en horario de clase,rechazada,2026-11-22
+224,2023630851,4,1,2026-08-03,Viaje a competencia,autorizada,2026-08-04
+225,2022630126,11,15,2026-12-03,Viaje a competencia,autorizada,2026-12-03
+226,2023630102,5,1,2026-07-31,Partido oficial,pendiente,
+227,2025630813,11,3,2026-09-03,Concentracion de la seleccion,pendiente,
+228,2024630131,8,2,2026-08-04,Viaje a competencia,autorizada,2026-08-06
+229,2022630395,4,5,2026-08-31,Concentracion de la seleccion,autorizada,2026-09-03
+230,2023630125,7,12,2026-11-08,Partido oficial,autorizada,2026-11-10
+231,2025630869,1,9,2026-10-22,Entrenamiento en horario de clase,autorizada,2026-10-24
+232,2025630037,14,15,2026-12-11,Entrenamiento en horario de clase,autorizada,2026-12-11
+233,2022630239,8,15,2026-11-19,Concentracion de la seleccion,pendiente,
+234,2023630851,4,9,2026-10-01,Partido oficial,rechazada,2026-10-01
+235,2023630790,9,2,2026-08-09,Examen medico deportivo,rechazada,2026-08-12
+236,2023630598,8,7,2026-08-24,Viaje a competencia,autorizada,2026-08-27
+237,2025630612,6,14,2026-12-01,Partido oficial,autorizada,2026-12-01
+238,2022630836,4,15,2026-11-02,Examen medico deportivo,pendiente,
+239,2023630801,11,10,2026-10-29,Partido oficial,pendiente,
+240,2023630102,5,11,2026-10-06,Competencia interpolitecnica,autorizada,2026-10-08
+241,2025630177,2,12,2026-11-18,Entrenamiento en horario de clase,pendiente,
+242,2025630588,8,16,2026-11-23,Examen medico deportivo,pendiente,
+243,2022630233,12,4,2026-08-15,Torneo estatal,autorizada,2026-08-16
+244,2025630919,12,4,2026-08-22,Examen medico deportivo,rechazada,2026-08-22
+245,2022630673,4,8,2026-09-23,Concentracion de la seleccion,autorizada,2026-09-26
+246,2023630998,11,7,2026-10-15,Concentracion de la seleccion,autorizada,2026-10-18
+247,2025630970,6,5,2026-09-20,Entrenamiento en horario de clase,autorizada,2026-09-23
+248,2024630866,8,2,2026-08-05,Torneo estatal,autorizada,2026-08-07
+249,2022630245,3,18,2026-12-26,Viaje a competencia,rechazada,2026-12-26
+250,2023630511,5,17,2026-12-09,Torneo estatal,pendiente,
+251,2022630836,4,12,2026-10-20,Entrenamiento en horario de clase,autorizada,2026-10-22
+252,2022630643,7,1,2026-08-13,Entrenamiento en horario de clase,autorizada,2026-08-16
+253,2022630023,14,18,2026-12-27,Entrenamiento en horario de clase,autorizada,2026-12-27
+254,2024630974,9,1,2026-07-28,Concentracion de la seleccion,autorizada,2026-07-31
+255,2022630592,2,7,2026-10-09,Competencia interpolitecnica,autorizada,2026-10-11
+256,2022630087,14,15,2026-12-17,Entrenamiento en horario de clase,autorizada,2026-12-17
+257,2023630998,11,5,2026-09-17,Competencia interpolitecnica,autorizada,2026-09-19
+258,2025630417,5,13,2026-11-11,Competencia interpolitecnica,autorizada,2026-11-14
+259,2022630219,3,12,2026-10-29,Entrenamiento en horario de clase,rechazada,2026-11-01
+260,2022630286,6,9,2026-11-10,Entrenamiento en horario de clase,autorizada,2026-11-11
+261,2024630581,3,4,2026-09-02,Concentracion de la seleccion,autorizada,2026-09-04
+262,2025630369,7,15,2026-12-14,Competencia interpolitecnica,autorizada,2026-12-14
+263,2025630255,2,10,2026-10-27,Partido oficial,rechazada,2026-10-28
+264,2024630866,8,13,2026-10-09,Partido oficial,autorizada,2026-10-09
+265,2022630756,6,3,2026-09-13,Entrenamiento en horario de clase,autorizada,2026-09-14
+266,2024630303,3,17,2026-12-22,Competencia interpolitecnica,pendiente,
+267,2023630835,11,12,2026-11-14,Viaje a competencia,rechazada,2026-11-16
+268,2024630393,2,15,2026-11-28,Torneo estatal,pendiente,
+269,2022630019,14,4,2026-08-26,Viaje a competencia,autorizada,2026-08-28
+270,2023630771,13,15,2026-11-26,Concentracion de la seleccion,autorizada,2026-11-26
+271,2025630651,7,2,2026-08-14,Viaje a competencia,rechazada,2026-08-14
+272,2022630525,3,3,2026-08-17,Viaje a competencia,autorizada,2026-08-19
+273,2025630502,4,11,2026-10-25,Concentracion de la seleccion,autorizada,2026-10-28
+274,2023630511,5,11,2026-10-13,Torneo estatal,autorizada,2026-10-14
+275,2023630665,2,1,2026-08-02,Viaje a competencia,rechazada,2026-08-05
+276,2025630651,7,11,2026-10-13,Torneo estatal,autorizada,2026-10-16
+277,2024630790,12,15,2026-10-13,Examen medico deportivo,pendiente,
+278,2023630791,2,1,2026-08-01,Concentracion de la seleccion,pendiente,
+279,2025630699,11,13,2026-11-24,Torneo estatal,autorizada,2026-11-24
+280,2024630651,3,18,2026-12-23,Concentracion de la seleccion,pendiente,
+281,2025630279,9,5,2026-09-04,Examen medico deportivo,autorizada,2026-09-06
+282,2022630673,4,2,2026-08-15,Competencia interpolitecnica,autorizada,2026-08-15
+283,2022630233,12,17,2026-11-02,Entrenamiento en horario de clase,pendiente,
+284,2025630331,10,10,2026-10-23,Examen medico deportivo,pendiente,
+285,2022630240,7,11,2026-10-13,Entrenamiento en horario de clase,autorizada,2026-10-16
+286,2025630055,1,18,2026-12-17,Examen medico deportivo,rechazada,2026-12-17
+287,2024630291,1,9,2026-10-20,Partido oficial,rechazada,2026-10-20
+288,2025630505,13,12,2026-10-20,Competencia interpolitecnica,autorizada,2026-10-21
+289,2023630791,2,3,2026-08-25,Entrenamiento en horario de clase,pendiente,
+290,2025630159,1,7,2026-09-25,Entrenamiento en horario de clase,rechazada,2026-09-28
+291,2025630660,12,16,2026-10-27,Partido oficial,autorizada,2026-10-30
+292,2022630023,14,1,2026-08-01,Partido oficial,rechazada,2026-08-03
+293,2025630970,6,13,2026-12-05,Examen medico deportivo,autorizada,2026-12-05
+294,2025630970,6,10,2026-11-21,Competencia interpolitecnica,autorizada,2026-11-21
+295,2025630095,14,17,2026-12-24,Examen medico deportivo,autorizada,2026-12-24
+296,2023630526,5,13,2026-11-15,Entrenamiento en horario de clase,autorizada,2026-11-16
+297,2023630671,11,18,2026-12-19,Entrenamiento en horario de clase,autorizada,2026-12-19
+298,2023630971,6,11,2026-11-21,Entrenamiento en horario de clase,autorizada,2026-11-21
+299,2025630507,14,11,2026-10-29,Competencia interpolitecnica,autorizada,2026-10-31
+300,2022630906,10,2,2026-08-10,Examen medico deportivo,autorizada,2026-08-13
+301,2024630496,2,18,2026-12-15,Entrenamiento en horario de clase,pendiente,
+302,2024630248,14,2,2026-08-02,Concentracion de la seleccion,pendiente,
+303,2024630076,7,17,2026-12-21,Viaje a competencia,rechazada,2026-12-21
+304,2024630273,1,9,2026-10-26,Viaje a competencia,pendiente,
+305,2024630790,12,3,2026-08-10,Torneo estatal,pendiente,
+306,2025630919,12,7,2026-08-28,Partido oficial,pendiente,
+307,2023630952,9,10,2026-10-08,Concentracion de la seleccion,pendiente,
+308,2023630801,11,2,2026-08-18,Torneo estatal,pendiente,
+309,2024630240,1,3,2026-08-21,Examen medico deportivo,pendiente,
+310,2023630820,11,17,2026-12-14,Examen medico deportivo,pendiente,
+311,2022630977,4,17,2026-12-03,Examen medico deportivo,pendiente,
+312,2023630357,8,16,2026-11-23,Viaje a competencia,rechazada,2026-11-23
+313,2025630097,14,6,2026-09-03,Entrenamiento en horario de clase,autorizada,2026-09-03
+314,2024630577,7,5,2026-09-02,Viaje a competencia,autorizada,2026-09-03
+315,2022630240,7,6,2026-09-05,Viaje a competencia,rechazada,2026-09-05
+316,2024630769,3,3,2026-08-16,Concentracion de la seleccion,pendiente,
+317,2025630080,11,7,2026-10-17,Torneo estatal,pendiente,
+318,2025630709,11,17,2026-12-18,Entrenamiento en horario de clase,autorizada,2026-12-18
+319,2024630494,7,14,2026-11-24,Torneo estatal,rechazada,2026-11-24
+320,2022630544,2,11,2026-11-13,Viaje a competencia,autorizada,2026-11-16
+321,2025630071,12,5,2026-08-20,Examen medico deportivo,autorizada,2026-08-23
+322,2025630781,12,2,2026-08-04,Partido oficial,pendiente,
+323,2025630660,12,6,2026-08-25,Entrenamiento en horario de clase,rechazada,2026-08-25
+324,2022630912,2,15,2026-11-22,Partido oficial,autorizada,2026-11-22
+325,2023630971,6,7,2026-10-28,Partido oficial,autorizada,2026-10-31
+326,2024630652,13,17,2026-12-02,Partido oficial,autorizada,2026-12-02
+327,2024630790,12,13,2026-09-22,Viaje a competencia,autorizada,2026-09-24
+328,2024630567,8,18,2026-12-16,Torneo estatal,autorizada,2026-12-16
+329,2025630852,12,13,2026-09-23,Entrenamiento en horario de clase,pendiente,
+330,2023630794,3,3,2026-08-09,Entrenamiento en horario de clase,autorizada,2026-08-10
+331,2024630832,5,8,2026-09-20,Entrenamiento en horario de clase,pendiente,
+332,2024630894,11,10,2026-10-23,Competencia interpolitecnica,autorizada,2026-10-26
+333,2022630239,8,18,2026-12-20,Competencia interpolitecnica,autorizada,2026-12-20
+334,2024630581,3,11,2026-11-02,Viaje a competencia,autorizada,2026-11-05
+335,2023630952,9,18,2026-12-19,Competencia interpolitecnica,autorizada,2026-12-19
+336,2025630397,8,13,2026-10-10,Examen medico deportivo,pendiente,
+337,2024630293,10,7,2026-09-29,Examen medico deportivo,pendiente,
+338,2022630719,14,7,2026-09-04,Competencia interpolitecnica,autorizada,2026-09-05
+339,2024630523,13,18,2026-12-14,Partido oficial,rechazada,2026-12-14
+340,2023630621,8,6,2026-08-26,Torneo estatal,pendiente,
+341,2023630040,1,9,2026-10-26,Competencia interpolitecnica,pendiente,
+342,2024630261,2,10,2026-10-25,Entrenamiento en horario de clase,pendiente,
+343,2024630496,2,17,2026-11-29,Entrenamiento en horario de clase,rechazada,2026-11-29
+344,2023630475,13,17,2026-12-02,Viaje a competencia,rechazada,2026-12-02
+345,2024630710,11,4,2026-09-08,Torneo estatal,pendiente,
+346,2025630612,6,17,2026-12-17,Torneo estatal,autorizada,2026-12-17
+347,2023630794,3,6,2026-09-19,Concentracion de la seleccion,pendiente,
+348,2022630581,6,9,2026-11-09,Partido oficial,autorizada,2026-11-12
+349,2024630936,3,2,2026-08-07,Torneo estatal,pendiente,
+350,2024630651,3,9,2026-10-16,Competencia interpolitecnica,pendiente,
+351,2022630906,10,13,2026-10-25,Examen medico deportivo,rechazada,2026-10-27
+352,2023630175,14,17,2026-12-20,Concentracion de la seleccion,autorizada,2026-12-20
+353,2024630439,3,6,2026-09-26,Entrenamiento en horario de clase,pendiente,
+354,2024630076,7,9,2026-10-04,Entrenamiento en horario de clase,autorizada,2026-10-05
+355,2024630472,5,1,2026-08-02,Partido oficial,pendiente,
+356,2022630374,11,6,2026-09-18,Competencia interpolitecnica,autorizada,2026-09-21
+357,2024630652,13,11,2026-10-18,Partido oficial,autorizada,2026-10-21
+358,2022630782,13,15,2026-11-25,Torneo estatal,pendiente,
+359,2025630371,6,8,2026-10-30,Partido oficial,autorizada,2026-11-02
+360,2022630253,7,13,2026-11-24,Competencia interpolitecnica,autorizada,2026-11-24
+361,2022630605,3,1,2026-07-26,Competencia interpolitecnica,autorizada,2026-07-26
+362,2024630248,14,18,2026-12-20,Torneo estatal,autorizada,2026-12-20
+363,2025630255,2,9,2026-10-18,Entrenamiento en horario de clase,pendiente,
+364,2022630676,8,10,2026-09-13,Partido oficial,rechazada,2026-09-15
+365,2025630813,11,6,2026-09-17,Examen medico deportivo,autorizada,2026-09-19
+366,2023630835,11,13,2026-11-27,Entrenamiento en horario de clase,pendiente,
+367,2025630871,11,7,2026-10-18,Examen medico deportivo,autorizada,2026-10-20
+368,2024630273,1,4,2026-09-05,Viaje a competencia,pendiente,
+369,2022630837,9,2,2026-08-10,Viaje a competencia,autorizada,2026-08-12
+370,2024630169,3,8,2026-10-07,Concentracion de la seleccion,pendiente,
+371,2025630771,7,17,2026-12-25,Concentracion de la seleccion,autorizada,2026-12-25
+372,2025630636,8,9,2026-09-11,Competencia interpolitecnica,pendiente,
+373,2025630367,11,4,2026-09-06,Entrenamiento en horario de clase,rechazada,2026-09-08
+374,2025630360,5,4,2026-08-07,Partido oficial,autorizada,2026-08-10
+375,2022630239,8,6,2026-08-25,Partido oficial,autorizada,2026-08-27
+376,2024630558,14,17,2026-12-25,Partido oficial,pendiente,
+377,2023630881,8,12,2026-09-24,Partido oficial,pendiente,
+378,2024630636,10,18,2026-12-27,Entrenamiento en horario de clase,autorizada,2026-12-27
+379,2022630395,4,3,2026-08-24,Viaje a competencia,pendiente,
+380,2023630794,3,5,2026-09-03,Torneo estatal,autorizada,2026-09-04
+381,2025630043,4,1,2026-08-02,Partido oficial,pendiente,
+382,2022630446,6,6,2026-10-16,Competencia interpolitecnica,autorizada,2026-10-19
+383,2023630621,8,17,2026-11-26,Competencia interpolitecnica,autorizada,2026-11-26
+384,2023630907,7,4,2026-08-29,Examen medico deportivo,rechazada,2026-09-01
+385,2025630686,7,8,2026-09-11,Competencia interpolitecnica,rechazada,2026-09-12
+386,2025630093,5,13,2026-11-17,Torneo estatal,autorizada,2026-11-17
+387,2022630906,10,8,2026-09-27,Torneo estatal,autorizada,2026-09-30
+388,2023630537,5,2,2026-07-29,Competencia interpolitecnica,autorizada,2026-08-01
+389,2025630660,12,1,2026-08-07,Examen medico deportivo,autorizada,2026-08-09
+390,2022630912,2,9,2026-10-18,Partido oficial,autorizada,2026-10-20
+391,2022630173,10,4,2026-09-15,Concentracion de la seleccion,autorizada,2026-09-17
+392,2023630677,14,14,2026-12-06,Competencia interpolitecnica,pendiente,
+393,2025630288,6,15,2026-12-03,Competencia interpolitecnica,rechazada,2026-12-03
+394,2023630790,9,14,2026-11-14,Examen medico deportivo,pendiente,
+395,2025630636,8,7,2026-08-27,Examen medico deportivo,pendiente,
+396,2024630365,4,9,2026-09-28,Partido oficial,autorizada,2026-09-30
+397,2022630239,8,2,2026-08-07,Examen medico deportivo,autorizada,2026-08-10
+398,2025630771,7,3,2026-08-15,Torneo estatal,autorizada,2026-08-18
+399,2024630076,7,13,2026-11-25,Viaje a competencia,autorizada,2026-11-25
+400,2022630946,9,2,2026-08-11,Viaje a competencia,pendiente,
+401,2024630328,13,4,2026-08-24,Entrenamiento en horario de clase,autorizada,2026-08-25
+402,2023630177,7,11,2026-10-21,Examen medico deportivo,pendiente,
+403,2023630139,3,6,2026-09-18,Torneo estatal,pendiente,
+404,2023630621,8,12,2026-10-02,Torneo estatal,rechazada,2026-10-05
+405,2023630155,11,10,2026-10-24,Concentracion de la seleccion,autorizada,2026-10-27
+406,2022630395,4,10,2026-10-09,Competencia interpolitecnica,pendiente,
+407,2024630868,9,6,2026-09-07,Concentracion de la seleccion,autorizada,2026-09-10
+408,2025630279,9,8,2026-09-24,Examen medico deportivo,autorizada,2026-09-26
+409,2023630175,14,14,2026-12-05,Partido oficial,pendiente,
+410,2025630106,3,16,2026-12-16,Concentracion de la seleccion,rechazada,2026-12-16
+411,2025630369,7,3,2026-08-24,Examen medico deportivo,pendiente,
+412,2025630781,12,1,2026-07-30,Entrenamiento en horario de clase,pendiente,
+413,2025630502,4,15,2026-11-10,Competencia interpolitecnica,autorizada,2026-11-10
+414,2022630204,14,3,2026-07-31,Entrenamiento en horario de clase,pendiente,
+415,2024630291,1,7,2026-09-28,Viaje a competencia,autorizada,2026-10-01
+416,2022630356,8,6,2026-08-21,Competencia interpolitecnica,pendiente,
+417,2025630367,11,12,2026-11-16,Partido oficial,pendiente,
+418,2023630565,8,2,2026-08-07,Viaje a competencia,pendiente,
+419,2022630612,7,1,2026-08-12,Viaje a competencia,autorizada,2026-08-14
+420,2024630293,10,10,2026-10-16,Torneo estatal,rechazada,2026-10-17
+421,2024630567,8,8,2026-09-09,Partido oficial,autorizada,2026-09-11
+422,2025630318,14,1,2026-07-31,Entrenamiento en horario de clase,autorizada,2026-08-03
+423,2024630746,5,6,2026-09-06,Torneo estatal,autorizada,2026-09-09
+424,2024630439,3,15,2026-11-17,Competencia interpolitecnica,pendiente,
+425,2024630197,9,17,2026-12-14,Entrenamiento en horario de clase,pendiente,
+426,2022630151,9,2,2026-08-13,Torneo estatal,rechazada,2026-08-15
+427,2025630686,7,6,2026-08-30,Entrenamiento en horario de clase,pendiente,
+428,2024630974,9,13,2026-11-12,Viaje a competencia,pendiente,
+429,2025630189,6,11,2026-11-18,Viaje a competencia,autorizada,2026-11-18
+430,2025630464,3,4,2026-09-11,Viaje a competencia,autorizada,2026-09-13
+431,2022630915,12,14,2026-09-30,Viaje a competencia,autorizada,2026-10-02
+432,2024630816,14,13,2026-11-11,Entrenamiento en horario de clase,autorizada,2026-11-14
+433,2022630673,4,15,2026-11-06,Viaje a competencia,autorizada,2026-11-08
+434,2024630347,3,7,2026-10-03,Examen medico deportivo,rechazada,2026-10-03
+435,2023630117,14,9,2026-09-11,Partido oficial,autorizada,2026-09-14
+436,2024630030,5,12,2026-10-14,Examen medico deportivo,pendiente,
+437,2024630251,11,18,2026-12-20,Viaje a competencia,rechazada,2026-12-20
+438,2025630177,2,3,2026-08-16,Competencia interpolitecnica,autorizada,2026-08-16
+439,2025630970,6,17,2026-12-11,Concentracion de la seleccion,pendiente,
+440,2025630097,14,2,2026-07-27,Concentracion de la seleccion,pendiente,
+441,2024630868,9,15,2026-11-27,Viaje a competencia,autorizada,2026-11-27
+442,2023630023,14,16,2026-12-13,Viaje a competencia,pendiente,
+443,2022630446,6,1,2026-08-08,Entrenamiento en horario de clase,autorizada,2026-08-11
+444,2024630974,9,18,2026-12-23,Partido oficial,pendiente,
+445,2022630977,4,3,2026-08-23,Concentracion de la seleccion,autorizada,2026-08-24
+446,2023630589,2,13,2026-11-18,Entrenamiento en horario de clase,pendiente,
+447,2025630689,2,13,2026-11-16,Partido oficial,autorizada,2026-11-16
+448,2025630871,11,9,2026-10-27,Concentracion de la seleccion,autorizada,2026-10-29
+449,2023630831,13,1,2026-08-09,Entrenamiento en horario de clase,autorizada,2026-08-12
+450,2025630196,8,15,2026-11-26,Torneo estatal,autorizada,2026-11-26
+451,2023630175,14,2,2026-08-04,Competencia interpolitecnica,autorizada,2026-08-07
+452,2024630786,10,14,2026-10-29,Partido oficial,autorizada,2026-10-30
+453,2025630539,14,18,2026-12-25,Torneo estatal,pendiente,
+454,2025630093,5,6,2026-09-07,Examen medico deportivo,autorizada,2026-09-10
+455,2024630467,3,15,2026-11-21,Competencia interpolitecnica,rechazada,2026-11-21
+456,2024630038,14,18,2026-12-20,Torneo estatal,rechazada,2026-12-20
+457,2024630636,10,10,2026-10-23,Torneo estatal,autorizada,2026-10-25
+458,2022630253,7,17,2026-12-24,Competencia interpolitecnica,rechazada,2026-12-24
+459,2024630472,5,2,2026-08-02,Examen medico deportivo,rechazada,2026-08-04
+460,2024630894,11,3,2026-09-02,Viaje a competencia,pendiente,
+461,2023630357,8,7,2026-08-23,Viaje a competencia,autorizada,2026-08-25
+462,2023630966,14,2,2026-08-03,Competencia interpolitecnica,rechazada,2026-08-03
+463,2024630518,7,17,2026-12-17,Concentracion de la seleccion,autorizada,2026-12-17
+464,2024630139,1,3,2026-08-16,Torneo estatal,rechazada,2026-08-19
+465,2022630884,9,16,2026-12-06,Torneo estatal,autorizada,2026-12-06
+466,2024630365,4,12,2026-10-22,Viaje a competencia,rechazada,2026-10-23
+467,2023630175,14,6,2026-08-28,Viaje a competencia,autorizada,2026-08-30
+468,2024630894,11,6,2026-09-23,Examen medico deportivo,autorizada,2026-09-26
+469,2024630816,14,8,2026-09-08,Torneo estatal,autorizada,2026-09-11
+470,2023630023,14,11,2026-10-23,Torneo estatal,rechazada,2026-10-23
+471,2022630270,2,3,2026-08-16,Entrenamiento en horario de clase,rechazada,2026-08-18
+472,2022630912,2,14,2026-11-26,Entrenamiento en horario de clase,pendiente,
+473,2022630605,3,2,2026-08-07,Viaje a competencia,autorizada,2026-08-10
+474,2023630526,5,15,2026-11-22,Concentracion de la seleccion,pendiente,
+475,2023630865,5,6,2026-09-13,Entrenamiento en horario de clase,autorizada,2026-09-13
+476,2024630537,13,8,2026-09-26,Torneo estatal,autorizada,2026-09-27
+477,2023630671,11,13,2026-11-24,Competencia interpolitecnica,autorizada,2026-11-24
+478,2025630796,5,18,2026-12-15,Viaje a competencia,autorizada,2026-12-15
+479,2025630919,12,10,2026-09-10,Partido oficial,autorizada,2026-09-12
+480,2024630746,5,4,2026-08-03,Examen medico deportivo,autorizada,2026-08-06
+481,2023630428,10,10,2026-10-21,Entrenamiento en horario de clase,pendiente,
+482,2023630574,5,12,2026-10-15,Competencia interpolitecnica,autorizada,2026-10-16
+483,2025630417,5,6,2026-09-07,Entrenamiento en horario de clase,autorizada,2026-09-09
+484,2025630189,6,10,2026-11-16,Partido oficial,autorizada,2026-11-16
+485,2022630096,9,14,2026-11-23,Partido oficial,autorizada,2026-11-23
+486,2023630621,8,4,2026-08-09,Viaje a competencia,autorizada,2026-08-10
+487,2025630724,9,5,2026-09-01,Concentracion de la seleccion,pendiente,
+488,2025630288,6,11,2026-11-22,Viaje a competencia,autorizada,2026-11-22
+489,2022630096,9,3,2026-08-17,Entrenamiento en horario de clase,pendiente,
+490,2025630879,12,3,2026-08-10,Entrenamiento en horario de clase,pendiente,
+491,2025630871,11,1,2026-08-09,Examen medico deportivo,pendiente,
+492,2023630449,8,8,2026-09-07,Examen medico deportivo,autorizada,2026-09-10
+493,2024630193,11,15,2026-11-30,Torneo estatal,autorizada,2026-11-30
+494,2024630244,7,11,2026-10-13,Competencia interpolitecnica,pendiente,
+495,2024630537,13,6,2026-09-12,Partido oficial,autorizada,2026-09-14
+496,2022630482,2,7,2026-10-07,Concentracion de la seleccion,autorizada,2026-10-09
+497,2022630411,12,14,2026-09-30,Entrenamiento en horario de clase,pendiente,
+498,2024630080,1,11,2026-10-31,Viaje a competencia,autorizada,2026-11-02
+499,2025630539,14,16,2026-12-15,Entrenamiento en horario de clase,pendiente,
+500,2025630981,10,6,2026-09-23,Torneo estatal,rechazada,2026-09-26
+501,2024630561,1,8,2026-10-28,Entrenamiento en horario de clase,rechazada,2026-10-30
+502,2022630395,4,2,2026-08-09,Viaje a competencia,autorizada,2026-08-11
+503,2024630500,2,2,2026-08-18,Torneo estatal,pendiente,
+504,2023630914,12,16,2026-10-29,Torneo estatal,autorizada,2026-10-31
+505,2025630699,11,7,2026-10-19,Examen medico deportivo,autorizada,2026-10-22
+506,2022630837,9,18,2026-12-23,Viaje a competencia,rechazada,2026-12-23
+507,2022630660,11,7,2026-10-12,Torneo estatal,pendiente,
+508,2025630796,5,13,2026-11-12,Entrenamiento en horario de clase,pendiente,
+509,2022630825,6,1,2026-08-04,Partido oficial,pendiente,
+510,2023630621,8,5,2026-08-10,Examen medico deportivo,autorizada,2026-08-13
+511,2023630824,1,16,2026-11-28,Torneo estatal,pendiente,
+512,2023630801,11,18,2026-12-20,Competencia interpolitecnica,autorizada,2026-12-20
+513,2022630912,2,16,2026-11-22,Examen medico deportivo,autorizada,2026-11-22
+514,2023630102,5,4,2026-08-10,Competencia interpolitecnica,pendiente,
+515,2024630936,3,12,2026-11-02,Viaje a competencia,autorizada,2026-11-04
+516,2024630746,5,1,2026-07-29,Competencia interpolitecnica,autorizada,2026-07-30
+517,2023630821,7,4,2026-08-31,Competencia interpolitecnica,rechazada,2026-09-03
+518,2022630988,12,15,2026-10-15,Competencia interpolitecnica,pendiente,
+519,2022630979,12,4,2026-08-21,Entrenamiento en horario de clase,rechazada,2026-08-22
+520,2025630796,5,8,2026-09-23,Torneo estatal,pendiente,
+521,2023630497,6,7,2026-10-24,Competencia interpolitecnica,rechazada,2026-10-24
+522,2025630369,7,12,2026-11-14,Viaje a competencia,pendiente,
+523,2024630890,1,10,2026-11-01,Concentracion de la seleccion,autorizada,2026-11-02
+524,2024630558,14,4,2026-08-26,Competencia interpolitecnica,pendiente,
+525,2024630560,12,15,2026-10-21,Viaje a competencia,autorizada,2026-10-23
+526,2025630464,3,10,2026-10-23,Entrenamiento en horario de clase,pendiente,
+527,2022630644,12,12,2026-09-19,Competencia interpolitecnica,pendiente,
+528,2023630771,13,7,2026-09-24,Examen medico deportivo,rechazada,2026-09-24
+529,2023630881,8,18,2026-12-18,Torneo estatal,pendiente,
+530,2023630966,14,12,2026-10-26,Competencia interpolitecnica,rechazada,2026-10-28
+531,2025630159,1,9,2026-10-27,Concentracion de la seleccion,autorizada,2026-10-30
+532,2022630296,3,12,2026-10-28,Examen medico deportivo,autorizada,2026-10-29
+533,2022630212,5,8,2026-09-21,Competencia interpolitecnica,autorizada,2026-09-22
+534,2022630233,12,1,2026-08-01,Concentracion de la seleccion,pendiente,
+535,2023630169,12,15,2026-10-21,Competencia interpolitecnica,pendiente,
+536,2025630871,11,6,2026-09-19,Torneo estatal,rechazada,2026-09-22
+537,2024630349,9,10,2026-10-03,Examen medico deportivo,pendiente,
+538,2025630288,6,4,2026-09-12,Concentracion de la seleccion,pendiente,
+539,2023630357,8,8,2026-09-05,Partido oficial,autorizada,2026-09-07
+540,2024630347,3,9,2026-10-12,Concentracion de la seleccion,autorizada,2026-10-14
+541,2022630166,11,3,2026-08-31,Competencia interpolitecnica,autorizada,2026-09-03
+542,2022630612,7,6,2026-09-05,Examen medico deportivo,pendiente,
+543,2025630037,14,8,2026-09-08,Examen medico deportivo,pendiente,
+544,2025630080,11,13,2026-11-27,Competencia interpolitecnica,rechazada,2026-11-27
+545,2022630544,2,9,2026-10-16,Competencia interpolitecnica,pendiente,
+546,2025630502,4,6,2026-09-08,Examen medico deportivo,autorizada,2026-09-09
+547,2024630136,6,6,2026-10-13,Partido oficial,autorizada,2026-10-16
+548,2023630831,13,7,2026-09-19,Viaje a competencia,autorizada,2026-09-22
+549,2023630064,14,15,2026-12-11,Partido oficial,rechazada,2026-12-11
+550,2024630240,1,9,2026-10-27,Entrenamiento en horario de clase,autorizada,2026-10-30
+551,2025630369,7,14,2026-11-25,Examen medico deportivo,autorizada,2026-11-25
+552,2023630954,8,9,2026-09-16,Partido oficial,autorizada,2026-09-19
+553,2022630782,13,2,2026-08-20,Entrenamiento en horario de clase,autorizada,2026-08-21
+554,2025630092,9,8,2026-09-27,Partido oficial,autorizada,2026-09-30
+555,2023630236,1,5,2026-09-19,Competencia interpolitecnica,pendiente,
+556,2025630401,10,10,2026-10-22,Torneo estatal,pendiente,
+557,2025630005,2,8,2026-10-13,Viaje a competencia,pendiente,
+558,2023630201,6,4,2026-09-08,Partido oficial,autorizada,2026-09-08
+559,2023630497,6,15,2026-11-30,Viaje a competencia,rechazada,2026-11-30
+560,2023630791,2,14,2026-11-24,Competencia interpolitecnica,autorizada,2026-11-24
+561,2024630866,8,5,2026-08-17,Examen medico deportivo,autorizada,2026-08-18
+562,2023630526,5,12,2026-10-07,Competencia interpolitecnica,autorizada,2026-10-10
+563,2022630391,6,12,2026-11-27,Viaje a competencia,autorizada,2026-11-27
+564,2024630518,7,12,2026-11-12,Examen medico deportivo,rechazada,2026-11-14
+565,2022630352,7,5,2026-08-31,Torneo estatal,autorizada,2026-09-02
+566,2023630139,3,7,2026-09-27,Concentracion de la seleccion,rechazada,2026-09-29
+567,2025630973,7,14,2026-12-01,Viaje a competencia,autorizada,2026-12-01
+568,2023630565,8,5,2026-08-18,Torneo estatal,autorizada,2026-08-21
+569,2022630644,12,5,2026-08-22,Viaje a competencia,autorizada,2026-08-24
+570,2025630259,12,3,2026-08-08,Torneo estatal,pendiente,
+571,2023630357,8,13,2026-10-06,Torneo estatal,pendiente,
+572,2024630037,5,12,2026-10-11,Partido oficial,autorizada,2026-10-13
+573,2022630270,2,14,2026-11-24,Torneo estatal,pendiente,
+574,2022630936,8,6,2026-08-26,Examen medico deportivo,autorizada,2026-08-28
+575,2024630832,5,11,2026-10-07,Competencia interpolitecnica,pendiente,
+576,2024630790,12,4,2026-08-18,Concentracion de la seleccion,rechazada,2026-08-20
+577,2023630040,1,2,2026-08-10,Concentracion de la seleccion,rechazada,2026-08-13
+578,2025630360,5,14,2026-11-21,Torneo estatal,pendiente,
+579,2023630621,8,18,2026-12-22,Concentracion de la seleccion,autorizada,2026-12-22
+580,2023630142,12,12,2026-09-20,Torneo estatal,rechazada,2026-09-23
+581,2022630878,4,12,2026-10-29,Viaje a competencia,autorizada,2026-11-01
+582,2022630204,14,7,2026-09-06,Competencia interpolitecnica,pendiente,
+583,2025630464,3,13,2026-11-04,Examen medico deportivo,autorizada,2026-11-07
+584,2024630100,9,17,2026-12-18,Competencia interpolitecnica,pendiente,
+585,2024630266,11,10,2026-10-31,Entrenamiento en horario de clase,autorizada,2026-11-02
+586,2025630529,8,8,2026-09-09,Examen medico deportivo,autorizada,2026-09-11
+587,2023630117,14,15,2026-12-10,Concentracion de la seleccion,autorizada,2026-12-10
+588,2024630100,9,14,2026-11-19,Concentracion de la seleccion,autorizada,2026-11-19
+589,2025630744,13,2,2026-08-20,Competencia interpolitecnica,autorizada,2026-08-23
+590,2025630625,4,16,2026-11-21,Entrenamiento en horario de clase,autorizada,2026-11-21
+591,2022630219,3,9,2026-10-14,Torneo estatal,autorizada,2026-10-15
+592,2022630581,6,14,2026-12-01,Entrenamiento en horario de clase,autorizada,2026-12-01
+593,2025630080,11,9,2026-10-25,Partido oficial,pendiente,
+594,2024630651,3,17,2026-12-27,Viaje a competencia,autorizada,2026-12-27
+595,2024630910,7,1,2026-08-08,Viaje a competencia,autorizada,2026-08-10
+596,2025630294,6,3,2026-09-14,Viaje a competencia,autorizada,2026-09-15
+597,2025630796,5,15,2026-11-24,Viaje a competencia,autorizada,2026-11-24
+598,2023630526,5,16,2026-12-01,Partido oficial,autorizada,2026-12-01
+599,2025630460,8,16,2026-11-22,Examen medico deportivo,pendiente,
+600,2023630677,14,12,2026-10-28,Viaje a competencia,autorizada,2026-10-31
