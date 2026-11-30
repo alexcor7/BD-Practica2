@@ -1,6 +1,6 @@
-# Usuarios y permisos — proyecto propio (Práctica 4, ejercicio 1.6)
+# Usuarios y permisos — proyecto propio 
 
-Script: `permisos/roles.sql` (se aplica con `permisos/aplicar-roles.sh`). Pruebas: `permisos/pruebas-permisos.sh` → `evidencias/05-pruebas-permisos.txt`.
+Script: `permisos/roles.sql` (se aplica con `permisos/aplicar-roles.sh`). Pruebas: `permisos/pruebas-permisos.sh` → `evidencias/pruebas-permisos.jpg
 
 ## Roles y para qué existen
 

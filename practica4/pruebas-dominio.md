@@ -1,4 +1,4 @@
-# Pruebas de restricciones de dominio (Práctica 4, ejercicio 1.5)
+# Pruebas de restricciones de dominio
 
 Se ejecutaron con `pruebas/pruebas-dominio.sql` sobre la base **ya poblada**. Los 14 casos cubren NOT NULL, DEFAULT, UNIQUE simple y compuesta, CHECK de rango, de formato, de lista y entre columnas, y un disparador para la regla que compara dos tablas (el teléfono de emergencia es multivaluado y vive en otra tabla, por lo que no cabe en un CHECK).
 

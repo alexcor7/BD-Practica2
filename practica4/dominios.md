@@ -1,4 +1,4 @@
-# Dominios y restricciones — Gestión Deportiva Escolar (Práctica 4)
+# Dominios y restricciones — Gestión Deportiva Escolar 
 
 Base: PostgreSQL · esquema de la Práctica 3 + `migraciones/001-dominios.sql` y `002-referencias.sql`.
 

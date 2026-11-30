@@ -1,4 +1,4 @@
-# Fuente de los datos — proyecto propio (Práctica 4, ejercicio 1.3)
+# Fuente de los datos — proyecto propio
 
 ## Conclusión
 
