@@ -1,0 +1,15 @@
+# Blueprint de Render: https://render.com/docs/blueprint-spec
+# El servicio se crea desde este repositorio; los secretos se escriben en el panel de Render (sync: false).
+services:
+  - type: web
+    name: escom-deportes
+    runtime: docker
+    plan: free
+    dockerfilePath: ./proyecto-propio/app/Dockerfile
+    dockerContext: ./proyecto-propio/app
+    healthCheckPath: /api/salud.php
+    envVars:
+      - key: DATABASE_URL        # cadena de conexion de Neon con el rol app_deportes (NO el dueno)
+        sync: false
+      - key: ALLOWED_ORIGIN      # opcional: solo si la interfaz tambien se aloja en otro sitio
+        sync: false

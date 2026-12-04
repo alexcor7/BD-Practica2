@@ -1,0 +1,43 @@
+# DESARROLLO LOCAL del proyecto propio (portal web -> backend PHP -> PostgreSQL).
+# La version publicada usa Neon + Render: ver desplegar.md.
+# Uso:  cp .env.example .env   (cambie las claves)   y luego   docker compose up -d --build
+# Formulario: http://localhost:8080/        Base: contenedor deportes-db, puerto 5434 del equipo.
+services:
+  db:
+    image: postgres:17
+    container_name: deportes-db
+    environment:
+      POSTGRES_DB: deportes
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${PG_ADMIN_PASSWORD:?defina PG_ADMIN_PASSWORD en .env}
+      APP_PW: ${APP_PW:?defina APP_PW en .env}
+      CONSULTA_PW: ${CONSULTA_PW:?defina CONSULTA_PW en .env}
+      ADMIN_PW: ${ADMIN_PW:?defina ADMIN_PW en .env}
+    ports:
+      - "5434:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+      # Se ejecutan en orden alfabetico la PRIMERA vez que se crea el volumen
+      - ../../practica3/proyecto-propio/sql/esquema.sql:/docker-entrypoint-initdb.d/00-esquema.sql:ro
+      - ../../practica4/migraciones/001-dominios.sql:/docker-entrypoint-initdb.d/01-dominios.sql:ro
+      - ../../practica4/migraciones/002-referencias.sql:/docker-entrypoint-initdb.d/02-referencias.sql:ro
+      - ../../practica4/permisos/roles.sql:/opt/roles.sql:ro
+      - ./db/03-roles.sh:/docker-entrypoint-initdb.d/03-roles.sh:ro
+      - ./db/04-catalogos.sql:/docker-entrypoint-initdb.d/04-catalogos.sql:ro
+  web:
+    build: .
+    container_name: deportes-web
+    depends_on: [db]
+    ports:
+      - "8080:80"
+    volumes:
+      - ./web:/var/www/html:ro       # solo para desarrollo local: se edita y se recarga
+    environment:
+      DB_HOST: db
+      DB_NAME: deportes
+      DB_USER: app_deportes          # el rol de la aplicacion (minimo privilegio), no el administrador
+      DB_PASSWORD: ${APP_PW}
+      DB_SSLMODE: disable
+      ALLOWED_ORIGIN: ${ALLOWED_ORIGIN:-}   # solo si el formulario se aloja en otro sitio (GitHub Pages)
+volumes:
+  dbdata:
