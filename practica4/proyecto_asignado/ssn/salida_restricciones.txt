@@ -1,0 +1,20 @@
+== 1) Renglones reales que violarian cada propuesta
+                           propuesta                           | violan 
+---------------------------------------------------------------+--------
+ RECHAZADA UNIQUE(fecha, hora_utc) en dim_tiempo               |    142
+ RECHAZADA caja estricta de Mexico (lat 14..33, lon -119..-86) |   4089
+ ck_profundidad_no_neg   (profundidad >= 0)                    |      0
+ ck_coordenadas_region   (lat 5..40, lon -125..-80)            |      0
+ ck_magnitud_rango      (magnitud BETWEEN 0 AND 10)            |      0
+(5 rows)
+
+== 2) Agregarlas (las tres propuestas)
+BEGIN
+ALTER TABLE
+ALTER TABLE
+COMMIT
+== 3) Pruebas negativas (cada INSERT debe ser rechazado)
+== 4) Un renglon valido SI entra (y se deshace)
+BEGIN
+INSERT 0 1
+ROLLBACK

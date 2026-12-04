@@ -1,0 +1,105 @@
+CREATE FUNCTION
+##PRUEBA 1 · ON DELETE CASCADE: borrar un estudiante arrastra documentos, evaluaciones, teléfonos de emergencia, solicitudes, firmas y justificantes
+BEGIN
+ momento |                                                                      cuenta                                                                      
+---------+--------------------------------------------------------------------------------------------------------------------------------------------------
+ ANTES   | seleccion=14 estudiante=320 documento=538 evaluacion=534 solicitud=600 firma=883 justificante=326 actividad=252 entrenador=16 tel_emergencia=545
+(1 row)
+
+ docs_del_alumno | evals_del_alumno | telefonos_del_alumno | solicitudes_del_alumno | firmas_del_alumno 
+-----------------+------------------+----------------------+------------------------+-------------------
+               2 |                2 |                    1 |                      8 |                13
+(1 row)
+
+DELETE 1
+ momento |                                                                      cuenta                                                                      
+---------+--------------------------------------------------------------------------------------------------------------------------------------------------
+ DESPUES | seleccion=14 estudiante=319 documento=536 evaluacion=532 solicitud=592 firma=870 justificante=320 actividad=252 entrenador=16 tel_emergencia=544
+(1 row)
+
+ROLLBACK
+##PRUEBA 2 · ON DELETE CASCADE: borrar una selección sin solicitudes arrastra sus actividades
+BEGIN
+INSERT 0 1
+INSERT 0 3
+ momento |                                                                      cuenta                                                                      
+---------+--------------------------------------------------------------------------------------------------------------------------------------------------
+ ANTES   | seleccion=15 estudiante=320 documento=538 evaluacion=534 solicitud=600 firma=883 justificante=326 actividad=255 entrenador=16 tel_emergencia=545
+(1 row)
+
+DELETE 1
+ momento |                                                                      cuenta                                                                      
+---------+--------------------------------------------------------------------------------------------------------------------------------------------------
+ DESPUES | seleccion=14 estudiante=320 documento=538 evaluacion=534 solicitud=600 firma=883 justificante=326 actividad=252 entrenador=16 tel_emergencia=545
+(1 row)
+
+ROLLBACK
+##PRUEBA 3 · ON DELETE RESTRICT (cadena): borrar una selección cuya actividad ya tiene una solicitud
+BEGIN
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+ momento |                                                                      cuenta                                                                      
+---------+--------------------------------------------------------------------------------------------------------------------------------------------------
+ ANTES   | seleccion=15 estudiante=320 documento=538 evaluacion=534 solicitud=601 firma=883 justificante=326 actividad=253 entrenador=16 tel_emergencia=545
+(1 row)
+
+ROLLBACK
+       momento       |                                                                      cuenta                                                                      
+---------------------+--------------------------------------------------------------------------------------------------------------------------------------------------
+ DESPUES (revertido) | seleccion=14 estudiante=320 documento=538 evaluacion=534 solicitud=600 firma=883 justificante=326 actividad=252 entrenador=16 tel_emergencia=545
+(1 row)
+
+##PRUEBA 4 · ON DELETE RESTRICT: borrar una selección que todavía tiene integrantes
+BEGIN
+INSERT 0 1
+UPDATE 3
+ momento |                                                                      cuenta                                                                      | integrantes 
+---------+--------------------------------------------------------------------------------------------------------------------------------------------------+-------------
+ ANTES   | seleccion=15 estudiante=320 documento=538 evaluacion=534 solicitud=600 firma=883 justificante=326 actividad=252 entrenador=16 tel_emergencia=545 |           3
+(1 row)
+
+ROLLBACK
+       momento       |                                                                      cuenta                                                                      
+---------------------+--------------------------------------------------------------------------------------------------------------------------------------------------
+ DESPUES (revertido) | seleccion=14 estudiante=320 documento=538 evaluacion=534 solicitud=600 firma=883 justificante=326 actividad=252 entrenador=16 tel_emergencia=545
+(1 row)
+
+##PRUEBA 5 · ON DELETE RESTRICT: borrar un deporte con selecciones
+##PRUEBA 6 · ON DELETE RESTRICT: borrar un entrenador que dirige una selección
+BEGIN
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+ROLLBACK
+##PRUEBA 7 · ON DELETE RESTRICT: borrar a un gestor que ya firmó solicitudes (tabla autorizacion)
+##PRUEBA 8 · ON DELETE CASCADE (jerarquía): borrar a un entrenador sin selección ni firmas se lleva su fila de subtipo
+BEGIN
+ momento |                                                                      cuenta                                                                      
+---------+--------------------------------------------------------------------------------------------------------------------------------------------------
+ ANTES   | seleccion=14 estudiante=320 documento=538 evaluacion=534 solicitud=600 firma=883 justificante=326 actividad=252 entrenador=16 tel_emergencia=545
+(1 row)
+
+DELETE 1
+ momento |                                                                      cuenta                                                                      
+---------+--------------------------------------------------------------------------------------------------------------------------------------------------
+ DESPUES | seleccion=14 estudiante=320 documento=538 evaluacion=534 solicitud=600 firma=883 justificante=326 actividad=252 entrenador=15 tel_emergencia=545
+(1 row)
+
+ROLLBACK
+##PRUEBA 9 · ON UPDATE CASCADE: cambiar la boleta de un estudiante; sus hijos la siguen
+BEGIN
+ docs_antes 
+------------
+          1
+(1 row)
+
+UPDATE 1
+ docs_con_boleta_nueva | docs_con_boleta_vieja | solicitudes_con_boleta_nueva 
+-----------------------+-----------------------+------------------------------
+                     1 |                     0 |                            1
+(1 row)
+
+ROLLBACK
+##PRUEBA 10 · ON UPDATE RESTRICT: no se puede rechazar una solicitud que ya generó justificante
+##PRUEBA 11 · INSERT con clave foránea inexistente (selección 999)

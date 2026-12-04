@@ -1,0 +1,13 @@
+id_deporte,nombre,descripcion,estado
+1,Futbol soccer,Deporte de conjunto,activo
+2,Basquetbol,Deporte de conjunto,activo
+3,Voleibol,Deporte de conjunto,activo
+4,Natacion,Deporte individual,activo
+5,Atletismo,Pruebas de pista y campo,activo
+6,Beisbol,Deporte de conjunto,activo
+7,Tae kwon do,Artes marciales,activo
+8,Ajedrez,Deporte mental,activo
+9,Futbol americano,Deporte de conjunto,activo
+10,Tenis de mesa,Deporte de raqueta,activo
+11,Badminton,Deporte de raqueta,activo
+12,Halterofilia,Fuerza,activo

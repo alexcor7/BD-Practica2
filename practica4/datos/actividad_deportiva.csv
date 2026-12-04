@@ -1,0 +1,253 @@
+id_seleccion,num_actividad,tipo_actividad,fecha,hora_inicio,hora_fin,lugar
+1,1,entrenamiento,2026-08-07,18:00,20:30,Auditorio deportivo
+1,2,entrenamiento,2026-08-20,16:30,19:00,Cancha 1 ESCOM
+1,3,entrenamiento,2026-08-24,14:00,16:30,Alberca Olimpica IPN
+1,4,otro,2026-09-13,14:30,16:00,Cancha 1 ESCOM
+1,5,entrenamiento,2026-09-23,14:00,16:00,Pista de atletismo Zacatenco
+1,6,entrenamiento,2026-10-01,09:30,12:00,Auditorio deportivo
+1,7,otro,2026-10-05,07:00,09:00,Gimnasio ESCOM
+1,8,entrenamiento,2026-10-29,07:30,10:00,Estadio Wilfrido Massieu
+1,9,competencia,2026-10-30,17:30,20:00,Gimnasio ESCOM
+1,10,competencia,2026-11-08,07:00,08:30,Pista de atletismo Zacatenco
+1,11,competencia,2026-11-09,16:30,18:00,Cancha 1 ESCOM
+1,12,partido,2026-11-20,16:30,18:00,Cancha 2 ESCOM
+1,13,entrenamiento,2026-11-30,18:00,20:00,Auditorio deportivo
+1,14,entrenamiento,2026-12-02,17:30,20:00,Cancha 1 ESCOM
+1,15,entrenamiento,2026-12-04,14:30,16:30,Gimnasio ESCOM
+1,16,otro,2026-12-06,18:00,20:00,Alberca Olimpica IPN
+1,17,entrenamiento,2026-12-11,18:00,20:30,Cancha 2 ESCOM
+1,18,entrenamiento,2026-12-18,16:00,18:00,Gimnasio ESCOM
+2,1,entrenamiento,2026-08-11,14:00,16:30,Alberca Olimpica IPN
+2,2,entrenamiento,2026-08-22,14:00,16:30,Estadio Wilfrido Massieu
+2,3,entrenamiento,2026-08-26,16:00,17:30,Pista de atletismo Zacatenco
+2,4,entrenamiento,2026-09-21,17:30,19:00,Estadio Wilfrido Massieu
+2,5,entrenamiento,2026-10-01,16:00,18:30,Alberca Olimpica IPN
+2,6,entrenamiento,2026-10-04,16:00,18:00,Cancha 2 ESCOM
+2,7,competencia,2026-10-11,17:30,19:30,Gimnasio ESCOM
+2,8,entrenamiento,2026-10-15,09:30,11:00,Cancha 1 ESCOM
+2,9,entrenamiento,2026-10-23,17:30,19:30,Estadio Wilfrido Massieu
+2,10,entrenamiento,2026-11-04,16:30,19:00,Auditorio deportivo
+2,11,partido,2026-11-14,18:00,20:30,Cancha 1 ESCOM
+2,12,partido,2026-11-23,09:30,12:00,Estadio Wilfrido Massieu
+2,13,entrenamiento,2026-11-25,11:30,13:00,Gimnasio ESCOM
+2,14,entrenamiento,2026-11-29,09:30,11:30,Auditorio deportivo
+2,15,entrenamiento,2026-11-30,16:30,18:00,Estadio Wilfrido Massieu
+2,16,entrenamiento,2026-12-02,18:00,19:30,Cancha 2 ESCOM
+2,17,entrenamiento,2026-12-08,09:00,11:30,Gimnasio ESCOM
+2,18,partido,2026-12-16,16:30,18:30,Alberca Olimpica IPN
+3,1,entrenamiento,2026-08-03,07:00,09:30,Gimnasio ESCOM
+3,2,entrenamiento,2026-08-12,09:30,11:30,Auditorio deportivo
+3,3,entrenamiento,2026-08-18,07:00,09:30,Cancha 2 ESCOM
+3,4,entrenamiento,2026-09-12,09:30,12:00,Pista de atletismo Zacatenco
+3,5,partido,2026-09-13,09:00,10:30,Estadio Wilfrido Massieu
+3,6,entrenamiento,2026-09-27,16:00,17:30,Alberca Olimpica IPN
+3,7,competencia,2026-10-05,11:00,12:30,Pista de atletismo Zacatenco
+3,8,otro,2026-10-10,18:30,20:00,Alberca Olimpica IPN
+3,9,entrenamiento,2026-10-20,09:30,12:00,Auditorio deportivo
+3,10,partido,2026-10-26,16:30,18:00,Estadio Wilfrido Massieu
+3,11,entrenamiento,2026-11-05,16:00,18:30,Auditorio deportivo
+3,12,entrenamiento,2026-11-07,09:00,10:30,Cancha 1 ESCOM
+3,13,entrenamiento,2026-11-08,14:00,16:30,Pista de atletismo Zacatenco
+3,14,otro,2026-11-18,18:00,20:00,Cancha 1 ESCOM
+3,15,otro,2026-11-27,17:30,19:00,Cancha 1 ESCOM
+3,16,entrenamiento,2026-12-22,14:30,16:00,Auditorio deportivo
+3,17,entrenamiento,2026-12-28,18:00,19:30,Auditorio deportivo
+3,18,partido,2026-12-30,16:30,19:00,Cancha 1 ESCOM
+4,1,entrenamiento,2026-08-09,16:00,18:30,Gimnasio ESCOM
+4,2,entrenamiento,2026-08-18,11:30,13:00,Auditorio deportivo
+4,3,entrenamiento,2026-08-28,07:00,09:00,Estadio Wilfrido Massieu
+4,4,partido,2026-09-05,11:00,13:00,Pista de atletismo Zacatenco
+4,5,entrenamiento,2026-09-07,07:30,10:00,Auditorio deportivo
+4,6,entrenamiento,2026-09-15,18:00,20:00,Gimnasio ESCOM
+4,7,competencia,2026-09-17,07:00,09:00,Auditorio deportivo
+4,8,entrenamiento,2026-09-25,16:30,18:00,Pista de atletismo Zacatenco
+4,9,entrenamiento,2026-10-04,09:00,10:30,Gimnasio ESCOM
+4,10,entrenamiento,2026-10-15,09:00,11:00,Gimnasio ESCOM
+4,11,partido,2026-10-27,07:00,09:30,Pista de atletismo Zacatenco
+4,12,partido,2026-10-30,07:00,09:30,Auditorio deportivo
+4,13,entrenamiento,2026-11-01,07:00,09:00,Auditorio deportivo
+4,14,entrenamiento,2026-11-02,17:00,19:00,Gimnasio ESCOM
+4,15,entrenamiento,2026-11-11,14:30,16:00,Auditorio deportivo
+4,16,partido,2026-11-25,18:00,20:00,Estadio Wilfrido Massieu
+4,17,partido,2026-12-05,18:30,20:30,Pista de atletismo Zacatenco
+4,18,partido,2026-12-16,14:00,16:00,Cancha 2 ESCOM
+5,1,entrenamiento,2026-08-03,14:00,15:30,Pista de atletismo Zacatenco
+5,2,entrenamiento,2026-08-05,17:00,19:00,Auditorio deportivo
+5,3,competencia,2026-08-10,18:00,19:30,Auditorio deportivo
+5,4,entrenamiento,2026-08-13,16:00,17:30,Pista de atletismo Zacatenco
+5,5,partido,2026-09-01,09:30,11:00,Cancha 2 ESCOM
+5,6,entrenamiento,2026-09-14,07:00,09:30,Alberca Olimpica IPN
+5,7,entrenamiento,2026-09-27,17:00,18:30,Auditorio deportivo
+5,8,entrenamiento,2026-09-28,14:00,15:30,Cancha 1 ESCOM
+5,9,partido,2026-10-07,17:30,19:00,Alberca Olimpica IPN
+5,10,entrenamiento,2026-10-08,09:00,10:30,Alberca Olimpica IPN
+5,11,partido,2026-10-15,14:30,16:30,Auditorio deportivo
+5,12,entrenamiento,2026-10-16,11:30,14:00,Pista de atletismo Zacatenco
+5,13,entrenamiento,2026-11-18,18:30,20:30,Cancha 2 ESCOM
+5,14,entrenamiento,2026-11-23,11:30,14:00,Cancha 2 ESCOM
+5,15,entrenamiento,2026-12-02,09:30,11:00,Cancha 1 ESCOM
+5,16,entrenamiento,2026-12-05,09:00,11:30,Cancha 2 ESCOM
+5,17,entrenamiento,2026-12-18,11:30,14:00,Gimnasio ESCOM
+5,18,competencia,2026-12-19,17:30,19:30,Estadio Wilfrido Massieu
+6,1,entrenamiento,2026-08-12,11:30,13:30,Estadio Wilfrido Massieu
+6,2,competencia,2026-08-31,14:30,17:00,Cancha 2 ESCOM
+6,3,competencia,2026-09-15,18:00,20:30,Auditorio deportivo
+6,4,entrenamiento,2026-09-16,14:00,16:00,Cancha 2 ESCOM
+6,5,entrenamiento,2026-09-30,11:00,13:30,Auditorio deportivo
+6,6,entrenamiento,2026-10-23,18:30,21:00,Auditorio deportivo
+6,7,entrenamiento,2026-10-29,17:00,19:00,Cancha 2 ESCOM
+6,8,entrenamiento,2026-11-01,11:00,13:00,Gimnasio ESCOM
+6,9,entrenamiento,2026-11-11,07:00,08:30,Estadio Wilfrido Massieu
+6,10,entrenamiento,2026-11-22,18:30,20:00,Estadio Wilfrido Massieu
+6,11,entrenamiento,2026-11-28,16:30,18:00,Pista de atletismo Zacatenco
+6,12,entrenamiento,2026-11-30,16:30,19:00,Estadio Wilfrido Massieu
+6,13,entrenamiento,2026-12-06,18:00,20:00,Auditorio deportivo
+6,14,entrenamiento,2026-12-08,07:00,08:30,Gimnasio ESCOM
+6,15,partido,2026-12-09,09:00,11:00,Cancha 2 ESCOM
+6,16,competencia,2026-12-12,16:30,19:00,Cancha 1 ESCOM
+6,17,partido,2026-12-19,07:00,08:30,Auditorio deportivo
+6,18,competencia,2026-12-21,11:30,13:00,Pista de atletismo Zacatenco
+7,1,competencia,2026-08-14,14:30,17:00,Pista de atletismo Zacatenco
+7,2,entrenamiento,2026-08-20,18:30,21:00,Alberca Olimpica IPN
+7,3,competencia,2026-08-25,18:00,19:30,Cancha 1 ESCOM
+7,4,entrenamiento,2026-09-04,17:00,19:30,Pista de atletismo Zacatenco
+7,5,entrenamiento,2026-09-05,16:30,19:00,Estadio Wilfrido Massieu
+7,6,partido,2026-09-08,17:00,19:30,Auditorio deportivo
+7,7,competencia,2026-09-10,16:30,19:00,Auditorio deportivo
+7,8,partido,2026-09-17,07:30,10:00,Cancha 2 ESCOM
+7,9,entrenamiento,2026-10-09,09:30,11:30,Cancha 1 ESCOM
+7,10,partido,2026-10-14,17:00,19:30,Estadio Wilfrido Massieu
+7,11,competencia,2026-10-23,17:30,19:00,Gimnasio ESCOM
+7,12,entrenamiento,2026-11-18,14:30,16:00,Gimnasio ESCOM
+7,13,partido,2026-11-28,07:30,09:00,Cancha 1 ESCOM
+7,14,competencia,2026-12-04,18:00,20:30,Cancha 2 ESCOM
+7,15,otro,2026-12-15,18:00,20:30,Gimnasio ESCOM
+7,16,partido,2026-12-24,17:00,19:30,Pista de atletismo Zacatenco
+7,17,otro,2026-12-27,07:30,09:30,Cancha 1 ESCOM
+7,18,entrenamiento,2026-12-28,16:30,19:00,Auditorio deportivo
+8,1,partido,2026-08-04,16:30,18:30,Auditorio deportivo
+8,2,entrenamiento,2026-08-08,18:30,20:00,Cancha 2 ESCOM
+8,3,entrenamiento,2026-08-09,11:30,13:00,Estadio Wilfrido Massieu
+8,4,entrenamiento,2026-08-15,18:00,20:30,Cancha 2 ESCOM
+8,5,entrenamiento,2026-08-20,16:30,19:00,Auditorio deportivo
+8,6,entrenamiento,2026-08-27,14:00,15:30,Cancha 1 ESCOM
+8,7,partido,2026-08-30,14:30,17:00,Gimnasio ESCOM
+8,8,entrenamiento,2026-09-15,14:30,16:30,Gimnasio ESCOM
+8,9,partido,2026-09-17,14:30,17:00,Cancha 2 ESCOM
+8,10,partido,2026-09-19,09:00,10:30,Gimnasio ESCOM
+8,11,entrenamiento,2026-09-24,17:30,19:00,Auditorio deportivo
+8,12,otro,2026-10-04,07:00,08:30,Alberca Olimpica IPN
+8,13,entrenamiento,2026-10-12,07:30,09:30,Alberca Olimpica IPN
+8,14,partido,2026-10-14,16:30,18:00,Cancha 1 ESCOM
+8,15,entrenamiento,2026-11-29,16:30,18:30,Pista de atletismo Zacatenco
+8,16,entrenamiento,2026-11-30,07:00,09:00,Cancha 2 ESCOM
+8,17,competencia,2026-12-02,17:30,19:30,Cancha 1 ESCOM
+8,18,entrenamiento,2026-12-23,09:00,10:30,Cancha 1 ESCOM
+9,1,entrenamiento,2026-08-07,07:00,09:00,Auditorio deportivo
+9,2,entrenamiento,2026-08-17,18:00,20:30,Cancha 2 ESCOM
+9,3,entrenamiento,2026-08-21,11:30,14:00,Alberca Olimpica IPN
+9,4,entrenamiento,2026-08-31,14:30,16:30,Estadio Wilfrido Massieu
+9,5,otro,2026-09-09,09:00,10:30,Pista de atletismo Zacatenco
+9,6,entrenamiento,2026-09-16,07:00,08:30,Cancha 2 ESCOM
+9,7,partido,2026-09-22,17:30,19:00,Gimnasio ESCOM
+9,8,entrenamiento,2026-09-28,17:30,19:30,Gimnasio ESCOM
+9,9,entrenamiento,2026-10-05,09:30,11:00,Alberca Olimpica IPN
+9,10,entrenamiento,2026-10-09,16:30,18:00,Gimnasio ESCOM
+9,11,partido,2026-10-24,07:00,09:00,Auditorio deportivo
+9,12,otro,2026-11-11,07:00,09:00,Pista de atletismo Zacatenco
+9,13,competencia,2026-11-13,09:30,11:00,Auditorio deportivo
+9,14,partido,2026-11-24,11:00,13:00,Estadio Wilfrido Massieu
+9,15,entrenamiento,2026-12-05,11:00,12:30,Gimnasio ESCOM
+9,16,entrenamiento,2026-12-13,07:30,10:00,Gimnasio ESCOM
+9,17,entrenamiento,2026-12-21,18:00,20:00,Estadio Wilfrido Massieu
+9,18,partido,2026-12-24,18:30,20:00,Gimnasio ESCOM
+10,1,entrenamiento,2026-08-05,07:30,09:30,Cancha 1 ESCOM
+10,2,partido,2026-08-12,11:00,12:30,Auditorio deportivo
+10,3,entrenamiento,2026-08-29,16:00,18:30,Gimnasio ESCOM
+10,4,entrenamiento,2026-09-17,09:30,11:30,Gimnasio ESCOM
+10,5,entrenamiento,2026-09-24,11:00,13:00,Cancha 1 ESCOM
+10,6,partido,2026-09-25,17:30,20:00,Gimnasio ESCOM
+10,7,competencia,2026-10-04,17:00,19:30,Gimnasio ESCOM
+10,8,entrenamiento,2026-10-05,09:30,11:00,Gimnasio ESCOM
+10,9,entrenamiento,2026-10-24,11:00,13:30,Gimnasio ESCOM
+10,10,partido,2026-10-25,07:00,08:30,Alberca Olimpica IPN
+10,11,partido,2026-10-27,16:00,18:30,Alberca Olimpica IPN
+10,12,entrenamiento,2026-10-30,07:30,09:30,Alberca Olimpica IPN
+10,13,competencia,2026-10-31,07:00,09:00,Auditorio deportivo
+10,14,partido,2026-11-01,17:00,19:30,Cancha 2 ESCOM
+10,15,partido,2026-12-04,11:30,13:00,Cancha 1 ESCOM
+10,16,competencia,2026-12-14,11:30,13:30,Cancha 1 ESCOM
+10,17,competencia,2026-12-24,09:00,11:30,Cancha 2 ESCOM
+10,18,entrenamiento,2026-12-28,16:30,19:00,Pista de atletismo Zacatenco
+11,1,entrenamiento,2026-08-13,11:00,12:30,Auditorio deportivo
+11,2,competencia,2026-08-19,16:30,18:00,Alberca Olimpica IPN
+11,3,entrenamiento,2026-09-04,09:00,10:30,Cancha 2 ESCOM
+11,4,entrenamiento,2026-09-14,11:00,13:30,Pista de atletismo Zacatenco
+11,5,entrenamiento,2026-09-18,09:30,12:00,Pista de atletismo Zacatenco
+11,6,partido,2026-09-26,18:30,21:00,Gimnasio ESCOM
+11,7,entrenamiento,2026-10-22,07:00,08:30,Cancha 2 ESCOM
+11,8,entrenamiento,2026-10-24,07:30,09:00,Cancha 2 ESCOM
+11,9,competencia,2026-10-30,18:00,19:30,Alberca Olimpica IPN
+11,10,partido,2026-11-02,14:30,16:00,Auditorio deportivo
+11,11,entrenamiento,2026-11-05,11:00,13:00,Alberca Olimpica IPN
+11,12,otro,2026-11-19,11:30,14:00,Gimnasio ESCOM
+11,13,competencia,2026-11-30,11:00,13:00,Cancha 2 ESCOM
+11,14,entrenamiento,2026-12-03,16:30,18:30,Auditorio deportivo
+11,15,entrenamiento,2026-12-10,11:00,12:30,Cancha 2 ESCOM
+11,16,entrenamiento,2026-12-15,11:00,13:30,Cancha 2 ESCOM
+11,17,entrenamiento,2026-12-20,18:00,20:30,Alberca Olimpica IPN
+11,18,entrenamiento,2026-12-26,16:30,18:30,Alberca Olimpica IPN
+12,1,competencia,2026-08-09,17:00,18:30,Auditorio deportivo
+12,2,entrenamiento,2026-08-14,07:30,09:00,Alberca Olimpica IPN
+12,3,entrenamiento,2026-08-17,14:30,16:30,Estadio Wilfrido Massieu
+12,4,partido,2026-08-23,14:00,16:00,Estadio Wilfrido Massieu
+12,5,entrenamiento,2026-08-26,11:00,12:30,Gimnasio ESCOM
+12,6,entrenamiento,2026-08-27,17:00,19:00,Pista de atletismo Zacatenco
+12,7,entrenamiento,2026-08-29,17:00,19:00,Estadio Wilfrido Massieu
+12,8,partido,2026-09-02,16:30,19:00,Auditorio deportivo
+12,9,entrenamiento,2026-09-12,11:30,13:00,Cancha 2 ESCOM
+12,10,entrenamiento,2026-09-18,09:00,11:00,Pista de atletismo Zacatenco
+12,11,competencia,2026-09-21,17:00,18:30,Cancha 2 ESCOM
+12,12,entrenamiento,2026-09-27,16:30,18:30,Gimnasio ESCOM
+12,13,competencia,2026-09-28,11:00,13:30,Auditorio deportivo
+12,14,entrenamiento,2026-10-02,11:30,13:00,Alberca Olimpica IPN
+12,15,partido,2026-10-22,07:30,09:00,Estadio Wilfrido Massieu
+12,16,entrenamiento,2026-10-30,18:00,20:30,Cancha 2 ESCOM
+12,17,entrenamiento,2026-11-06,11:30,14:00,Cancha 2 ESCOM
+12,18,partido,2026-12-20,07:00,09:30,Pista de atletismo Zacatenco
+13,1,entrenamiento,2026-08-18,17:00,19:00,Auditorio deportivo
+13,2,entrenamiento,2026-08-24,11:00,13:30,Alberca Olimpica IPN
+13,3,partido,2026-08-25,18:30,21:00,Gimnasio ESCOM
+13,4,partido,2026-08-31,18:30,21:00,Auditorio deportivo
+13,5,entrenamiento,2026-09-07,07:00,08:30,Cancha 2 ESCOM
+13,6,partido,2026-09-17,07:30,09:30,Auditorio deportivo
+13,7,partido,2026-09-29,11:00,12:30,Cancha 1 ESCOM
+13,8,partido,2026-10-06,17:30,20:00,Pista de atletismo Zacatenco
+13,9,entrenamiento,2026-10-08,09:30,11:00,Estadio Wilfrido Massieu
+13,10,entrenamiento,2026-10-20,09:30,11:00,Cancha 1 ESCOM
+13,11,entrenamiento,2026-10-24,18:30,21:00,Auditorio deportivo
+13,12,partido,2026-10-27,07:30,10:00,Auditorio deportivo
+13,13,entrenamiento,2026-11-15,18:00,20:30,Pista de atletismo Zacatenco
+13,14,entrenamiento,2026-11-21,16:30,18:00,Pista de atletismo Zacatenco
+13,15,entrenamiento,2026-12-01,07:30,10:00,Gimnasio ESCOM
+13,16,entrenamiento,2026-12-08,11:00,13:30,Auditorio deportivo
+13,17,competencia,2026-12-12,07:30,09:30,Cancha 1 ESCOM
+13,18,entrenamiento,2026-12-23,17:30,19:00,Cancha 2 ESCOM
+14,1,entrenamiento,2026-08-04,14:00,16:00,Estadio Wilfrido Massieu
+14,2,entrenamiento,2026-08-06,17:00,19:30,Alberca Olimpica IPN
+14,3,partido,2026-08-08,11:00,13:00,Estadio Wilfrido Massieu
+14,4,partido,2026-08-31,17:30,19:30,Estadio Wilfrido Massieu
+14,5,entrenamiento,2026-09-05,16:30,19:00,Estadio Wilfrido Massieu
+14,6,entrenamiento,2026-09-06,07:00,09:30,Alberca Olimpica IPN
+14,7,competencia,2026-09-09,18:30,20:00,Cancha 2 ESCOM
+14,8,partido,2026-09-14,07:00,09:00,Auditorio deportivo
+14,9,competencia,2026-09-18,16:30,18:00,Alberca Olimpica IPN
+14,10,entrenamiento,2026-09-29,17:30,20:00,Auditorio deportivo
+14,11,entrenamiento,2026-11-01,16:30,18:30,Auditorio deportivo
+14,12,entrenamiento,2026-11-03,09:00,11:30,Gimnasio ESCOM
+14,13,partido,2026-11-13,18:00,20:00,Estadio Wilfrido Massieu
+14,14,competencia,2026-12-14,18:00,19:30,Pista de atletismo Zacatenco
+14,15,competencia,2026-12-19,16:30,19:00,Gimnasio ESCOM
+14,16,entrenamiento,2026-12-23,18:30,20:00,Cancha 1 ESCOM
+14,17,entrenamiento,2026-12-27,09:30,12:00,Auditorio deportivo
+14,18,entrenamiento,2026-12-28,18:30,20:00,Cancha 2 ESCOM
