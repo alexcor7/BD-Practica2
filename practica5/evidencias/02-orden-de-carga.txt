@@ -1,0 +1,35 @@
+--- Intento 1: documento_medico (hija) ANTES que estudiante (padre) ---
+CREATE TABLE AS
+COPY 538
+--- Intento 2: estudiante ANTES que seleccion (todo estudiante exige una selección) ---
+ERROR:  insert or update on table "documento_medico" violates foreign key constraint "fk_documento_estudiante"
+DETAIL:  Key (boleta)=(2022630518) is not present in table "estudiante".
+CREATE TABLE AS
+COPY 320
+ERROR:  insert or update on table "estudiante" violates foreign key constraint "fk_estudiante_seleccion"
+DETAIL:  Key (id_seleccion)=(11) is not present in table "seleccion".
+--- Intento 3: el orden de poblar/carga.sql: deporte, personal_deportivo, entrenador, seleccion, estudiante, documento_medico ---
+BEGIN
+CREATE TABLE AS
+CREATE TABLE AS
+CREATE TABLE AS
+CREATE TABLE AS
+CREATE TABLE AS
+COPY 12
+COPY 20
+COPY 16
+COPY 4
+COPY 14
+INSERT 0 12
+INSERT 0 20
+INSERT 0 16
+INSERT 0 4
+INSERT 0 14
+INSERT 0 320
+INSERT 0 538
+COMMIT
+ selecciones | estudiantes | documentos 
+-------------+-------------+------------
+          14 |         320 |        538
+(1 row)
+

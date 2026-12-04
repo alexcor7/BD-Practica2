@@ -1,0 +1,141 @@
+Pager usage is off.
+##CASO 1 · INSERT ... SELECT: abrir la evaluación de beca del semestre para todo estudiante activo
+Situación: al cierre del semestre se evalúa a todo estudiante activo (todos pertenecen a una selección), copiando su promedio y adeudos actuales.
+ evaluaciones_antes 
+--------------------
+                534
+(1 row)
+
+INSERT 0 320
+ evaluaciones_despues 
+----------------------
+                  854
+(1 row)
+
+##CASO 1b · El renglón ya existe: la misma carga corre otra vez el mismo día
+Sin ON CONFLICT el gestor rechaza (una evaluación por estudiante y día):
+Con ON CONFLICT ... DO UPDATE la evaluación del día se actualiza en lugar de duplicarse:
+INSERT 0 320
+ evaluaciones_tras_repetir 
+---------------------------
+                       854
+(1 row)
+
+##CASO 2a · UPDATE que depende de otra tabla (UPDATE ... FROM) junto con las firmas
+Situación: una solicitud que sigue pendiente cuando la actividad ya pasó se rechaza: el gestor registra su firma "rechazada" y la solicitud pasa a rechazada. Ambas cosas van en una transacción porque el estado debe concordar con las firmas.
+ pendientes_de_actividades_pasadas 
+-----------------------------------
+                               150
+(1 row)
+
+BEGIN
+INSERT 0 150
+UPDATE 150
+COMMIT
+   estado   | count 
+------------+-------
+ autorizada |   326
+ pendiente  |    27
+ rechazada  |   247
+(3 rows)
+
+##CASO 2b · UPDATE con CASE: clasificar el estado de cada selección por número de integrantes activos
+Regla: al menos un integrante activo -> activa; ninguno -> inactiva (el esquema solo admite esos dos estados).
+  estado  | selecciones_antes 
+----------+-------------------
+ activa   |                13
+ inactiva |                 1
+(2 rows)
+
+UPDATE 14
+ estado | selecciones_despues 
+--------+---------------------
+ activa |                  14
+(1 row)
+
+##CASO 3a · Borrado LÓGICO: dar de baja a quienes ingresaron en 2022 (egresaron)
+ total | activos_antes 
+-------+---------------
+   320 |           320
+(1 row)
+
+UPDATE 82
+ total | activos_despues 
+-------+-----------------
+   320 |             238
+(1 row)
+
+##CASO 3b · DELETE con subconsulta: depurar documentos vencidos hace más de 180 días de estudiantes ya dados de baja
+ documentos_antes 
+------------------
+              538
+(1 row)
+
+DELETE 26
+ documentos_despues 
+--------------------
+                512
+(1 row)
+
+ estudiantes_de_baja_conservan_su_fila 
+---------------------------------------
+                                    82
+(1 row)
+
+##CASO 4 · Transacción con 4 tablas, punto de recuperación, reversión parcial y confirmación
+Situación: se autorizan tres solicitudes pendientes (firmas faltantes del entrenador y del gestor, estado y justificante). Al autorizar la segunda se advierte que era de otro alumno y se revierte.
+ momento | id_solicitud |  estado   | firmas | justificantes 
+---------+--------------+-----------+--------+---------------
+ antes   |          121 | pendiente |      0 |             0
+ antes   |          311 | pendiente |      1 |             0
+ antes   |          511 | pendiente |      1 |             0
+(3 rows)
+
+CREATE FUNCTION
+BEGIN
+ autorizar 
+-----------
+ 
+(1 row)
+
+SAVEPOINT
+ autorizar 
+-----------
+ 
+(1 row)
+
+      momento       | id_solicitud |   estado   
+--------------------+--------------+------------
+ dentro, tras la 2a |          121 | autorizada
+ dentro, tras la 2a |          311 | autorizada
+ dentro, tras la 2a |          511 | pendiente
+(3 rows)
+
+ROLLBACK
+ autorizar 
+-----------
+ 
+(1 row)
+
+COMMIT
+ momento | id_solicitud |   estado   | firmas | justificantes 
+---------+--------------+------------+--------+---------------
+ despues |          121 | autorizada |      2 |             1
+ despues |          311 | pendiente  |      1 |             0
+ despues |          511 | autorizada |      2 |             1
+(3 rows)
+
+##CASO 5 · Transacción que falla a la mitad por violar una restricción
+ momento |  estado   | justificantes 
+---------+-----------+---------------
+ antes   | pendiente |             0
+(1 row)
+
+BEGIN
+UPDATE 1
+ROLLBACK
+ momento |  estado   | justificantes 
+---------+-----------+---------------
+ despues | pendiente |             0
+(1 row)
+

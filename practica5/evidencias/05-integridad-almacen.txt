@@ -1,0 +1,107 @@
+Pager usage is off.
+##A · Tamaño de cada tabla
+              t              | count  
+-----------------------------+--------
+ dim_economia                |     32
+ dim_zonas                   |     32
+ fact_impacto_sismos_imputed | 196576
+ dim_sismos                  | 319592
+ dim_tiempo                  | 319592
+(5 rows)
+
+##B · Claves foráneas DECLARADAS en el esquema
+            tabla            |                   conname                    |                           definicion                           
+-----------------------------+----------------------------------------------+----------------------------------------------------------------
+ dim_economia                | dim_economia_pkey                            | PRIMARY KEY (id_economia)
+ dim_sismos                  | dim_sismos_pkey                              | PRIMARY KEY (id_sismo)
+ dim_tiempo                  | dim_tiempo_pkey                              | PRIMARY KEY (id_tiempo)
+ dim_zonas                   | dim_zonas_pkey                               | PRIMARY KEY (id_zonas)
+ ssn_catalogo                | ssn_catalogo_pkey                            | PRIMARY KEY (fecha_utc, hora_utc, latitud, longitud)
+ fact_impacto_sismos_imputed | fact_impacto_sismos_imputed_id_economia_fkey | FOREIGN KEY (id_economia) REFERENCES dim_economia(id_economia)
+ fact_impacto_sismos_imputed | fact_impacto_sismos_imputed_id_sismo_fkey    | FOREIGN KEY (id_sismo) REFERENCES dim_sismos(id_sismo)
+ fact_impacto_sismos_imputed | fact_impacto_sismos_imputed_id_tiempo_fkey   | FOREIGN KEY (id_tiempo) REFERENCES dim_tiempo(id_tiempo)
+ fact_impacto_sismos_imputed | fact_impacto_sismos_imputed_id_zonas_fkey    | FOREIGN KEY (id_zonas) REFERENCES dim_zonas(id_zonas)
+(9 rows)
+
+##C · Granularidad: ¿cuántos renglones de hechos por sismo?
+ renglones_por_sismo | sismos 
+---------------------+--------
+                   1 | 196576
+(1 row)
+
+ sismos_sin_hechos 
+-------------------
+            123016
+(1 row)
+
+##D · Hechos que apuntan a dimensiones inexistentes (deben salir en 0)
+ sin_sismo | sin_zona | sin_economia | sin_tiempo 
+-----------+----------+--------------+------------
+         0 |        0 |            0 |          0
+(1 row)
+
+##E · Relaciones del EER que NO están como clave foránea
+   E1 · ocurre_en (SISMO–TIEMPO): ¿el hecho siempre une el sismo n con el tiempo n?
+ hechos | con_id_sismo_igual_id_tiempo 
+--------+------------------------------
+ 196576 |                       196576
+(1 row)
+
+   E2 · posee (ENTIDAD–PERFIL): ¿la zona y la economía de un hecho son la misma entidad federativa?
+ hechos | misma_entidad | entidad_distinta 
+--------+---------------+------------------
+ 196576 |        196576 |                0
+(1 row)
+
+ id_zonas |         zona         | id_economia |       economia       
+----------+----------------------+-------------+----------------------
+        4 | Coahuila de Zaragoza |           4 | Chiapas
+        5 | Colima               |           5 | Chihuahua
+        6 | Chiapas              |           6 | Ciudad de México
+        7 | Chihuahua            |           7 | Coahuila de Zaragoza
+        8 | Ciudad de Mexico     |           8 | Colima
+(5 rows)
+
+##F · Claves candidatas que el esquema no declara: ¿los datos las cumplen?
+   F1 · PRIMARY KEY (id_sismo, id_zonas, id_economia, id_tiempo) en la tabla de hechos: grupos repetidos
+ grupos_repetidos 
+------------------
+                0
+(1 row)
+
+   F2 · UNIQUE (id_sismo) en la tabla de hechos (un hecho por sismo)
+ sismos_con_mas_de_un_hecho 
+----------------------------
+                          0
+(1 row)
+
+   F3 · UNIQUE (entidad) en dim_zonas y UNIQUE (nombre_entidad) en dim_economia
+ repetidos_zonas_entidad | repetidos_economia_nombre 
+-------------------------+---------------------------
+                       0 |                         0
+(1 row)
+
+   F4 · NOT NULL en las columnas de los hechos
+ nulos_poblacion | nulos_impacto | nulos_en_llaves 
+-----------------+---------------+-----------------
+               0 |             0 |               0
+(1 row)
+
+   F5 · dim_sismos.estado: sismos sin estado
+ total  | sin_estado 
+--------+------------
+ 319592 |     115897
+(1 row)
+
+##G · Se agregan en una COPIA y se ve si los datos las cumplen
+BEGIN
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+                                                  nota                                                   
+---------------------------------------------------------------------------------------------------------
+ Las 5 restricciones se agregaron sin error: los datos las cumplen. ROLLBACK: la copia queda como estaba
+(1 row)
+
+ROLLBACK

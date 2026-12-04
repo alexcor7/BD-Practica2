@@ -1,0 +1,21 @@
+CREATE FUNCTION
+=== Resumen por tipo de comprobación ===
+           comprobacion            | comprobaciones | con_problemas 
+-----------------------------------+----------------+---------------
+ Duplicado                         |              5 |             0
+ FK huérfana                       |              4 |             0
+ Informativo: id_* que admite NULL |              4 |             0
+ Nulo en NOT NULL                  |             11 |             0
+ Nulo/vacío en NOT NULL            |              2 |             0
+(5 rows)
+
+=== Detalle: solo lo que NO salió vacío (si no hay filas, todo está bien) ===
+ comprobacion | objeto | renglones_con_problema 
+--------------+--------+------------------------
+(0 rows)
+
+=== Informativo: columnas id_* que admiten NULL (esperado si la cardinalidad mínima de la relación es 0) ===
+ objeto | renglones_con_null 
+--------+--------------------
+(0 rows)
+
