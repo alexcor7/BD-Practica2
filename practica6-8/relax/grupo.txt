@@ -1,0 +1,294 @@
+group: Deportes
+
+deporte = {
+    id_deporte:number, nombre:string, descripcion:string, estado:string
+    1, 'Futbol soccer', 'Deporte de conjunto', 'activo'
+    2, 'Basquetbol', 'Deporte de conjunto', 'activo'
+    3, 'Voleibol', 'Deporte de conjunto', 'activo'
+    4, 'Natacion', 'Deporte individual', 'activo'
+    5, 'Atletismo', 'Pruebas de pista y campo', 'activo'
+    6, 'Beisbol', 'Deporte de conjunto', 'activo'
+    7, 'Tae kwon do', 'Artes marciales', 'activo'
+    8, 'Ajedrez', 'Deporte mental', 'activo'
+    9, 'Futbol americano', 'Deporte de conjunto', 'activo'
+    10, 'Tenis de mesa', 'Deporte de raqueta', 'activo'
+}
+
+personal_deportivo = {
+    id_personal:number, nombre:string, tipo:string
+    1, 'Valeria Mendoza Vargas', 'ENTRENADOR'
+    2, 'Frida Herrera Cortés', 'ENTRENADOR'
+    3, 'Mariana Díaz Ortiz', 'ENTRENADOR'
+    4, 'Karla Cruz Navarro', 'ENTRENADOR'
+    5, 'Valeria Chávez Campos', 'ENTRENADOR'
+    6, 'Gael Jiménez Martínez', 'ENTRENADOR'
+    7, 'Karla Ríos Guerrero', 'ENTRENADOR'
+    8, 'Andrés Gutiérrez García', 'ENTRENADOR'
+    9, 'Natalia Medina Salazar', 'ENTRENADOR'
+    10, 'Eduardo Gómez', 'ENTRENADOR'
+    17, 'Daniela López Martínez', 'GESTOR'
+    18, 'Daniela Moreno Guerrero', 'GESTOR'
+    19, 'Raúl Gutiérrez Mendoza', 'GESTOR'
+    20, 'Ana Rodríguez Aguilar', 'GESTOR'
+}
+
+entrenador = {
+    id_personal:number, certificacion:string
+    1, 'Certificacion CONADE nivel 2'
+    2, 'Licencia nacional B'
+    3, 'Certificacion CONADE nivel 1'
+    4, 'Certificacion CONADE nivel 2'
+    5, 'Licencia nacional C'
+    6, 'Licencia nacional C'
+    7, 'Certificacion CONADE nivel 2'
+    8, 'Certificacion CONADE nivel 1'
+    9, 'Certificacion CONADE nivel 1'
+    10, 'Licencia nacional B'
+}
+
+gestor_deportivo = {
+    id_personal:number, cargo:string, nivel_acceso:number
+    17, 'Coordinador de eventos', 1
+    18, 'Responsable de becas', 2
+    19, 'Coordinador de eventos', 1
+    20, 'Coordinador de eventos', 1
+}
+
+seleccion = {
+    id_seleccion:number, nombre:string, rama:string, estado:string, id_deporte:number, id_entrenador:number
+    1, 'Futbol soccer varonil', 'varonil', 'activa', 1, 1
+    2, 'Futbol soccer femenil', 'femenil', 'activa', 1, 2
+    3, 'Basquetbol varonil', 'varonil', 'activa', 2, 3
+    4, 'Basquetbol femenil', 'femenil', 'activa', 2, 4
+    5, 'Voleibol varonil', 'varonil', 'activa', 3, 5
+    6, 'Voleibol femenil', 'femenil', 'activa', 3, 6
+    7, 'Natacion varonil', 'varonil', 'activa', 4, 7
+    8, 'Natacion femenil', 'femenil', 'activa', 4, 8
+    9, 'Atletismo varonil', 'varonil', 'activa', 5, 9
+    10, 'Atletismo femenil', 'femenil', 'activa', 5, 10
+}
+
+estudiante = {
+    boleta:string, nombre:string, apellido_paterno:string, apellido_materno:string, carrera:string, promedio:number, adeudos:number, id_seleccion:number
+    '2022630178', 'Adrián', 'Sánchez', 'Flores', 'IIA', 8.80, 1, 1
+    '2022630212', 'Ximena', 'Sánchez', 'Álvarez', 'IIA', 7.34, 0, 5
+    '2022630219', 'Gael', 'Campos', 'Salazar', 'ISC', 5.77, 0, 3
+    '2022630245', 'Abril', 'Pérez', 'García', 'LCD', 7.09, 1, 3
+    '2022630259', 'Mariana', 'Herrera', 'Medina', 'ISC', 9.42, 0, 4
+    '2022630270', 'Carlos', 'Soto', 'Gutiérrez', 'IIA', 8.36, 0, 2
+    '2022630290', 'Frida', 'Chávez', 'Castillo', 'IIA', 8.24, 0, 5
+    '2022630296', 'Jorge', 'Pérez', 'Jiménez', 'ISC', 7.62, 0, 3
+    '2022630308', 'Alejandra', 'Vargas', 'Ruiz', 'IIA', 8.39, 1, 2
+    '2022630342', 'José', 'Soto', 'Álvarez', 'IIA', 8.25, 0, 3
+    '2022630368', 'Mariana', 'González', 'García', 'ISC', 8.70, 0, 3
+    '2022630395', 'Gael', 'Medina', 'Guerrero', 'ISC', 8.47, 0, 4
+    '2022630434', 'Adrián', 'Moreno', 'Álvarez', 'ISC', 8.07, 0, 5
+    '2022630482', 'Daniel', 'González', 'Guerrero', 'IIA', 7.99, 0, 2
+    '2022630525', 'Sergio', 'Moreno', 'Sánchez', 'ISC', 8.11, 0, 3
+    '2022630543', 'Sofía', 'Guerrero', 'Ramírez', 'ISC', 8.24, 0, 5
+    '2022630544', 'Frida', 'Navarro', 'Vázquez', 'ISC', 8.70, 0, 2
+    '2022630592', 'Camila', 'Ríos', 'Chávez', 'ISC', 7.99, 1, 2
+    '2022630673', 'Lucía', 'Medina', 'Jiménez', 'ISC', 5.83, 0, 4
+    '2022630836', 'Camila', 'López', 'Sánchez', 'ISC', 8.59, 0, 4
+    '2022630878', 'Miguel', 'Cruz', 'López', 'IIA', 8.66, 1, 4
+    '2022630912', 'Mariana', 'Estrada', 'Ortiz', 'IIA', 7.37, 0, 2
+    '2022630962', 'Carlos', 'Soto', 'Herrera', 'ISC', 8.45, 0, 4
+    '2023630040', 'Karla', 'Torres', null, 'ISC', 8.49, 2, 1
+    '2023630090', 'Daniel', 'Soto', 'Gutiérrez', 'ISC', 7.32, 0, 1
+    '2023630102', 'Gael', 'Chávez', 'Chávez', 'LCD', 8.15, 3, 5
+    '2023630236', 'Fernanda', 'Aguilar', 'Moreno', 'IIA', 6.34, 0, 1
+    '2023630506', 'Pablo', 'Cortés', null, 'ISC', 7.99, 2, 1
+    '2023630511', 'Alejandra', 'Vargas', 'Sánchez', 'LCD', 7.90, 0, 5
+    '2023630629', 'Mariana', 'Reyes', 'Romero', 'ISC', 7.37, 0, 1
+}
+
+estudiante_telefono_emergencia = {
+    boleta:string, telefono:string
+    '2022630178', '5566035520'
+    '2022630212', '5595643292'
+    '2022630219', '5552715263'
+    '2022630245', '5504854003'
+    '2022630259', '5545563824'
+    '2022630270', '5584488839'
+    '2022630290', '5544337664'
+    '2022630296', '5551598534'
+    '2022630308', '5565434754'
+    '2022630342', '5532406487'
+    '2022630368', '5514961130'
+    '2022630395', '5538413385'
+    '2022630434', '5570567739'
+    '2022630482', '5525280291'
+    '2022630525', '5544566515'
+    '2022630543', '5539943333'
+    '2022630544', '5536398957'
+    '2022630592', '5535449682'
+    '2022630673', '5519850612'
+    '2022630836', '5533686707'
+    '2022630878', '5571931408'
+    '2022630912', '5500193723'
+    '2022630962', '5543143742'
+    '2023630040', '5584175568'
+    '2023630090', '5506363978'
+    '2023630102', '5535463495'
+    '2023630236', '5533355738'
+    '2023630506', '5583842330'
+    '2023630511', '5564356834'
+    '2023630629', '5544507702'
+}
+
+documento_medico = {
+    boleta:string, num_oficio:string, tipo_documento:string, fecha_emision:string, fecha_vencimiento:string
+    '2022630178', 'OF-001', 'constancia', '2026-08-29', '2027-08-29'
+    '2022630212', 'OF-001', 'constancia', '2026-06-16', '2027-06-16'
+    '2022630219', 'OF-001', 'examen', '2025-11-29', '2026-11-29'
+    '2022630245', 'OF-001', 'examen', '2026-06-27', '2027-06-27'
+    '2022630270', 'OF-001', 'constancia', '2026-06-18', '2027-06-18'
+    '2022630290', 'OF-001', 'examen', '2026-01-23', '2027-01-23'
+    '2022630296', 'OF-002', 'certificado', '2026-05-15', '2027-05-15'
+    '2022630308', 'OF-001', 'examen', '2026-08-25', '2027-08-25'
+    '2022630342', 'OF-001', 'examen', '2026-08-14', '2027-08-14'
+    '2022630368', 'OF-002', 'examen', '2026-07-10', '2027-07-10'
+    '2022630395', 'OF-001', 'examen', '2026-05-18', '2027-05-18'
+    '2022630434', 'OF-001', 'examen', '2026-10-17', '2027-10-17'
+    '2022630482', 'OF-001', 'certificado', '2025-07-28', '2026-07-28'
+    '2022630525', 'OF-001', 'constancia', '2026-08-06', '2027-08-06'
+    '2022630543', 'OF-001', 'examen', '2026-03-20', '2027-03-20'
+    '2022630544', 'OF-001', 'constancia', '2026-08-24', '2027-08-24'
+    '2022630673', 'OF-001', 'examen', '2026-07-05', '2027-07-05'
+    '2022630836', 'OF-001', 'constancia', '2026-01-12', '2027-01-12'
+    '2022630878', 'OF-001', 'certificado', '2025-07-20', '2026-07-20'
+    '2022630962', 'OF-001', 'constancia', '2026-10-19', '2027-10-19'
+    '2023630040', 'OF-001', 'constancia', '2026-05-24', '2027-05-24'
+    '2023630090', 'OF-001', 'constancia', '2026-09-03', '2027-09-03'
+    '2023630102', 'OF-001', 'examen', '2026-11-05', '2027-11-05'
+    '2023630236', 'OF-001', 'examen', '2025-05-17', '2026-05-17'
+    '2023630506', 'OF-001', 'constancia', '2026-02-06', '2027-02-06'
+    '2023630511', 'OF-001', 'certificado', '2025-08-26', '2026-08-26'
+    '2023630629', 'OF-001', 'examen', '2025-12-11', '2026-12-11'
+}
+
+actividad_deportiva = {
+    id_seleccion:number, num_actividad:number, tipo_actividad:string, fecha:string, hora_inicio:string, hora_fin:string, lugar:string
+    1, 1, 'entrenamiento', '2026-08-07', '18:00:00', '20:30:00', 'Auditorio deportivo'
+    1, 2, 'entrenamiento', '2026-08-20', '16:30:00', '19:00:00', 'Cancha 1 ESCOM'
+    1, 7, 'otro', '2026-10-05', '07:00:00', '09:00:00', 'Gimnasio ESCOM'
+    1, 9, 'competencia', '2026-10-30', '17:30:00', '20:00:00', 'Gimnasio ESCOM'
+    1, 12, 'partido', '2026-11-20', '16:30:00', '18:00:00', 'Cancha 2 ESCOM'
+    1, 16, 'otro', '2026-12-06', '18:00:00', '20:00:00', 'Alberca Olimpica IPN'
+    2, 1, 'entrenamiento', '2026-08-11', '14:00:00', '16:30:00', 'Alberca Olimpica IPN'
+    2, 7, 'competencia', '2026-10-11', '17:30:00', '19:30:00', 'Gimnasio ESCOM'
+    2, 11, 'partido', '2026-11-14', '18:00:00', '20:30:00', 'Cancha 1 ESCOM'
+    3, 1, 'entrenamiento', '2026-08-03', '07:00:00', '09:30:00', 'Gimnasio ESCOM'
+    3, 5, 'partido', '2026-09-13', '09:00:00', '10:30:00', 'Estadio Wilfrido Massieu'
+    3, 6, 'entrenamiento', '2026-09-27', '16:00:00', '17:30:00', 'Alberca Olimpica IPN'
+    3, 7, 'competencia', '2026-10-05', '11:00:00', '12:30:00', 'Pista de atletismo Zacatenco'
+    3, 16, 'entrenamiento', '2026-12-22', '14:30:00', '16:00:00', 'Auditorio deportivo'
+    3, 17, 'entrenamiento', '2026-12-28', '18:00:00', '19:30:00', 'Auditorio deportivo'
+    4, 1, 'entrenamiento', '2026-08-09', '16:00:00', '18:30:00', 'Gimnasio ESCOM'
+    4, 2, 'entrenamiento', '2026-08-18', '11:30:00', '13:00:00', 'Auditorio deportivo'
+    4, 4, 'partido', '2026-09-05', '11:00:00', '13:00:00', 'Pista de atletismo Zacatenco'
+    4, 5, 'entrenamiento', '2026-09-07', '07:30:00', '10:00:00', 'Auditorio deportivo'
+    4, 6, 'entrenamiento', '2026-09-15', '18:00:00', '20:00:00', 'Gimnasio ESCOM'
+    4, 7, 'competencia', '2026-09-17', '07:00:00', '09:00:00', 'Auditorio deportivo'
+    5, 1, 'entrenamiento', '2026-08-03', '14:00:00', '15:30:00', 'Pista de atletismo Zacatenco'
+    5, 3, 'competencia', '2026-08-10', '18:00:00', '19:30:00', 'Auditorio deportivo'
+    5, 5, 'partido', '2026-09-01', '09:30:00', '11:00:00', 'Cancha 2 ESCOM'
+    5, 18, 'competencia', '2026-12-19', '17:30:00', '19:30:00', 'Estadio Wilfrido Massieu'
+}
+
+evaluacion_beca = {
+    boleta:string, num_evaluacion:number, fecha_evaluacion:string, promedio:number, adeudos:number, resultado:string
+    '2022630178', 1, '2026-02-21', 8.80, 1, 'acreedor'
+    '2022630178', 2, '2026-12-04', 8.80, 1, 'acreedor'
+    '2022630212', 1, '2026-03-03', 7.34, 0, 'acreedor'
+    '2022630212', 2, '2026-06-28', 7.20, 0, 'acreedor'
+    '2022630219', 1, '2026-02-09', 5.77, 0, 'no_acreedor'
+    '2022630219', 2, '2026-06-12', 6.18, 0, 'acreedor'
+    '2022630245', 1, '2026-03-01', 7.09, 1, 'acreedor'
+    '2022630245', 2, '2026-06-14', 7.21, 1, 'acreedor'
+    '2022630259', 1, '2026-03-06', 9.42, 0, 'acreedor'
+    '2022630259', 2, '2026-06-25', 10.00, 0, 'acreedor'
+    '2022630270', 1, '2026-03-12', 8.36, 0, 'acreedor'
+    '2022630270', 2, '2026-12-04', 8.36, 0, 'acreedor'
+    '2022630290', 1, '2026-02-11', 8.24, 0, 'acreedor'
+    '2022630290', 2, '2026-06-03', 8.05, 0, 'acreedor'
+    '2022630296', 1, '2026-03-07', 7.62, 0, 'acreedor'
+    '2022630296', 2, '2026-06-28', 7.85, 1, 'acreedor'
+    '2022630308', 1, '2026-03-11', 8.39, 1, 'acreedor'
+    '2022630308', 2, '2026-06-04', 8.49, 1, 'acreedor'
+    '2022630342', 1, '2026-03-08', 8.25, 0, 'acreedor'
+    '2022630342', 2, '2026-06-16', 8.21, 1, 'acreedor'
+    '2022630368', 1, '2026-02-17', 8.70, 0, 'acreedor'
+    '2022630368', 2, '2026-07-01', 8.61, 1, 'acreedor'
+    '2022630395', 1, '2026-02-06', 8.47, 0, 'acreedor'
+    '2022630395', 2, '2026-07-05', 7.99, 0, 'acreedor'
+    '2022630434', 1, '2026-02-13', 8.07, 0, 'acreedor'
+    '2022630434', 2, '2026-07-05', 8.27, 0, 'acreedor'
+    '2022630482', 1, '2026-02-04', 7.99, 0, 'acreedor'
+    '2022630482', 2, '2026-07-11', 7.92, 0, 'acreedor'
+    '2022630525', 1, '2026-02-18', 8.11, 0, 'acreedor'
+    '2022630525', 2, '2026-12-04', 8.11, 0, 'acreedor'
+}
+
+solicitud_justificante = {
+    id_solicitud:number, boleta:string, id_seleccion:number, num_actividad:number, fecha_solicitud:string, motivo:string, estado:string, fecha_respuesta:string
+    5, '2023630511', 5, 18, '2026-12-09', 'Torneo estatal', 'autorizada', '2026-12-09'
+    9, '2022630245', 3, 16, '2026-12-17', 'Examen medico deportivo', 'pendiente', null
+    24, '2022630836', 4, 7, '2026-09-14', 'Viaje a competencia', 'rechazada', '2026-12-04'
+    36, '2022630270', 2, 11, '2026-11-05', 'Partido oficial', 'autorizada', '2026-11-08'
+    39, '2022630878', 4, 2, '2026-08-09', 'Examen medico deportivo', 'autorizada', '2026-08-11'
+    44, '2022630178', 1, 7, '2026-09-25', 'Torneo estatal', 'autorizada', '2026-09-27'
+    47, '2022630962', 4, 5, '2026-08-28', 'Examen medico deportivo', 'rechazada', '2026-12-04'
+    49, '2022630245', 3, 6, '2026-09-26', 'Torneo estatal', 'rechazada', '2026-12-04'
+    86, '2023630236', 1, 2, '2026-08-18', 'Examen medico deportivo', 'autorizada', '2026-08-19'
+    121, '2023630629', 1, 16, '2026-12-01', 'Torneo estatal', 'autorizada', '2026-12-04'
+    164, '2023630506', 1, 12, '2026-11-17', 'Partido oficial', 'autorizada', '2026-11-17'
+    172, '2022630525', 3, 16, '2026-12-12', 'Examen medico deportivo', 'pendiente', null
+    173, '2023630090', 1, 12, '2026-11-10', 'Partido oficial', 'autorizada', '2026-11-13'
+    177, '2022630673', 4, 6, '2026-09-10', 'Competencia interpolitecnica', 'autorizada', '2026-09-13'
+    185, '2022630368', 3, 17, '2026-12-22', 'Concentracion de la seleccion', 'autorizada', '2026-12-22'
+}
+
+autorizacion = {
+    id_solicitud:number, id_personal:number, tipo_revisor:string, fecha_autorizacion:string, resultado:string
+    5, 5, 'ENTRENADOR', '2026-12-09', 'autorizada'
+    5, 19, 'GESTOR', '2026-12-09', 'autorizada'
+    9, 18, 'GESTOR', '2026-12-17', 'autorizada'
+    24, 17, 'GESTOR', '2026-12-04', 'rechazada'
+    36, 2, 'ENTRENADOR', '2026-11-08', 'autorizada'
+    36, 19, 'GESTOR', '2026-11-06', 'autorizada'
+    39, 4, 'ENTRENADOR', '2026-08-10', 'autorizada'
+    39, 17, 'GESTOR', '2026-08-11', 'autorizada'
+    44, 1, 'ENTRENADOR', '2026-09-27', 'autorizada'
+    44, 19, 'GESTOR', '2026-09-26', 'autorizada'
+    47, 17, 'GESTOR', '2026-12-04', 'rechazada'
+    49, 17, 'GESTOR', '2026-12-04', 'rechazada'
+    86, 1, 'ENTRENADOR', '2026-08-19', 'autorizada'
+    86, 18, 'GESTOR', '2026-08-18', 'autorizada'
+    121, 1, 'ENTRENADOR', '2026-12-04', 'autorizada'
+    121, 17, 'GESTOR', '2026-12-04', 'autorizada'
+    164, 1, 'ENTRENADOR', '2026-11-17', 'autorizada'
+    164, 19, 'GESTOR', '2026-11-17', 'autorizada'
+    172, 18, 'GESTOR', '2026-12-12', 'autorizada'
+    173, 1, 'ENTRENADOR', '2026-11-13', 'autorizada'
+    173, 19, 'GESTOR', '2026-11-13', 'autorizada'
+    177, 4, 'ENTRENADOR', '2026-09-11', 'autorizada'
+    177, 18, 'GESTOR', '2026-09-13', 'autorizada'
+    185, 3, 'ENTRENADOR', '2026-12-22', 'autorizada'
+    185, 18, 'GESTOR', '2026-12-22', 'autorizada'
+}
+
+justificante = {
+    id_justificante:number, id_solicitud:number, fecha_emision:string, fecha_caducidad:string, estado:string
+    4, 5, '2026-12-09', '2027-01-07', 'cancelado'
+    20, 36, '2026-11-08', '2027-03-01', 'cancelado'
+    21, 39, '2026-08-11', '2026-12-03', 'vigente'
+    25, 44, '2026-09-27', '2026-11-03', 'cancelado'
+    49, 86, '2026-08-19', '2026-11-26', 'vigente'
+    97, 164, '2026-11-17', '2027-01-05', 'vigente'
+    101, 173, '2026-11-13', '2027-01-27', 'vigente'
+    103, 177, '2026-09-13', '2026-11-25', 'vigente'
+    107, 185, '2026-12-22', '2027-01-06', 'vigente'
+    328, 121, '2026-12-04', '2026-12-13', 'vigente'
+}
+
