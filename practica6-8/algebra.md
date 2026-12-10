@@ -41,13 +41,13 @@ la reunión natural de la consulta 10 sin «externa» devolvería **15** renglon
 π boleta, nombre, apellido_paterno, promedio ( σ carrera = 'ISC' ∧ promedio >= 8.5 ( estudiante ) )
 ```
 
-**Para RelaX** (pestaña *Relational Algebra*, con `relax/grupo.txt` cargado):
+**Para RelaX** :
 
 ```text
 pi boleta, nombre, apellido_paterno, promedio (sigma carrera = 'ISC' and promedio >= 8.5 (estudiante))
 ```
 
-**Captura de RelaX** (árbol + resultado): `evidencias/relax/01-seleccion-proyeccion-a.png` — *pendiente de capturar* (ver «Cómo comprobar en RelaX»).
+**Captura de RelaX** : `evidencias/relax/02-seleccion-proyeccion-a.png` 
 
 **SQL equivalente:**
 
@@ -57,7 +57,7 @@ FROM estudiante
 WHERE carrera = 'ISC' AND promedio >= 8.5;
 ```
 
-**Resultado en el gestor sobre la muestra** (el mismo que debe dar RelaX; primeros 12 renglones):
+**Resultado en el gestor sobre la muestra** 
 
 ```text
    boleta   | nombre  | apellido_paterno | promedio 
@@ -69,7 +69,7 @@ WHERE carrera = 'ISC' AND promedio >= 8.5;
 (4 rows)
 ```
 
-Renglones: **4** en la muestra · 64 en la base completa. Comprobado con el evaluador independiente (`scripts/verificar-algebra.py`): mismas filas.
+Renglones: **4** en la muestra · 64 en la base completa. 
 
 ### Consulta 2 · `consultas/02-seleccion-proyeccion-b.sql`
 
@@ -83,13 +83,13 @@ Renglones: **4** en la muestra · 64 en la base completa. Comprobado con el eval
 π boleta, num_oficio, fecha_vencimiento ( σ tipo_documento = 'examen' ∧ fecha_vencimiento < '2026-12-31' ( documento_medico ) )
 ```
 
-**Para RelaX** (pestaña *Relational Algebra*, con `relax/grupo.txt` cargado):
+**Para RelaX** :
 
 ```text
 pi boleta, num_oficio, fecha_vencimiento (sigma tipo_documento = 'examen' and fecha_vencimiento < '2026-12-31' (documento_medico))
 ```
 
-**Captura de RelaX** (árbol + resultado): `evidencias/relax/02-seleccion-proyeccion-b.png` — *pendiente de capturar* (ver «Cómo comprobar en RelaX»).
+**Captura de RelaX** : `evidencias/relax/02-seleccion-proyeccion-b.png` 
 
 **SQL equivalente:**
 
@@ -113,7 +113,7 @@ WHERE tipo_documento = 'examen' AND fecha_vencimiento < DATE '2026-12-31';
 (6 rows)
 ```
 
-Renglones: **6** en la muestra · 145 en la base completa. Comprobado con el evaluador independiente (`scripts/verificar-algebra.py`): mismas filas.
+Renglones: **6** en la muestra · 145 en la base completa. 
 
 ### Consulta 3 · `consultas/03-seleccion-proyeccion-c.sql`
 
@@ -127,13 +127,13 @@ Renglones: **6** en la muestra · 145 en la base completa. Comprobado con el eva
 π id_solicitud, boleta, motivo ( σ estado = 'rechazada' ( solicitud_justificante ) )
 ```
 
-**Para RelaX** (pestaña *Relational Algebra*, con `relax/grupo.txt` cargado):
+**Para RelaX** :
 
 ```text
 pi id_solicitud, boleta, motivo (sigma estado = 'rechazada' (solicitud_justificante))
 ```
 
-**Captura de RelaX** (árbol + resultado): `evidencias/relax/03-seleccion-proyeccion-c.png` — *pendiente de capturar* (ver «Cómo comprobar en RelaX»).
+**Captura de RelaX** : `evidencias/relax/03-seleccion-proyeccion-c.png` .
 
 **SQL equivalente:**
 
@@ -154,7 +154,7 @@ WHERE estado = 'rechazada';
 (3 rows)
 ```
 
-Renglones: **3** en la muestra · 97 en la base completa. Comprobado con el evaluador independiente (`scripts/verificar-algebra.py`): mismas filas.
+Renglones: **3** en la muestra · 97 en la base completa. 
 
 
 ## Unión, diferencia e intersección
@@ -173,13 +173,13 @@ B = π boleta ( σ tipo_documento = 'certificado' ( documento_medico ) )
 A ∪ B
 ```
 
-**Para RelaX** (pestaña *Relational Algebra*, con `relax/grupo.txt` cargado):
+**Para RelaX** :
 
 ```text
 (pi boleta (sigma estado = 'rechazada' (solicitud_justificante))) union (pi boleta (sigma tipo_documento = 'certificado' (documento_medico)))
 ```
 
-**Captura de RelaX** (árbol + resultado): `evidencias/relax/04-union.png` — *pendiente de capturar* (ver «Cómo comprobar en RelaX»).
+**Captura de RelaX** : `evidencias/relax/04-union.png` .
 
 **SQL equivalente:**
 
@@ -204,7 +204,7 @@ SELECT boleta FROM documento_medico WHERE tipo_documento = 'certificado';
 (7 rows)
 ```
 
-Renglones: **7** en la muestra · 173 en la base completa. Comprobado con el evaluador independiente (`scripts/verificar-algebra.py`): mismas filas.
+Renglones: **7** en la muestra · 173 en la base completa. 
 
 ### Consulta 5 · `consultas/05-interseccion.sql`
 
@@ -220,13 +220,13 @@ B = π boleta ( σ tipo_documento = 'examen' ( documento_medico ) )
 A ∩ B        (equivale a A − (A − B))
 ```
 
-**Para RelaX** (pestaña *Relational Algebra*, con `relax/grupo.txt` cargado):
+**Para RelaX** :
 
 ```text
 (pi boleta (sigma promedio >= 8.5 (estudiante))) intersect (pi boleta (sigma tipo_documento = 'examen' (documento_medico)))
 ```
 
-**Captura de RelaX** (árbol + resultado): `evidencias/relax/05-interseccion.png` — *pendiente de capturar* (ver «Cómo comprobar en RelaX»).
+**Captura de RelaX** : `evidencias/relax/05-interseccion.png` .
 
 **SQL equivalente:**
 
@@ -245,7 +245,7 @@ SELECT boleta FROM documento_medico WHERE tipo_documento = 'examen';
 (1 row)
 ```
 
-Renglones: **1** en la muestra · 75 en la base completa. Comprobado con el evaluador independiente (`scripts/verificar-algebra.py`): mismas filas.
+Renglones: **1** en la muestra · 75 en la base completa. 
 
 ### Consulta 6 · `consultas/06-diferencia.sql`
 
@@ -259,13 +259,13 @@ Renglones: **1** en la muestra · 75 en la base completa. Comprobado con el eval
 π boleta ( estudiante ) − π boleta ( solicitud_justificante )
 ```
 
-**Para RelaX** (pestaña *Relational Algebra*, con `relax/grupo.txt` cargado):
+**Para RelaX** :
 
 ```text
 (pi boleta (estudiante)) \ (pi boleta (solicitud_justificante))
 ```
 
-**Captura de RelaX** (árbol + resultado): `evidencias/relax/06-diferencia.png` — *pendiente de capturar* (ver «Cómo comprobar en RelaX»).
+**Captura de RelaX** : `evidencias/relax/06-diferencia.png` .
 
 **SQL equivalente:**
 
@@ -295,7 +295,7 @@ SELECT boleta FROM solicitud_justificante;
 (12 rows)
 ```
 
-Renglones: **16** en la muestra · 37 en la base completa. Comprobado con el evaluador independiente (`scripts/verificar-algebra.py`): mismas filas.
+Renglones: **16** en la muestra · 37 en la base completa. 
 
 
 ## Producto cartesiano ×
@@ -313,13 +313,13 @@ A = ρ a_sel ← id_seleccion ( π id_seleccion, num_actividad ( actividad_depor
 π boleta, num_actividad ( σ id_seleccion = a_sel ( π boleta, id_seleccion ( estudiante ) × A ) )
 ```
 
-**Para RelaX** (pestaña *Relational Algebra*, con `relax/grupo.txt` cargado):
+**Para RelaX** :
 
 ```text
 pi boleta, num_actividad (sigma id_seleccion = a_sel ((pi boleta, id_seleccion (estudiante)) cross join (rho a_sel <- id_seleccion (pi id_seleccion, num_actividad (actividad_deportiva)))))
 ```
 
-**Captura de RelaX** (árbol + resultado): `evidencias/relax/07-producto-cartesiano.png` — *pendiente de capturar* (ver «Cómo comprobar en RelaX»).
+**Captura de RelaX** : `evidencias/relax/07-producto-cartesiano.png` .
 
 **SQL equivalente:**
 
@@ -350,7 +350,7 @@ WHERE e.id_seleccion = a.a_sel;
 (12 rows)
 ```
 
-Renglones: **150** en la muestra · 5760 en la base completa. Comprobado con el evaluador independiente (`scripts/verificar-algebra.py`): mismas filas.
+Renglones: **150** en la muestra · 5760 en la base completa. 
 
 
 ## Reunión natural, theta y externa
@@ -367,13 +367,13 @@ Renglones: **150** en la muestra · 5760 en la base completa. Comprobado con el 
 π id_solicitud, boleta, tipo_actividad, fecha ( solicitud_justificante ⨝ actividad_deportiva )
 ```
 
-**Para RelaX** (pestaña *Relational Algebra*, con `relax/grupo.txt` cargado):
+**Para RelaX** :
 
 ```text
 pi id_solicitud, boleta, tipo_actividad, fecha (solicitud_justificante natural join actividad_deportiva)
 ```
 
-**Captura de RelaX** (árbol + resultado): `evidencias/relax/08-reunion-natural.png` — *pendiente de capturar* (ver «Cómo comprobar en RelaX»).
+**Captura de RelaX** : `evidencias/relax/08-reunion-natural.png` .
 
 **SQL equivalente:**
 
@@ -403,7 +403,7 @@ NATURAL JOIN actividad_deportiva a;
 (12 rows)
 ```
 
-Renglones: **15** en la muestra · 600 en la base completa. Comprobado con el evaluador independiente (`scripts/verificar-algebra.py`): mismas filas.
+Renglones: **15** en la muestra · 600 en la base completa. 
 
 ### Consulta 9 · `consultas/09-reunion-theta.sql`
 
@@ -419,13 +419,13 @@ E2 = ρ b2 ← boleta, n2 ← num_evaluacion, p2 ← promedio ( E1 )
 π boleta, num_evaluacion, promedio, n2, p2 ( E1 ⨝ boleta = b2 ∧ num_evaluacion < n2 ∧ promedio > p2 ( E2 ) )
 ```
 
-**Para RelaX** (pestaña *Relational Algebra*, con `relax/grupo.txt` cargado):
+**Para RelaX** :
 
 ```text
 pi boleta, num_evaluacion, promedio, n2, p2 ((pi boleta, num_evaluacion, promedio (evaluacion_beca)) join boleta = b2 and num_evaluacion < n2 and promedio > p2 (rho b2 <- boleta, n2 <- num_evaluacion, p2 <- promedio (pi boleta, num_evaluacion, promedio (evaluacion_beca))))
 ```
 
-**Captura de RelaX** (árbol + resultado): `evidencias/relax/09-reunion-theta.png` — *pendiente de capturar* (ver «Cómo comprobar en RelaX»).
+**Captura de RelaX** : `evidencias/relax/09-reunion-theta.png` .
 
 **SQL equivalente:**
 
@@ -450,7 +450,7 @@ JOIN (SELECT DISTINCT boleta AS b2, num_evaluacion, promedio FROM evaluacion_bec
 (6 rows)
 ```
 
-Renglones: **6** en la muestra · 108 en la base completa. Comprobado con el evaluador independiente (`scripts/verificar-algebra.py`): mismas filas.
+Renglones: **6** en la muestra · 108 en la base completa. 
 
 ### Consulta 10 · `consultas/10-reunion-externa.sql`
 
@@ -466,13 +466,13 @@ B = π id_solicitud, boleta ( solicitud_justificante )
 A ⟕ B        (natural, por boleta)
 ```
 
-**Para RelaX** (pestaña *Relational Algebra*, con `relax/grupo.txt` cargado):
+**Para RelaX** :
 
 ```text
 (pi boleta, nombre, apellido_paterno (estudiante)) left outer join (pi id_solicitud, boleta (solicitud_justificante))
 ```
 
-**Captura de RelaX** (árbol + resultado): `evidencias/relax/10-reunion-externa.png` — *pendiente de capturar* (ver «Cómo comprobar en RelaX»).
+**Captura de RelaX** : `evidencias/relax/10-reunion-externa.png` .
 
 **SQL equivalente:**
 
@@ -502,7 +502,7 @@ LEFT JOIN (SELECT DISTINCT id_solicitud, boleta FROM solicitud_justificante) b U
 (12 rows)
 ```
 
-Renglones: **31** en la muestra · 637 en la base completa. Comprobado con el evaluador independiente (`scripts/verificar-algebra.py`): mismas filas.
+Renglones: **31** en la muestra · 637 en la base completa. 
 
 
 ## Agregación y agrupación γ
@@ -519,13 +519,13 @@ Renglones: **31** en la muestra · 637 en la base completa. Comprobado con el ev
 γ id_seleccion ; count(boleta) → n_estudiantes, max(promedio) → mejor_promedio ( estudiante )
 ```
 
-**Para RelaX** (pestaña *Relational Algebra*, con `relax/grupo.txt` cargado):
+**Para RelaX** :
 
 ```text
 gamma id_seleccion; count(boleta) -> n_estudiantes, max(promedio) -> mejor_promedio (estudiante)
 ```
 
-**Captura de RelaX** (árbol + resultado): `evidencias/relax/11-agregacion-a.png` — *pendiente de capturar* (ver «Cómo comprobar en RelaX»).
+**Captura de RelaX** : `evidencias/relax/11-agregacion-a.png` .
 
 **SQL equivalente:**
 
@@ -548,7 +548,7 @@ GROUP BY id_seleccion;
 (5 rows)
 ```
 
-Renglones: **5** en la muestra · 14 en la base completa. Comprobado con el evaluador independiente (`scripts/verificar-algebra.py`): mismas filas.
+Renglones: **5** en la muestra · 14 en la base completa. 
 
 ### Consulta 12 · `consultas/12-agregacion-b.sql`
 
@@ -562,13 +562,13 @@ Renglones: **5** en la muestra · 14 en la base completa. Comprobado con el eval
 γ tipo_actividad ; count(id_solicitud) → solicitudes ( solicitud_justificante ⨝ actividad_deportiva )
 ```
 
-**Para RelaX** (pestaña *Relational Algebra*, con `relax/grupo.txt` cargado):
+**Para RelaX** :
 
 ```text
 gamma tipo_actividad; count(id_solicitud) -> solicitudes (solicitud_justificante natural join actividad_deportiva)
 ```
 
-**Captura de RelaX** (árbol + resultado): `evidencias/relax/12-agregacion-b.png` — *pendiente de capturar* (ver «Cómo comprobar en RelaX»).
+**Captura de RelaX** : `evidencias/relax/12-agregacion-b.png` .
 
 **SQL equivalente:**
 
@@ -591,7 +591,7 @@ GROUP BY a.tipo_actividad;
 (4 rows)
 ```
 
-Renglones: **4** en la muestra · 4 en la base completa. Comprobado con el evaluador independiente (`scripts/verificar-algebra.py`): mismas filas.
+Renglones: **4** en la muestra · 4 en la base completa. 
 
 
 ## División ÷
@@ -609,13 +609,13 @@ T = π tipo_actividad ( σ tipo_actividad ≠ 'otro' ( actividad_deportiva ) )
 π id_seleccion, tipo_actividad ( σ tipo_actividad ≠ 'otro' ( actividad_deportiva ) ) ÷ T
 ```
 
-**Para RelaX** (pestaña *Relational Algebra*, con `relax/grupo.txt` cargado):
+**Para RelaX** :
 
 ```text
 (pi id_seleccion, tipo_actividad (sigma tipo_actividad != 'otro' (actividad_deportiva))) / (pi tipo_actividad (sigma tipo_actividad != 'otro' (actividad_deportiva)))
 ```
 
-**Captura de RelaX** (árbol + resultado): `evidencias/relax/13-division.png` — *pendiente de capturar* (ver «Cómo comprobar en RelaX»).
+**Captura de RelaX** : `evidencias/relax/13-division.png` .
 
 **SQL equivalente:**
 
@@ -642,12 +642,12 @@ WHERE NOT EXISTS (                                   -- no existe un tipo del di
 (5 rows)
 ```
 
-Renglones: **5** en la muestra · 14 en la base completa. Comprobado con el evaluador independiente (`scripts/verificar-algebra.py`): mismas filas.
+Renglones: **5** en la muestra · 14 en la base completa. 
 
 ## Ejercicio 2.3 · El álgebra del proyecto asignado (Sismos)
 
 Tres consultas del sistema asignado (fork `alexcor7/Seismic-Data-Visualization-System`, base `datawarehouse`), escritas en álgebra, con su árbol y el operador que hace el trabajo.
-Consultas ejecutables en `asignado/consultas-sismos.sql`; grupo de RelaX con los datos de las tres: `relax/sismos-grupo.txt` (una muestra que no cambia las respuestas: las 32 entidades, los sismos de magnitud ≥ 7 y sus hechos).
+Consultas ejecutables en `consultas/consultas-sismos.sql`; grupo de RelaX con los datos de las tres: `relax/sismos-grupo.txt` (una muestra que no cambia las respuestas: las 32 entidades, los sismos de magnitud ≥ 7 y sus hechos).
 
 
 Sistema: fork `alexcor7/Seismic-Data-Visualization-System`, base `datawarehouse` en el contenedor `seismic-data-visualization-system-db-1`.
@@ -815,4 +815,3 @@ GROUP BY z.nom_ent;
 | Q2 | **⨝ theta** `id_sismo = id_tiempo` | Une las dos dimensiones grandes del almacén (una fila de tiempo por sismo). Por eso conviene aplicar σ **antes** de la reunión (σ magnitud ≥ 7 deja solo 87 sismos); el gestor lo reordena solo. |
 | Q3 | las **dos ⨝** sobre la tabla de hechos, y luego **γ** | La tabla de hechos es la más grande (196 576 hechos); σ `magnitud ≥ 7` debajo de las reuniones la reduce a 51 hechos antes de agrupar. γ al final solo resume 7 grupos: es el operador principal (raíz) pero no el costoso. |
 
-> **Aviso.** Los resultados de Q1–Q3 salieron de ejecutar el SQL en una copia del almacén; la sintaxis de RelaX no se pudo ejecutar desde aquí (igual que arriba).
