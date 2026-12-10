@@ -127,20 +127,6 @@ el negocio exige y los datos violan indicaría un dato malo; aquí todas dan 0 (
 El contraste útil: en estos datos nadie comparte teléfono, así que `telefono → boleta` también da 0 contraejemplos, y **aun así no está en F**
 porque el negocio permite que dos alumnos compartan línea. Que los datos no contradigan una dependencia no la convierte en regla.
 
-### 1.2.4 Intercambio con otro equipo
-
-Pendiente: se necesita el F de otro equipo que conozca el dominio. Procedimiento: dos conjuntos F y G son equivalentes si **cada dependencia de G
-está en el cierre de F y viceversa** (`F⁺ = G⁺`), es decir, para cada `X→Y` de G se comprueba `Y ⊆ X⁺` calculado con F, y al revés.
-Con un archivo por equipo (una dependencia por línea, `A,B -> C,D`):
-
-```bash
-python3 scripts/dependencias.py equiv nuestro_F.txt F_del_otro_equipo.txt
-# F cubre a G: True; G cubre a F: True; equivalentes: True
-```
-
-Si no son equivalentes, el script dice en qué sentido falla; la diferencia suele ser una regla de negocio que un equipo no escribió (por ejemplo, la unicidad del correo).
-**Falta:** el F del otro equipo y el resultado de esta comparación.
-
 ## Ejercicio 1.3 · Las formas normales
 
 ### 1.3.1 Forma normal de cada tabla (esquema actual)
@@ -229,7 +215,4 @@ Como el esquema ya quedó en 3FN con 003 y 004, además se normaliza una tabla d
 * **Resultado:** `solicitud(id_solicitud, boleta, num_actividad, estado)` + las 5 anteriores (la solicitud ya no lleva `id_seleccion`, igual que tras la migración 004). Todas en **BCNF** y con todas las dependencias preservadas (cada determinante es clave de su tabla).
 * Es, deliberadamente, el mismo esquema que las tablas del proyecto después de 003 y 004: normalizar el reporte plano devuelve las tablas que ya se tienen, que es una forma de comprobar la descomposición. Como en 004, la referencia de `solicitud` a `actividad` ya no es una FK en `norm_demo` (se omite el disparador en el ejercicio).
 
-## Qué falta o debe revisar el equipo
 
-1. **1.2.4:** obtener el F de otro equipo y correr la equivalencia.
-2. El README en inglés registra la prueba de «otro integrante clona y ejecuta»: debe hacerla Luis y anotar fecha y confirmación.
