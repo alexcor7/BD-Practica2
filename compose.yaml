@@ -7,7 +7,7 @@ services:
       - pgdata:/var/lib/postgresql/data
       - ./practica6-8/initdb:/docker-entrypoint-initdb.d:ro
       - ./practica3/proyecto-propio/sql:/sql/p3:ro
-      - ./practica4/migraciones:/sql/p4:ro
+      - ./practica4:/sql/p4:ro
       - ./practica6-8/migraciones:/sql/p6:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB} && psql -U $${POSTGRES_USER} -d $${POSTGRES_DB} -Atc \"SELECT to_regclass('norm_demo.solicitud')\" | grep -q solicitud"]
