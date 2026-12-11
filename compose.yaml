@@ -1,0 +1,29 @@
+name: deportes-p6-8
+services:
+  db:
+    image: postgres:17
+    env_file: .env.example
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./practica6-8/initdb:/docker-entrypoint-initdb.d:ro
+      - ./practica3/proyecto-propio/sql:/sql/p3:ro
+      - ./practica4/migraciones:/sql/p4:ro
+      - ./practica6-8/migraciones:/sql/p6:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB} && psql -U $${POSTGRES_USER} -d $${POSTGRES_DB} -Atc \"SELECT to_regclass('norm_demo.solicitud')\" | grep -q solicitud"]
+      interval: 3s
+      timeout: 5s
+      retries: 60
+      start_period: 5s
+  consultas:
+    image: postgres:17
+    env_file: .env.example
+    depends_on:
+      db:
+        condition: service_healthy
+    working_dir: /work/practica6-8
+    volumes:
+      - .:/work
+    command: ["bash", "scripts/correr-todo.sh"]
+volumes:
+  pgdata:
