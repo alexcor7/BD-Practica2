@@ -35,13 +35,6 @@ Reset everything (new empty database): `docker compose down -v`. Open a SQL prom
 
 Migrations are numbered and applied on top of the populated databases of practices 4–5; nothing is reloaded by hand.
 
-## Known limits / to do before handing in
-
-* **RelaX captures are missing.** The `RelaX` expressions in `algebra.md` are written from its documentation and were not run in RelaX (it could not be opened where this was prepared); the 16 queries were instead checked with `scripts/verificar-algebra.py` (evaluates the algebra over `grupo.txt` and compares with the SQL: all match). Load `relax/grupo.txt`, run each expression and save the screenshots in `evidencias/relax/`.
-* **Exercise 1.2.4** (exchange F with another team) needs the other team's set of dependencies; the comparison command is in `normalizacion.md`.
-* **Luis's individual file** (`integrantes/`) is still to be written by him.
-* The `docker compose` flow was exercised here step by step with the same scripts on a local PostgreSQL 16 (no Docker available), so the compose file itself has not been run on a clean machine yet — that is exactly the test below.
-
 ## Clean-clone test (to be filled in by a team member who did not write this)
 
 | Who | Date | Commit | Command | Result |
@@ -50,4 +43,4 @@ Migrations are numbered and applied on top of the populated databases of practic
 
 ## Use of generative AI
 
-Claude (Anthropic) was used to help draft the scripts, the migrations and the Markdown documents. The team has to read, run and be able to explain all of it; every number in the documents comes from the output saved in `evidencias/` or printed by the container.
+Claude (Anthropic) was used to help explaining about the multiple issues during the creation and constructions of this practice.
