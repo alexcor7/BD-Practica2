@@ -1,0 +1,8 @@
+Expresión de cálculo de tuplas evaluada sobre grupo.txt  ↔  SQL sobre el esquema muestra  (y filas en la base completa)
+  ✔ 01-existe-solicitud-autorizada                 cálculo:  10 filas · SQL (muestra):  10 filas · base completa:  210 filas
+  ✔ 02-todos-competencias                          cálculo:   1 filas · SQL (muestra):   1 filas · base completa:   13 filas
+  ✔ 03-seleccion-con-rechazo-del-entrenador        cálculo:   0 filas · SQL (muestra):   0 filas · base completa:   14 filas
+  ✔ 04-estudiantes-sin-solicitud                   cálculo:  16 filas · SQL (muestra):  16 filas · base completa:   37 filas
+  ✔ 05-justificantes-vigentes-con-estudiante       cálculo:   7 filas · SQL (muestra):   7 filas · base completa:  302 filas
+  ✔ 06-division-selecciones-todos-los-tipos        cálculo:   5 filas · SQL (muestra):   5 filas · base completa:   14 filas
+  ✔ expresión insegura { t.nombre | t.carrera = 'ISC' } rechazada: la variable t no está atada a una relación: expresión NO segura

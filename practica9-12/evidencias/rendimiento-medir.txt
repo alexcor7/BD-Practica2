@@ -1,0 +1,158 @@
+Servidor: PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
+Fecha de la medición: 2026-12-12 00:56 UTC
+
+══ 1. Datos: 300 000 asistencias generadas con los estudiantes y actividades REALES de la base
+NOTICE:  table "ins_sin_indice" does not exist, skipping
+NOTICE:  table "ins_con_indice" does not exist, skipping
+ setseed 
+---------
+ 
+(1 row)
+
+Time: 0.319 ms
+Time: 577.202 ms
+renglones: 300000 · estudiantes distintos: 274 · fechas de 2026-08-03 a 2028-02-23
+tamaño de la tabla: 22 MB
+
+══ 2. Consulta con filtro: asistencias de un estudiante en un periodo
+   (la consulta devuelve:)
+    asistencias | presentes 
+   -------------+-----------
+            200 |       165
+   (1 row)
+   
+
+── ANTES del índice (después de ANALYZE)
+   SELECT count(*) AS asistencias, count(*) FILTER (WHERE presente) AS presentes FROM bench.asistencia WHERE boleta = '2022630019' AND fecha BETWEEN DATE '2026-09-01' AND DATE '2026-12-31'
+   ejecución 1: 11.397 ms
+   ejecución 2: 11.105 ms
+   ejecución 3: 11.337 ms
+   | Finalize Aggregate  (cost=6892.93..6892.94 rows=1 width=16) (actual time=9.919..11.293 rows=1 loops=1)
+   |   Buffers: shared hit=2804
+   |   ->  Gather  (cost=6892.82..6892.93 rows=1 width=16) (actual time=9.859..11.288 rows=2 loops=1)
+   |         Workers Planned: 1
+   |         Workers Launched: 1
+   |         Buffers: shared hit=2804
+   |         ->  Partial Aggregate  (cost=5892.82..5892.83 rows=1 width=16) (actual time=8.868..8.869 rows=1 loops=2)
+   |               Buffers: shared hit=2804
+   |               ->  Parallel Seq Scan on asistencia  (cost=0.00..5892.24 rows=116 width=1) (actual time=4.018..8.861 rows=100 loops=2)
+   |                     Filter: ((fecha >= '2026-09-01'::date) AND (fecha <= '2026-12-31'::date) AND ((boleta)::text = '2022630019'::text))
+   |                     Rows Removed by Filter: 149900
+   |                     Buffers: shared hit=2804
+   | Planning:
+   |   Buffers: shared hit=83
+   | Planning Time: 0.212 ms
+   | Execution Time: 11.337 ms
+   → mejor tiempo: 11.105 ms
+
+══ 3. CREATE INDEX y ANALYZE
+Time: 126.203 ms
+
+── DESPUÉS del índice (ANALYZE ya ejecutado)
+   SELECT count(*) AS asistencias, count(*) FILTER (WHERE presente) AS presentes FROM bench.asistencia WHERE boleta = '2022630019' AND fecha BETWEEN DATE '2026-09-01' AND DATE '2026-12-31'
+   ejecución 1: 0.164 ms
+   ejecución 2: 0.095 ms
+   ejecución 3: 0.099 ms
+   | Aggregate  (cost=348.68..348.69 rows=1 width=16) (actual time=0.068..0.068 rows=1 loops=1)
+   |   Buffers: shared hit=187
+   |   ->  Index Scan using ix_asistencia_boleta_fecha on asistencia  (cost=0.42..347.69 rows=198 width=1) (actual time=0.013..0.055 rows=200 loops=1)
+   |         Index Cond: (((boleta)::text = '2022630019'::text) AND (fecha >= '2026-09-01'::date) AND (fecha <= '2026-12-31'::date))
+   |         Buffers: shared hit=187
+   | Planning:
+   |   Buffers: shared hit=113
+   | Planning Time: 0.237 ms
+   | Execution Time: 0.099 ms
+   → mejor tiempo: 0.095 ms
+
+   RESUMEN: antes 11.105 ms · después 0.095 ms · el índice la hizo 117 veces más rápida
+
+══ 4. Consultas que NO aprovechan ese índice
+
+── 4a. rango sobre la SEGUNDA columna del índice (fecha) sin acotar la primera (boleta): el índice no sirve para encontrar esas filas
+   SELECT * FROM bench.asistencia WHERE fecha BETWEEN DATE '2026-10-01' AND DATE '2026-10-31'
+   ejecución 1: 17.316 ms
+   ejecución 2: 16.177 ms
+   ejecución 3: 15.471 ms
+   | Seq Scan on asistencia  (cost=0.00..7304.00 rows=11652 width=38) (actual time=0.005..15.066 rows=11605 loops=1)
+   |   Filter: ((fecha >= '2026-10-01'::date) AND (fecha <= '2026-10-31'::date))
+   |   Rows Removed by Filter: 288395
+   |   Buffers: shared hit=2804
+   | Planning:
+   |   Buffers: shared hit=111
+   | Planning Time: 0.222 ms
+   | Execution Time: 15.471 ms
+   → mejor tiempo: 15.471 ms
+
+── 4b. aplica una función a la columna indexada (right(boleta, 4)): el índice está ordenado por boleta, no por sus 4 últimos dígitos
+   SELECT count(*) FROM bench.asistencia WHERE right(boleta, 4) = '0019'
+   ejecución 1: 16.730 ms
+   ejecución 2: 16.771 ms
+   ejecución 3: 16.639 ms
+   | Finalize Aggregate  (cost=6453.38..6453.39 rows=1 width=8) (actual time=15.313..16.594 rows=1 loops=1)
+   |   Buffers: shared hit=2804
+   |   ->  Gather  (cost=6453.26..6453.37 rows=1 width=8) (actual time=15.240..16.589 rows=2 loops=1)
+   |         Workers Planned: 1
+   |         Workers Launched: 1
+   |         Buffers: shared hit=2804
+   |         ->  Partial Aggregate  (cost=5453.26..5453.27 rows=1 width=8) (actual time=14.333..14.334 rows=1 loops=2)
+   |               Buffers: shared hit=2804
+   |               ->  Parallel Seq Scan on asistencia  (cost=0.00..5451.06 rows=882 width=0) (actual time=6.790..14.310 rows=549 loops=2)
+   |                     Filter: ("right"((boleta)::text, 4) = '0019'::text)
+   |                     Rows Removed by Filter: 149451
+   |                     Buffers: shared hit=2804
+   | Planning:
+   |   Buffers: shared hit=96
+   | Planning Time: 0.235 ms
+   | Execution Time: 16.639 ms
+   → mejor tiempo: 16.639 ms
+
+── 4c. LIKE con comodín al principio
+   SELECT count(*) FROM bench.asistencia WHERE boleta LIKE '%630019'
+   ejecución 1: 12.110 ms
+   ejecución 2: 12.373 ms
+   ejecución 3: 12.390 ms
+   | Finalize Aggregate  (cost=6010.04..6010.05 rows=1 width=8) (actual time=10.989..12.342 rows=1 loops=1)
+   |   Buffers: shared hit=2804
+   |   ->  Gather  (cost=6009.93..6010.04 rows=1 width=8) (actual time=10.920..12.336 rows=2 loops=1)
+   |         Workers Planned: 1
+   |         Workers Launched: 1
+   |         Buffers: shared hit=2804
+   |         ->  Partial Aggregate  (cost=5009.93..5009.94 rows=1 width=8) (actual time=10.001..10.002 rows=1 loops=2)
+   |               Buffers: shared hit=2804
+   |               ->  Parallel Seq Scan on asistencia  (cost=0.00..5009.88 rows=18 width=0) (actual time=4.619..9.978 rows=549 loops=2)
+   |                     Filter: ((boleta)::text ~~ '%630019'::text)
+   |                     Rows Removed by Filter: 149451
+   |                     Buffers: shared hit=2804
+   | Planning:
+   |   Buffers: shared hit=94
+   | Planning Time: 0.265 ms
+   | Execution Time: 12.390 ms
+   → mejor tiempo: 12.110 ms
+
+── 4d. caso intermedio: igualdad solo en fecha (columna no inicial)
+   SELECT id_asistencia, boleta, hora_llegada FROM bench.asistencia WHERE fecha = DATE '2026-10-01'
+   ejecución 1: 4.809 ms
+   ejecución 2: 2.669 ms
+   ejecución 3: 2.694 ms
+   | Index Scan using ix_asistencia_boleta_fecha on asistencia  (cost=0.42..6036.07 rows=465 width=27) (actual time=0.009..2.659 rows=354 loops=1)
+   |   Index Cond: (fecha = '2026-10-01'::date)
+   |   Buffers: shared hit=1081
+   | Planning:
+   |   Buffers: shared hit=97
+   | Planning Time: 0.215 ms
+   | Execution Time: 2.694 ms
+   → mejor tiempo: 2.669 ms
+   (aquí el gestor SÍ usa el índice, pero recorriéndolo completo: el índice está ordenado por boleta y dentro de cada boleta por fecha,
+    así que las fechas iguales están dispersas por todo el índice. Con la boleta fija leyó ~187 páginas; recorrer todo el índice, más de mil.)
+
+══ 5. El costo del índice
+tabla:  22 MB
+índice: 6048 kB  (27 % del tamaño de la tabla)
+   INSERT de 100 000 renglones en bench.ins_sin_indice: 118.318 ms
+   INSERT de 100 000 renglones en bench.ins_con_indice: 227.093 ms
+   INSERT de 100 000 renglones en bench.ins_sin_indice: 106.608 ms
+   INSERT de 100 000 renglones en bench.ins_con_indice: 227.830 ms
+   (se repitió cada uno dos veces; la segunda ya con la tabla y el caché en calor)
+   → el índice encarece el INSERT masivo 2.1 veces (última pareja de corridas)
+
+Listo. El índice ix_asistencia_boleta_fecha queda en bench.asistencia.

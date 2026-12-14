@@ -1,0 +1,138 @@
+
+══ sp_registrar_solicitud(boleta, num_actividad, motivo) ─ toca estudiante, actividad_deportiva y solicitud
+llamada exitosa:
+ p_id_solicitud 
+----------------
+            609
+(1 row)
+
+                                 antes                                 |                                despues                                
+-----------------------------------------------------------------------+-----------------------------------------------------------------------
+ solicitudes=600 autorizaciones=883 justificantes=326 evaluaciones=534 | solicitudes=601 autorizaciones=883 justificantes=326 evaluaciones=534
+(1 row)
+
+psql:pruebas/30-procedimientos.sql:39: NOTICE:    ✔ RECHAZADA · actividad que no existe en la selección → [23503] La actividad 999 no existe en la selección 14 del estudiante 2022630019
+psql:pruebas/30-procedimientos.sql:39: NOTICE:          antes:   solicitudes=601 autorizaciones=883 justificantes=326 evaluaciones=534
+psql:pruebas/30-procedimientos.sql:39: NOTICE:          después: solicitudes=601 autorizaciones=883 justificantes=326 evaluaciones=534  (idénticos)
+psql:pruebas/30-procedimientos.sql:40: NOTICE:    ✔ RECHAZADA · solicitud repetida → [23505] El estudiante 2022630019 ya solicitó justificante para la actividad 1
+psql:pruebas/30-procedimientos.sql:40: NOTICE:          antes:   solicitudes=601 autorizaciones=883 justificantes=326 evaluaciones=534
+psql:pruebas/30-procedimientos.sql:40: NOTICE:          después: solicitudes=601 autorizaciones=883 justificantes=326 evaluaciones=534  (idénticos)
+psql:pruebas/30-procedimientos.sql:41: NOTICE:    ✔ RECHAZADA · estudiante inexistente → [P0002] No existe el estudiante con boleta 0000000000
+psql:pruebas/30-procedimientos.sql:41: NOTICE:          antes:   solicitudes=601 autorizaciones=883 justificantes=326 evaluaciones=534
+psql:pruebas/30-procedimientos.sql:41: NOTICE:          después: solicitudes=601 autorizaciones=883 justificantes=326 evaluaciones=534  (idénticos)
+psql:pruebas/30-procedimientos.sql:42: NOTICE:    ✔ RECHAZADA · motivo demasiado corto → [23514] El motivo debe explicarse (mínimo 5 caracteres)
+psql:pruebas/30-procedimientos.sql:42: NOTICE:          antes:   solicitudes=601 autorizaciones=883 justificantes=326 evaluaciones=534
+psql:pruebas/30-procedimientos.sql:42: NOTICE:          después: solicitudes=601 autorizaciones=883 justificantes=326 evaluaciones=534  (idénticos)
+psql:pruebas/30-procedimientos.sql:45: NOTICE:    ✔ RECHAZADA · estudiante dado de baja → [P0002] El estudiante 2022630023 está dado de baja desde 2026-11-20
+psql:pruebas/30-procedimientos.sql:45: NOTICE:          antes:   solicitudes=601 autorizaciones=883 justificantes=326 evaluaciones=534
+psql:pruebas/30-procedimientos.sql:45: NOTICE:          después: solicitudes=601 autorizaciones=883 justificantes=326 evaluaciones=534  (idénticos)
+
+══ sp_resolver_solicitud(...) ─ toca autorizacion (2 renglones), solicitud_justificante_dato y justificante
+llamada exitosa (los dos autorizan → se genera el justificante):
+ p_estado_final 
+----------------
+ autorizada
+(1 row)
+
+                                 antes                                 |                                despues                                
+-----------------------------------------------------------------------+-----------------------------------------------------------------------
+ solicitudes=601 autorizaciones=883 justificantes=326 evaluaciones=534 | solicitudes=601 autorizaciones=885 justificantes=327 evaluaciones=534
+(1 row)
+
+ id_solicitud |   estado   | fecha_respuesta |         archivo          | fecha_caducidad | firmas 
+--------------+------------+-----------------+--------------------------+-----------------+--------
+          609 | autorizada | 2026-12-11      | justificantes/S00609.pdf | 2027-01-10      |      2
+(1 row)
+
+llamada exitosa (el gestor rechaza → no se genera justificante):
+ p_id_solicitud 
+----------------
+            610
+(1 row)
+
+ p_estado_final 
+----------------
+ rechazada
+(1 row)
+
+                                 antes                                 |                                despues                                
+-----------------------------------------------------------------------+-----------------------------------------------------------------------
+ solicitudes=602 autorizaciones=885 justificantes=327 evaluaciones=534 | solicitudes=602 autorizaciones=887 justificantes=327 evaluaciones=534
+(1 row)
+
+ id_solicitud |  estado   | justificantes 
+--------------+-----------+---------------
+          610 | rechazada |             0
+(1 row)
+
+llamadas rechazadas:
+psql:pruebas/30-procedimientos.sql:73: NOTICE:    ✔ RECHAZADA · la solicitud ya está resuelta → [23514] La solicitud 609 ya está autorizada: no se puede resolver de nuevo
+psql:pruebas/30-procedimientos.sql:73: NOTICE:          antes:   solicitudes=602 autorizaciones=887 justificantes=327 evaluaciones=534
+psql:pruebas/30-procedimientos.sql:73: NOTICE:          después: solicitudes=602 autorizaciones=887 justificantes=327 evaluaciones=534  (idénticos)
+ p_id_solicitud 
+----------------
+            611
+(1 row)
+
+psql:pruebas/30-procedimientos.sql:79: NOTICE:    ✔ RECHAZADA · el «entrenador» que firma es un gestor → [23514] El personal 17 no es un entrenador (tipo: GESTOR)
+psql:pruebas/30-procedimientos.sql:79: NOTICE:          antes:   solicitudes=603 autorizaciones=887 justificantes=327 evaluaciones=534
+psql:pruebas/30-procedimientos.sql:79: NOTICE:          después: solicitudes=603 autorizaciones=887 justificantes=327 evaluaciones=534  (idénticos)
+psql:pruebas/30-procedimientos.sql:80: NOTICE:    ✔ RECHAZADA · resultado de firma inválido → [23514] El resultado de cada firma debe ser "autorizada" o "rechazada"
+psql:pruebas/30-procedimientos.sql:80: NOTICE:          antes:   solicitudes=603 autorizaciones=887 justificantes=327 evaluaciones=534
+psql:pruebas/30-procedimientos.sql:80: NOTICE:          después: solicitudes=603 autorizaciones=887 justificantes=327 evaluaciones=534  (idénticos)
+psql:pruebas/30-procedimientos.sql:81: NOTICE:    ✔ RECHAZADA · solicitud inexistente → [P0002] No existe la solicitud 999999
+psql:pruebas/30-procedimientos.sql:81: NOTICE:          antes:   solicitudes=603 autorizaciones=887 justificantes=327 evaluaciones=534
+psql:pruebas/30-procedimientos.sql:81: NOTICE:          después: solicitudes=603 autorizaciones=887 justificantes=327 evaluaciones=534  (idénticos)
+ATOMICIDAD: el error ocurre en el ÚLTIMO paso (el justificante), cuando ya se habían escrito las dos firmas y el estado.
+La vigencia negativa no se valida antes a propósito: la rechaza el CHECK ck_justificante_fechas al insertar el justificante.
+psql:pruebas/30-procedimientos.sql:85: NOTICE:    ✔ RECHAZADA · vigencia negativa: falla al crear el justificante, tras escribir firmas y estado → [23514] new row for relation "justificante" violates check constraint "ck_justificante_fechas"
+psql:pruebas/30-procedimientos.sql:85: NOTICE:          antes:   solicitudes=603 autorizaciones=887 justificantes=327 evaluaciones=534
+psql:pruebas/30-procedimientos.sql:85: NOTICE:          después: solicitudes=603 autorizaciones=887 justificantes=327 evaluaciones=534  (idénticos)
+ id_solicitud |  estado   | firmas 
+--------------+-----------+--------
+          611 | pendiente |      0
+(1 row)
+
+
+══ sp_abrir_evaluacion_beca(fecha) ─ cierre de semestre: una evaluación por estudiante activo
+ p_evaluadas 
+-------------
+         319
+(1 row)
+
+                                 antes                                 |                                despues                                
+-----------------------------------------------------------------------+-----------------------------------------------------------------------
+ solicitudes=603 autorizaciones=887 justificantes=327 evaluaciones=534 | solicitudes=603 autorizaciones=887 justificantes=327 evaluaciones=853
+(1 row)
+
+ p_evaluadas 
+-------------
+         319
+(1 row)
+
+segunda llamada el mismo día: no duplica (ON CONFLICT):
+                                 antes                                 |                                despues                                
+-----------------------------------------------------------------------+-----------------------------------------------------------------------
+ solicitudes=603 autorizaciones=887 justificantes=327 evaluaciones=853 | solicitudes=603 autorizaciones=887 justificantes=327 evaluaciones=853
+(1 row)
+
+psql:pruebas/30-procedimientos.sql:99: NOTICE:    ✔ RECHAZADA · fecha futura → [23514] No se puede abrir una evaluación con fecha futura (2026-12-12)
+psql:pruebas/30-procedimientos.sql:99: NOTICE:          antes:   solicitudes=603 autorizaciones=887 justificantes=327 evaluaciones=853
+psql:pruebas/30-procedimientos.sql:99: NOTICE:          después: solicitudes=603 autorizaciones=887 justificantes=327 evaluaciones=853  (idénticos)
+psql:pruebas/30-procedimientos.sql:107: NOTICE:    ✔ una evaluación de hoy por cada estudiante activo, sin duplicados
+psql:pruebas/30-procedimientos.sql:107: NOTICE:    ✔ todas las evaluaciones cumplen la regla de la beca (promedio >= 6.0 y a lo más 1 adeudo)
+
+══ sp_cancelar_solicitud(id, boleta)
+psql:pruebas/30-procedimientos.sql:111: NOTICE:    ✔ RECHAZADA · solicitud ya resuelta → [23514] Solo se cancelan solicitudes pendientes; la 609 está autorizada
+psql:pruebas/30-procedimientos.sql:111: NOTICE:          antes:   solicitudes=603 autorizaciones=887 justificantes=327 evaluaciones=853
+psql:pruebas/30-procedimientos.sql:111: NOTICE:          después: solicitudes=603 autorizaciones=887 justificantes=327 evaluaciones=853  (idénticos)
+psql:pruebas/30-procedimientos.sql:112: NOTICE:    ✔ RECHAZADA · otro estudiante intenta cancelar → [P0002] El estudiante 2022630023 no tiene la solicitud 611
+psql:pruebas/30-procedimientos.sql:112: NOTICE:          antes:   solicitudes=603 autorizaciones=887 justificantes=327 evaluaciones=853
+psql:pruebas/30-procedimientos.sql:112: NOTICE:          después: solicitudes=603 autorizaciones=887 justificantes=327 evaluaciones=853  (idénticos)
+                                 antes                                 |                                despues                                
+-----------------------------------------------------------------------+-----------------------------------------------------------------------
+ solicitudes=603 autorizaciones=887 justificantes=327 evaluaciones=853 | solicitudes=602 autorizaciones=887 justificantes=327 evaluaciones=853
+(1 row)
+
+
+Pruebas de procedimientos terminadas: todo se deshizo con ROLLBACK.

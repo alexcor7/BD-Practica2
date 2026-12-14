@@ -1,0 +1,50 @@
+══ Vista 1 · REPORTE (v_solicitud_detalle): siete tablas en una sola consulta
+  ✔ la vista devuelve una fila por solicitud (las mismas que solicitud_justificante_dato) → t
+  ✔ PERMITIDA · consulta_deportes puede leer el reporte
+      [consulta_deportes] SELECT estado_solicitud, count(*) FROM v_solicitud_detalle GROUP BY 1 ORDER BY 1
+      → autorizada|326
+      → pendiente|177
+      → rechazada|97
+
+══ Vista 2 · SEGURIDAD (v_estudiante_publico): rol_consulta lee la vista pero NO la tabla original
+  ✔ PERMITIDA · consulta_deportes lee la vista de seguridad
+      [consulta_deportes] SELECT count(*) FROM v_estudiante_publico
+      → 320
+  ✔ las columnas de la vista no incluyen datos personales → 0
+  ✔ NEGADA · la vista no tiene la columna nss
+      [consulta_deportes] SELECT nss FROM v_estudiante_publico
+      → ERROR:  column "nss" does not exist
+  ✔ NEGADA · consulta_deportes NO puede leer la tabla original
+      [consulta_deportes] SELECT * FROM estudiante
+      → ERROR:  permission denied for table estudiante
+  ✔ NEGADA · tampoco el nss por la tabla
+      [consulta_deportes] SELECT nss FROM estudiante
+      → ERROR:  permission denied for table estudiante
+  ✔ NEGADA · ni por la vista v_estudiante_activo (SELECT * FROM estudiante), que se le retiró
+      [consulta_deportes] SELECT nss FROM v_estudiante_activo
+      → ERROR:  permission denied for view v_estudiante_activo
+
+══ Vista 3 · ¿actualizable? (v_estudiante_contacto)
+  El catálogo dice qué vistas acepta el gestor como actualizables:
+             vista         | actualizable | admite_insert 
+    -----------------------+--------------+---------------
+     v_estudiante_activo   | YES          | YES
+     v_estudiante_contacto | YES          | YES
+     v_estudiante_publico  | YES          | YES
+     v_solicitud_detalle   | NO           | NO
+    (4 rows)
+    
+  ✔ v_estudiante_contacto es actualizable → YES
+  ✔ v_solicitud_detalle (7 tablas) NO es actualizable → NO
+  ✔ PERMITIDA · UPDATE del teléfono a través de la vista, como app_deportes (BEGIN … ROLLBACK)
+      [app_deportes] BEGIN; UPDATE v_estudiante_contacto SET telefono = '5511112222' WHERE boleta = '2022630019'; SELECT 'se actualizó el teléfono de ' || boleta || ' en la tabla estudiante: ' || (SELECT telefono FROM estudiante e WHERE e.boleta = v.boleta) FROM v_estudiante_contacto v WHERE boleta = '2022630019'; ROLLBACK;
+      → se actualizó el teléfono de 2022630019 en la tabla estudiante: 5511112222
+  ✔ NEGADA · WITH CHECK OPTION: no deja darle de baja a través de la vista (el renglón dejaría de verse en ella)
+      [postgres] UPDATE v_estudiante_contacto SET fecha_baja = DATE '2026-11-01' WHERE boleta = '2022630019'
+      → ERROR:  new row violates check option for view "v_estudiante_contacto"
+  ✔ NEGADA · v_solicitud_detalle: el gestor no sabe a qué tabla escribir
+      [postgres] UPDATE v_solicitud_detalle SET estado_solicitud = 'rechazada' WHERE id_solicitud = 1
+      → ERROR:  cannot update view "v_solicitud_detalle"
+  ✔ la fila no cambió tras los intentos → t
+
+Todas las comprobaciones pasaron.

@@ -1,0 +1,1 @@
+{ e.boleta, j.id_justificante, j.fecha_caducidad | estudiante(e) and justificante(j) and j.estado = 'vigente' and exists s (solicitud_justificante(s) and s.id_solicitud = j.id_solicitud and s.boleta = e.boleta) }

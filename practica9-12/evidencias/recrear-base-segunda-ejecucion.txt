@@ -1,0 +1,76 @@
+>> 1/7 DROP DATABASE y CREATE DATABASE (deportes)
+>> 2/7 esquema (practica3)
+>> 3/7 migraciones 001, 002 (practica4)
+>> 4/7 datos (practica4/datos/*.csv)
+psql:poblar/carga.sql:47: NOTICE:  deporte                         | leidos=12 insertados=12 ya_existian=0 rechazados=0
+psql:poblar/carga.sql:48: NOTICE:  personal_deportivo              | leidos=20 insertados=20 ya_existian=0 rechazados=0
+psql:poblar/carga.sql:49: NOTICE:  entrenador                      | leidos=16 insertados=16 ya_existian=0 rechazados=0
+psql:poblar/carga.sql:50: NOTICE:  gestor_deportivo                | leidos=4 insertados=4 ya_existian=0 rechazados=0
+psql:poblar/carga.sql:51: NOTICE:  seleccion                       | leidos=14 insertados=14 ya_existian=0 rechazados=0
+psql:poblar/carga.sql:52: NOTICE:  estudiante                      | leidos=320 insertados=320 ya_existian=0 rechazados=0
+psql:poblar/carga.sql:53: NOTICE:  estudiante_telefono_emergencia  | leidos=545 insertados=545 ya_existian=0 rechazados=0
+psql:poblar/carga.sql:54: NOTICE:  documento_medico                | leidos=538 insertados=538 ya_existian=0 rechazados=0
+psql:poblar/carga.sql:55: NOTICE:  actividad_deportiva             | leidos=252 insertados=252 ya_existian=0 rechazados=0
+psql:poblar/carga.sql:56: NOTICE:  evaluacion_beca                 | leidos=534 insertados=534 ya_existian=0 rechazados=0
+psql:poblar/carga.sql:57: NOTICE:  solicitud_justificante          | leidos=600 insertados=600 ya_existian=0 rechazados=0
+psql:poblar/carga.sql:58: NOTICE:  autorizacion                    | leidos=883 insertados=883 ya_existian=0 rechazados=0
+psql:poblar/carga.sql:59: NOTICE:  justificante                    | leidos=326 insertados=326 ya_existian=0 rechazados=0
+>> 5/7 roles y permisos (practica4/permisos/roles.sql)
+>> 6/7 migraciones 003-005 (practica6-8)
+   003-evaluacion-beca-3fn.sql
+psql:practica6-8/migraciones/003-evaluacion-beca-3fn.sql:107: NOTICE:  003 ok: 534 evaluaciones conservadas, 0 perdidas, 0 espurias
+   004-solicitud-2fn.sql
+psql:practica6-8/migraciones/004-solicitud-2fn.sql:152: NOTICE:  004 ok: 600 solicitudes conservadas, 0 perdidas, 0 espurias
+   005-normalizacion-solicitud-plana.sql
+psql:practica6-8/migraciones/005-normalizacion-solicitud-plana.sql:79: NOTICE:  005 ok: plana=600 renglones; deporte=7 entrenador=14 seleccion=14 estudiante=283 actividad=226 solicitud=600
+>> 7/7 migraciones 006+ (practica9-12)
+   006-vistas.sql
+   007-archivo-de-solicitudes.sql
+   008-disparador-solicitud-estudiante-activo.sql
+   009-disparador-bitacora.sql
+   010-disparador-total-activos.sql
+   011-procedimientos.sql
+   012-rendimiento-estructura.sql
+   013-permisos.sql
+
+>> Renglones por tabla (conteo exacto, base deportes)
+  esquema  |             tabla              | tipo  | renglones 
+-----------+--------------------------------+-------+-----------
+ bench     | asistencia                     | tabla |         0
+ norm_demo | actividad                      | tabla |       226
+ norm_demo | deporte                        | tabla |         7
+ norm_demo | entrenador                     | tabla |        14
+ norm_demo | estudiante                     | tabla |       283
+ norm_demo | seleccion                      | tabla |        14
+ norm_demo | solicitud                      | tabla |       600
+ norm_demo | solicitud_plana                | tabla |       600
+ norm_demo | v_reunion                      | vista |       600
+ public    | actividad_deportiva            | tabla |       252
+ public    | autorizacion                   | tabla |       883
+ public    | autorizacion_archivada         | tabla |         0
+ public    | bitacora_cambio                | tabla |         0
+ public    | deporte                        | tabla |        12
+ public    | documento_medico               | tabla |       538
+ public    | entrenador                     | tabla |        16
+ public    | estudiante                     | tabla |       320
+ public    | estudiante_telefono_emergencia | tabla |       545
+ public    | evaluacion_beca_dato           | tabla |       534
+ public    | gestor_deportivo               | tabla |         4
+ public    | justificante                   | tabla |       326
+ public    | justificante_archivado         | tabla |         0
+ public    | lote_archivo                   | tabla |         0
+ public    | personal_deportivo             | tabla |        20
+ public    | seleccion                      | tabla |        14
+ public    | seleccion_resumen              | tabla |        14
+ public    | solicitud_archivada            | tabla |         0
+ public    | solicitud_justificante_dato    | tabla |       600
+ public    | evaluacion_beca                | vista |       534
+ public    | solicitud_justificante         | vista |       600
+ public    | v_documento_estado             | vista |       538
+ public    | v_estudiante_activo            | vista |       320
+ public    | v_estudiante_contacto          | vista |       320
+ public    | v_estudiante_publico           | vista |       320
+ public    | v_solicitud_detalle            | vista |       600
+(35 rows)
+
+>> Base lista

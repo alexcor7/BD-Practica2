@@ -1,0 +1,1 @@
+{ e.boleta, e.nombre | estudiante(e) and not exists a (actividad_deportiva(a) and a.id_seleccion = e.id_seleccion and a.tipo_actividad = 'competencia' and not exists s (solicitud_justificante(s) and s.boleta = e.boleta and s.id_seleccion = a.id_seleccion and s.num_actividad = a.num_actividad)) }

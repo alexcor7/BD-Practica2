@@ -1,0 +1,61 @@
+
+══ DISPARADOR 1 · BEFORE · un estudiante dado de baja no puede abrir solicitudes (trg_solicitud_estudiante_activo)
+psql:pruebas/20-disparadores.sql:51: NOTICE:    ✔ estudiante activo 2022630019: la solicitud de la actividad 1 se registra
+psql:pruebas/20-disparadores.sql:51: NOTICE:    ✔ estudiante dado de baja: rechazada con «El estudiante 2022630019 está dado de baja desde 2026-11-01 y no puede solicitar justificantes»
+psql:pruebas/20-disparadores.sql:51: NOTICE:    ✔ la solicitud anterior a la baja se sigue pudiendo actualizar (el disparador solo revisa INSERT)
+
+══ DISPARADOR 2 · AFTER · bitácora de cambios (trg_bitacora)
+ nuevo |   usuario    |   tabla    | op |   clave    |        antes        |       despues       
+-------+--------------+------------+----+------------+---------------------+---------------------
+ t     | app_deportes | estudiante | U  | 2022630020 | {"promedio": 6.96}  | {"promedio": 7.46}
+ t     | app_deportes | estudiante | U  | 2022630020 | {"telefono": "***"} | {"telefono": "***"}
+(2 rows)
+
+psql:pruebas/20-disparadores.sql:75: NOTICE:    ✔ 2 UPDATE con cambio → 2 renglones; el UPDATE sin cambio no dejó renglón
+psql:pruebas/20-disparadores.sql:75: NOTICE:    ✔ el teléfono nuevo no está en la bitácora (se guarda ***); el usuario registrado es app_deportes, no postgres
+
+══ DISPARADOR 3 · dato derivado · seleccion_resumen.total_activos (trg_total_activos)
+ descuadres_al_inicio 
+----------------------
+                    0
+(1 row)
+
+ a_despues | a_antes | descuadres 
+-----------+---------+------------
+        25 |      24 |          0
+(1 row)
+
+ id_seleccion | total_activos | descuadres 
+--------------+---------------+------------
+            1 |            24 |          0
+           14 |            30 |          0
+(2 rows)
+
+ id_seleccion | total_activos | descuadres 
+--------------+---------------+------------
+            1 |            24 |          0
+           14 |            29 |          0
+(2 rows)
+
+ id_seleccion | total_activos | descuadres 
+--------------+---------------+------------
+            1 |            24 |          0
+           14 |            30 |          0
+(2 rows)
+
+ total_tras_update_de_promedio 
+-------------------------------
+                            99
+(1 row)
+
+psql:pruebas/20-disparadores.sql:107: NOTICE:    ✔ UPDATE de promedio: el disparador NO se activa (el 99 sigue ahí)
+psql:pruebas/20-disparadores.sql:107: NOTICE:    ✔ fn_recalcular_total_activos() detectó y corrigió el renglón descuadrado a propósito
+ id_seleccion | total_activos | descuadres 
+--------------+---------------+------------
+            1 |            24 |          0
+           14 |            29 |          0
+(2 rows)
+
+psql:pruebas/20-disparadores.sql:114: NOTICE:    ✔ tras alta, cambio de selección, baja, reingreso y borrado: 0 selecciones descuadradas
+
+Pruebas de disparadores terminadas: todo se deshizo con ROLLBACK.
