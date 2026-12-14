@@ -19,26 +19,22 @@ bash practica9-12/scripts/correr-todo.sh
 
 ## Where things are
 
-| **Part** | **Files** |
-|---|---|
-| 1 · Relational calculus | `practica9-12/calculo.md`, `practica9-12/calculo/`, `practica9-12/relax/grupo.txt`, `practica9-12/scripts/verificar-calculo.py` |
+| **Part**                                    | **Files**                                                                                                                                                                                     |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 · Relational calculus                     | `practica9-12/calculo.md`, `practica9-12/calculo/`, `practica9-12/relax/grupo.txt`, `practica9-12/scripts/verificar-calculo.py`                                                               |
 | 2 · Views, rebuild, portability, batch edit | `practica9-12/migraciones/006-007`, `practica9-12/scripts/recrear-base.sh`, `practica9-12/portabilidad.md`, `practica9-12/pruebas/10-vistas.sh`, `practica9-12/pruebas/50-lote-archivado.sql` |
-| 3 · Queries and performance | `practica9-12/consultas.md`, `practica9-12/consultas/` (27 queries, `consultas/verifica/` alternative formulations), `practica9-12/rendimiento.md`, `practica9-12/rendimiento/` |
-| 4 · Triggers, procedures, permissions | `practica9-12/disparadores.md`, `practica9-12/procedimientos.md`, `practica9-12/permisos.md`, `practica9-12/migraciones/008-013`, `practica9-12/pruebas/` |
-| 5 · Container and CI | `compose.yaml`, `practica9-12/scripts/correr-todo.sh`, `.github/workflows/ci.yml` |
-| Individual work | `practica9-12/integrantes/` |
-| Real outputs | `practica9-12/evidencias/` |
+| 3 · Queries and performance                 | `practica9-12/consultas.md`, `practica9-12/consultas/` (27 queries, `consultas/verifica/` alternative formulations), `practica9-12/rendimiento.md`, `practica9-12/rendimiento/`               |
+| 4 · Triggers, procedures, permissions       | `practica9-12/disparadores.md`, `practica9-12/procedimientos.md`, `practica9-12/permisos.md`, `practica9-12/migraciones/008-013`, `practica9-12/pruebas/`                                     |
+| 5 · Container and CI                        | `compose.yaml`, `practica9-12/scripts/correr-todo.sh`, `.github/workflows/ci.yml`                                                                                                             |
+| Individual work                             | `practica9-12/integrantes/`                                                                                                                                                                   |
+| Real outputs                                | `practica9-12/evidencias/`                                                                                                                                                                    |
 
 All schema changes are numbered migrations (`practica9-12/migraciones/006…013`) applied after the P6–8 ones (`003–005`). Every result shown in the `.md` files was returned by the database; nothing was typed by hand.
 
 ## CI & Clean-clone verification
 
 - **CI failed PR:** https://github.com/alexcor7/BD-Practica2/pull/9
-- **CI passed PR:** *pending*
-
-| **Teammate** | **Date** | **Commit** | **Result** |
-|---|---|---|---|
-| *pending* | — | — | — |
+- **CI passed PR:** https://github.com/alexcor7/BD-Practica2/pull/10
 
 ## Use of AI
 
