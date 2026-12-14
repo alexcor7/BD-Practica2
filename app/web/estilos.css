@@ -359,3 +359,18 @@ input {
 .btn:disabled { opacity: .6; cursor: wait; }
 .empty { color: var(--muted); font-size: 14px; padding: 8px 0; }
 @media (max-width: 560px) { .fields { grid-template-columns: 1fr; } }
+
+/* ---- sesión y justificante (versión final) ---- */
+.sesion { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 14px; }
+.sesion #quien { font-weight: 600; }
+.btn.small { padding: 5px 10px; font-size: 13px; }
+.btn.danger { background: var(--red); }
+.acciones { display: flex; gap: 6px; flex-wrap: wrap; }
+.hoja { background: #fff; border: 2px solid var(--navy); border-radius: 10px; max-width: 680px; margin: 18px auto; padding: 22px 26px; }
+.hoja h2 { margin-top: 0; text-align: center; color: var(--navy); }
+.hoja dl { display: grid; grid-template-columns: 170px 1fr; gap: 6px 12px; }
+.hoja dt { color: var(--muted); font-size: 13px; }
+.hoja dd { margin: 0; font-weight: 600; }
+@media print { body * { visibility: hidden; } #hoja, #hoja * { visibility: visible; } #hoja { position: absolute; left: 0; top: 0; width: 100%; border: 1px solid #000; } .no-print { display: none !important; } }
+
+[hidden] { display: none !important; }

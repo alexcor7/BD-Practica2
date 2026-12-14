@@ -12,30 +12,46 @@
       <div class="brand">ESCOM <span>Deportes</span></div>
       <div class="sub">Instituto Politécnico Nacional · Portal de gestión deportiva</div>
     </div>
-    <div class="logo" aria-hidden="true">🏅</div>
+    <div id="sesion-info" class="sesion" hidden>
+      <span id="quien"></span>
+      <button class="btn light" id="btn-clave" type="button">Cambiar clave</button>
+      <button class="btn light" id="btn-salir" type="button">Salir</button>
+    </div>
+    <div class="logo" id="logo" aria-hidden="true">🏅</div>
   </header>
 
   <main class="shell">
-    <section class="hero">
-      <div>
-        <h1>Sistema Integral de Gestión Deportiva</h1>
-        <p>Selecciones, estudiantes, actividades, documentos y justificantes en un solo lugar.</p>
-      </div>
-      <span class="tag" id="estado-bd">Conectando con la base de datos…</span>
-    </section>
-
-    <nav class="roles" aria-label="Seleccionar perfil">
-      <button class="role active" data-role="estudiante" aria-pressed="true">🎓 Estudiante</button>
-      <button class="role" data-role="entrenador" aria-pressed="false">⚽ Entrenador</button>
-      <button class="role" data-role="administrativo" aria-pressed="false">🗂️ Administrativo</button>
-    </nav>
-
-    <!-- ESTUDIANTE -->
-    <section class="section active" id="estudiante">
-      <div class="grid">
-        <article class="card full">
+    <!-- ================= PÚBLICO: iniciar sesión / registrarme ================= -->
+    <div id="publico" hidden>
+      <section class="hero">
+        <div>
+          <h1>Sistema Integral de Gestión Deportiva</h1>
+          <p>Registra tu selección, solicita justificantes y consulta su estado. Entrenadores y personal administrativo entran con su cuenta.</p>
+        </div>
+        <span class="tag" id="estado-bd">Conectando con la base de datos…</span>
+      </section>
+      <nav class="roles" aria-label="Acceso">
+        <button class="role active" data-tab="login" aria-pressed="true">🔐 Iniciar sesión</button>
+        <button class="role" data-tab="registro" aria-pressed="false">🎓 Soy estudiante nuevo: registrarme</button>
+      </nav>
+      <section class="section active" id="tab-login">
+        <div class="grid"><article class="card full">
+          <h2>Iniciar sesión</h2>
+          <p class="muted">Estudiantes: tu usuario es tu <strong>boleta</strong>. Personal: el usuario que te dio la administración.</p>
+          <form id="f-login" novalidate>
+            <div class="fields">
+              <label class="field"><span>Usuario</span><input name="usuario" maxlength="40" autocomplete="username" required></label>
+              <label class="field"><span>Clave</span><input name="clave" type="password" maxlength="200" autocomplete="current-password" required></label>
+            </div>
+            <div class="msg" id="msg-login" role="status" aria-live="polite"></div>
+            <p><button class="btn" id="btn-login" type="submit">Entrar</button></p>
+          </form>
+        </article></div>
+      </section>
+      <section class="section" id="tab-registro">
+        <div class="grid"><article class="card full">
           <h2>Registrarme en una selección</h2>
-          <p class="muted">Los datos se guardan en la base de datos; la base valida formato, rangos y duplicados.</p>
+          <p class="muted">Se crea tu ficha y tu cuenta (usuario = tu boleta). La base valida formato, rangos y duplicados.</p>
           <form id="f-registro" novalidate>
             <div class="fields">
               <label class="field"><span>Boleta <small>10 dígitos</small></span><input name="boleta" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required></label>
@@ -49,45 +65,30 @@
               <label class="field"><span>Teléfono <small>10 a 15 dígitos</small></span><input name="telefono" type="tel" inputmode="numeric" pattern="[0-9]{10,15}" maxlength="15" required></label>
               <label class="field"><span>Teléfono de emergencia <small>distinto al tuyo</small></span><input name="telefono_emergencia" type="tel" inputmode="numeric" pattern="[0-9]{10,15}" maxlength="15" required></label>
               <label class="field span2"><span>Selección</span><select name="id_seleccion" id="sel" required><option value="">Cargando…</option></select></label>
+              <label class="field span2"><span>Clave <small>mínimo 10 caracteres, con letras y números</small></span><input name="clave" type="password" minlength="10" maxlength="200" autocomplete="new-password" required></label>
             </div>
             <div class="msg" id="msg-registro" role="status" aria-live="polite"></div>
             <p><button class="btn" id="btn-registro" type="submit">Registrarme</button></p>
           </form>
-        </article>
+        </article></div>
+      </section>
+    </div>
 
-        <article class="card full">
-          <h2>Consultar mi perfil</h2>
-          <form id="f-perfil" class="form-row" novalidate>
-            <input name="boleta" id="boleta-perfil" placeholder="Boleta (10 dígitos)" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" aria-label="Boleta" required>
-            <button class="btn" type="submit">Ver mi perfil</button>
-          </form>
-          <div class="msg" id="msg-perfil" role="status" aria-live="polite"></div>
-        </article>
+    <!-- ================= PRIVADO: el contenido depende del rol ================= -->
+    <div id="privado" hidden>
+      <div class="grid" id="panel"></div>
+      <div class="grid" id="panel-clave" hidden>
+        <article class="card full"><h2>Cambiar mi clave</h2>
+          <form id="f-clave" novalidate><div class="fields">
+            <label class="field"><span>Clave actual</span><input name="actual" type="password" autocomplete="current-password" required></label>
+            <label class="field"><span>Clave nueva <small>mínimo 10, letras y números</small></span><input name="nueva" type="password" minlength="10" autocomplete="new-password" required></label></div>
+            <div class="msg" id="msg-clave" role="status" aria-live="polite"></div>
+            <p><button class="btn" type="submit">Guardar clave</button></p></form></article>
       </div>
-      <div class="grid" id="perfil" hidden></div>
-    </section>
-
-    <!-- ENTRENADOR -->
-    <section class="section" id="entrenador">
-      <div class="grid">
-        <article class="card full">
-          <h2>Mi selección</h2>
-          <form id="f-roster" class="form-row" novalidate>
-            <select id="sel-entrenador" aria-label="Selección"><option value="">Cargando…</option></select>
-            <button class="btn" type="submit">Ver plantilla</button>
-          </form>
-          <div class="msg" id="msg-roster" role="status" aria-live="polite"></div>
-        </article>
-      </div>
-      <div class="grid" id="roster" hidden></div>
-    </section>
-
-    <!-- ADMINISTRATIVO -->
-    <section class="section" id="administrativo">
-      <div class="grid" id="resumen"><article class="card full"><p class="muted">Cargando…</p></article></div>
-    </section>
+    </div>
   </main>
 
+  <div id="hoja" class="hoja" hidden></div>
   <footer class="footer">Sistema de Gestión Deportiva Escolar · Proyecto de Bases de Datos · ESCOM-IPN</footer>
   <script src="app.js"></script>
 </body>

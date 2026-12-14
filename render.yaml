@@ -1,0 +1,15 @@
+# Blueprint de Render: https://render.com/docs/blueprint-spec
+# Los secretos se escriben en el panel de Render (sync: false); no estan en el repositorio.
+services:
+  - type: web
+    name: escom-deportes
+    runtime: docker
+    plan: free
+    dockerfilePath: ./app/Dockerfile
+    dockerContext: ./app
+    healthCheckPath: /api/salud.php
+    envVars:
+      - key: DATABASE_URL         # Neon, rol app_deportes (NO el duenyo). Lo usa toda la aplicacion.
+        sync: false
+      - key: ADMIN_DATABASE_URL   # Neon, rol admin_deportes. Solo lo usan las funciones de administracion.
+        sync: false

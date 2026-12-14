@@ -2,8 +2,9 @@
 // Conexion y utilidades. Las credenciales vienen del ENTORNO DEL SERVIDOR, nunca del navegador ni del repositorio.
 //   DATABASE_URL = postgresql://usuario:clave@host/basededatos?sslmode=require   (Neon la entrega asi)
 //   o bien DB_HOST / DB_PORT / DB_NAME / DB_USER / DB_PASSWORD (docker-compose local).
-function conectar(): PDO {
-    $url = getenv('DATABASE_URL');
+function conectar(string $perfil = 'app'): PDO {
+    $url = getenv($perfil === 'admin' ? 'ADMIN_DATABASE_URL' : 'DATABASE_URL');
+    if ($perfil === 'admin' && !$url && !getenv('ADMIN_DB_USER')) { responder(503, ['ok' => false, 'error' => 'Las funciones de administración no están configuradas en este servidor']); }
     if ($url) {
         $p = parse_url($url);
         $q = []; parse_str($p['query'] ?? '', $q);
@@ -13,8 +14,9 @@ function conectar(): PDO {
         $usuario = urldecode($p['user'] ?? ''); $clave = urldecode($p['pass'] ?? '');
         $ssl = $q['sslmode'] ?? 'require';
     } else {
+        $pre = $perfil === 'admin' ? 'ADMIN_DB_' : 'DB_';
         $host = getenv('DB_HOST') ?: 'db'; $puerto = getenv('DB_PORT') ?: 5432; $base = getenv('DB_NAME') ?: 'deportes';
-        $usuario = getenv('DB_USER') ?: ''; $clave = getenv('DB_PASSWORD') ?: ''; $ssl = getenv('DB_SSLMODE') ?: 'prefer';
+        $usuario = getenv($pre . 'USER') ?: ''; $clave = getenv($pre . 'PASSWORD') ?: ''; $ssl = getenv('DB_SSLMODE') ?: 'prefer';
     }
     if ($host === '' || $usuario === '' || $clave === '' || $base === '') { responder(500, ['ok' => false, 'error' => 'Servidor sin configurar']); }
     $dsn = "pgsql:host=$host;port=$puerto;dbname=$base;sslmode=$ssl";
