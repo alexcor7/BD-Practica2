@@ -1,0 +1,34 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  base-de-datos:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: prueba_no_real
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      PGHOST: localhost
+      PGPORT: "5432"
+      PGUSER: postgres
+      PGPASSWORD: prueba_no_real
+      PGDATABASE: deportes
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild the database from the versioned scripts (schema, test data, roles, migrations)
+        run: bash practica9-12/scripts/recrear-base.sh
+      - name: Verify at least one query (and all the others) against the loaded test data
+        run: |
+          test "$(psql -X -At -c 'SELECT count(*) FROM estudiante')" -eq 320
+          bash practica9-12/scripts/mostrar-consultas.sh
+      - name: Relational calculus expressions vs SQL
+        run: python3 practica9-12/scripts/verificar-calculo.py
+      - name: Tests (views, triggers, procedures, permissions, batch edit)
+        run: bash practica9-12/pruebas/correr.sh

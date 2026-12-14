@@ -1,0 +1,60 @@
+══ Escritura directa: retirada a rol_app (app_deportes)
+  ✔ NEGADA · INSERT en la vista solicitud_justificante
+      [app_deportes] INSERT INTO solicitud_justificante (boleta, num_actividad, motivo) VALUES ('2022630019', 1, 'Entrenamiento de prueba')
+      → ERROR:  permission denied for view solicitud_justificante
+  ✔ NEGADA · INSERT en la tabla base solicitud_justificante_dato
+      [app_deportes] INSERT INTO solicitud_justificante_dato (boleta, num_actividad, motivo) VALUES ('2022630019', 1, 'Entrenamiento de prueba')
+      → ERROR:  permission denied for table solicitud_justificante_dato
+  ✔ NEGADA · UPDATE de una solicitud
+      [app_deportes] UPDATE solicitud_justificante_dato SET motivo = 'cambiado' WHERE id_solicitud = 1
+      → ERROR:  permission denied for table solicitud_justificante_dato
+  ✔ NEGADA · DELETE de una solicitud
+      [app_deportes] DELETE FROM solicitud_justificante_dato WHERE id_solicitud = 1
+      → ERROR:  permission denied for table solicitud_justificante_dato
+  ✔ PERMITIDA · lo que sí conserva: leer las solicitudes
+      [app_deportes] SELECT count(*) FROM solicitud_justificante
+      → 600
+
+══ El procedimiento sí puede (EXECUTE + SECURITY DEFINER)
+  ✔ PERMITIDA · CALL sp_registrar_solicitud como app_deportes (se deshace con ROLLBACK)
+      [app_deportes] BEGIN; CALL sp_registrar_solicitud('2022630019', 1::smallint, 'Entrenamiento de prueba', NULL); SELECT 'solicitudes tras la llamada: ' || count(*) FROM solicitud_justificante; ROLLBACK;
+      → 612
+      → solicitudes tras la llamada: 601
+  ✔ tras el ROLLBACK la base sigue con las solicitudes de antes → 0
+
+══ Por qué SECURITY DEFINER: el mismo procedimiento SIN esa opción se ejecuta con los permisos de quien llama
+  ✔ NEGADA · app_deportes llama al procedimiento SIN SECURITY DEFINER: falla en el INSERT interno
+      [app_deportes] CALL sp_prueba_sin_definer('2022630019', 1::smallint)
+      → ERROR:  permission denied for table solicitud_justificante_dato
+
+══ Quién puede llamar a qué
+  ✔ NEGADA · consulta_deportes no puede ejecutar procedimientos
+      [consulta_deportes] CALL sp_registrar_solicitud('2022630019', 1::smallint, 'Entrenamiento de prueba', NULL)
+      → ERROR:  permission denied for procedure sp_registrar_solicitud
+  ✔ NEGADA · app_deportes no abre el cierre de semestre (solo rol_admin)
+      [app_deportes] CALL sp_abrir_evaluacion_beca(CURRENT_DATE, NULL)
+      → ERROR:  permission denied for procedure sp_abrir_evaluacion_beca
+  ✔ PERMITIDA · admin_deportes sí (BEGIN … ROLLBACK)
+      [admin_deportes] BEGIN; CALL sp_abrir_evaluacion_beca(CURRENT_DATE, NULL); ROLLBACK;
+      → 320
+
+══ Bitácora: nadie la escribe directamente, solo el disparador
+  ✔ NEGADA · app_deportes no puede insertar en bitacora_cambio
+      [app_deportes] INSERT INTO bitacora_cambio (usuario, tabla, operacion, clave, despues) VALUES ('x','estudiante','I','1','{}')
+      → ERROR:  permission denied for table bitacora_cambio
+  ✔ NEGADA · app_deportes no puede ni leerla
+      [app_deportes] SELECT * FROM bitacora_cambio
+      → ERROR:  permission denied for table bitacora_cambio
+  ✔ NEGADA · admin_deportes la lee pero no la modifica
+      [admin_deportes] UPDATE bitacora_cambio SET usuario = 'otro'
+      → ERROR:  permission denied for table bitacora_cambio
+  ✔ PERMITIDA · admin_deportes lee la bitácora
+      [admin_deportes] SELECT count(*) >= 0 FROM bitacora_cambio
+      → t
+
+══ Datos personales: rol_consulta no llega a ellos
+  ✔ NEGADA · consulta_deportes sobre la tabla estudiante
+      [consulta_deportes] SELECT telefono FROM estudiante
+      → ERROR:  permission denied for table estudiante
+
+Todas las comprobaciones pasaron.

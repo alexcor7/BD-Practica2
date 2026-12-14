@@ -1,0 +1,50 @@
+SQLite 3.53.1 (módulo sqlite3 de Python 3.13.18)
+Esquema creado en SQLite sin errores (claves foráneas activadas).
+
+Carga de datos (renglones en PostgreSQL → renglones en SQLite):
+  deporte                     12 →    12 ✔
+  personal_deportivo          20 →    20 ✔
+  seleccion                   14 →    14 ✔
+  estudiante                 320 →   320 ✔
+  actividad_deportiva        252 →   252 ✔
+  solicitud_justificante     600 →   600 ✔
+  justificante               326 →   326 ✔
+  documento_medico           538 →   538 ✔
+
+Prueba de las claves foráneas (deben rechazar):
+  ✔ rechazado: FOREIGN KEY constraint failed
+  ✔ rechazado: CHECK constraint failed: boleta GLOB '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]'
+
+Consultas (PostgreSQL contra SQLite):
+  03 condiciones-like-in-between                PostgreSQL   21 filas · SQLite   21 filas · ✔ mismas filas y mismo orden
+  11 reunion-interna-justificantes              PostgreSQL  302 filas · SQLite  302 filas · ✔ mismas filas y mismo orden
+  16 conjuntos-except-sin-documento             PostgreSQL   54 filas · SQLite   54 filas · ✔ mismas filas y mismo orden
+  21 tabla-derivada-tasa-autorizacion           PostgreSQL   14 filas · SQLite   14 filas · ✔ mismas filas y mismo orden
+  24 correlacionada-todos-competencias          PostgreSQL   13 filas · SQLite   13 filas · ✔ mismas filas y mismo orden
+  26 analitica-acumulado-mensual                PostgreSQL    6 filas · SQLite    6 filas · ✔ mismas filas y mismo orden
+
+Diferencias que NO dan error o sí lo dan (misma idea escrita igual en los dos gestores):
+  LIKE y mayúsculas
+      PostgreSQL → f
+      SQLite     → 1
+  primer valor de apellido_materno con ORDER BY ... (¿dónde van los NULL?)
+      PostgreSQL → Aguilar
+      SQLite     → <NULL>
+  INSERT de 30 caracteres en una columna VARCHAR(10)
+      PostgreSQL → ERROR: ERROR:  value too long for type character varying(10)
+      SQLite     → 30
+  literal DATE '2026-12-01'
+      PostgreSQL → 2026-12-02
+      SQLite     → ERROR: near "+": syntax error
+  conversión con ::
+      PostgreSQL → 2026-12-01
+      SQLite     → ERROR: unrecognized token: ":"
+  EXCEPT ALL
+      PostgreSQL → 1
+      SQLite     → ERROR: near "ALL": syntax error
+  división entera 7/2
+      PostgreSQL → 3
+      SQLite     → 3
+  || entre texto y número
+      PostgreSQL → a1
+      SQLite     → a1

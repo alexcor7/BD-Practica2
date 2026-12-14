@@ -1,29 +1,23 @@
-name: deportes-p6-8
+name: deportes-p9-12
+# One command:  docker compose up --build --abort-on-container-exit --exit-code-from consultas
+# `db` is a plain empty PostgreSQL; the `consultas` service creates the database from scratch from the versioned scripts,
+# shows every query and runs every test. Its exit code is non-zero if anything fails.
 services:
   db:
     image: postgres:17
     env_file: .env.example
-    volumes:
-      - pgdata:/var/lib/postgresql/data
-      - ./practica6-8/initdb:/docker-entrypoint-initdb.d:ro
-      - ./practica3/proyecto-propio/sql:/sql/p3:ro
-      - ./practica4:/sql/p4:ro
-      - ./practica6-8/migraciones:/sql/p6:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB} && psql -U $${POSTGRES_USER} -d $${POSTGRES_DB} -Atc \"SELECT to_regclass('norm_demo.solicitud')\" | grep -q solicitud"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d postgres"]
       interval: 3s
       timeout: 5s
-      retries: 60
-      start_period: 5s
+      retries: 40
   consultas:
     image: postgres:17
     env_file: .env.example
     depends_on:
       db:
         condition: service_healthy
-    working_dir: /work/practica6-8
+    working_dir: /work
     volumes:
-      - .:/work
-    command: ["bash", "scripts/correr-todo.sh"]
-volumes:
-  pgdata:
+      - .:/work:ro
+    command: ["bash", "practica9-12/scripts/correr-todo.sh"]

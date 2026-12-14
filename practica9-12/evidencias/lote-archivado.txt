@@ -1,0 +1,37 @@
+Fecha de corte: 2026-10-01 · aplicar (COMMIT): true
+
+── Conteos antes y después ──
+            momento             | solicitud | autorizacion | justificante | sol_arch | aut_arch | just_arch 
+--------------------------------+-----------+--------------+--------------+----------+----------+-----------
+ 1 antes                        |       600 |          883 |          326 |        0 |        0 |         0
+ 2 tras copiar (aún sin borrar) |       600 |          883 |          326 |      192 |      361 |       151
+ 3 después                      |       408 |          522 |          175 |      192 |      361 |       151
+(3 rows)
+
+── Lote ──
+ id_lote | fecha_corte |          iniciado_en          | estado  | filas_solicitud | filas_autorizacion | filas_justificante 
+---------+-------------+-------------------------------+---------+-----------------+--------------------+--------------------
+       2 | 2026-10-01  | 2026-12-11 23:57:58.450314-06 | cerrado |             192 |                361 |                151
+(1 row)
+
+
+── Comprobaciones ──
+ solicitudes: operativas+archivo no cambian | firmas: operativas+archivo no cambian | justificantes: operativos+archivo no cambian | ninguna solicitud en los dos lados | se archivó exactamente lo seleccionado | ninguna pendiente se archivó 
+--------------------------------------------+---------------------------------------+----------------------------------------------+------------------------------------+----------------------------------------+------------------------------
+ t                                          | t                                     | t                                            | t                                  | t                                      | t
+(1 row)
+
+ solicitudes_distintas_en_archivo | solicitudes_perdidas | firmas_distintas | justificantes_distintos 
+----------------------------------+----------------------+------------------+-------------------------
+                                0 |                    0 |                0 |                       0
+(1 row)
+
+psql:pruebas/50-lote-archivado.sql:105: NOTICE:  OK: ningún renglón se perdió ni se duplicó
+
+── Segunda corrida con la misma fecha de corte: ¿qué queda por archivar? ──
+ por_archivar_en_segunda_corrida 
+---------------------------------
+                               0
+(1 row)
+
+COMMIT: el archivado quedó aplicado.
