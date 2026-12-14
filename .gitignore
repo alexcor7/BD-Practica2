@@ -17,3 +17,5 @@ entorno/data/
 
 __pycache__/
 *.tmp
+app/neon-init.sql
+neon-init.sql
