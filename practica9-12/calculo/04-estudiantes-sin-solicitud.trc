@@ -1,0 +1,1 @@
+{ e.boleta, e.nombre, e.carrera | estudiante(e) and not exists s (solicitud_justificante(s) and s.boleta = e.boleta) }

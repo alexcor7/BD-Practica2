@@ -1,0 +1,1 @@
+{ e.boleta, e.nombre | estudiante(e) and exists s (solicitud_justificante(s) and s.boleta = e.boleta and s.estado = 'autorizada') }
