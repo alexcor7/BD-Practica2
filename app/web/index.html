@@ -32,26 +32,32 @@
       </section>
       <nav class="roles" aria-label="Acceso">
         <button class="role active" data-tab="login" aria-pressed="true">🔐 Iniciar sesión</button>
-        <button class="role" data-tab="registro" aria-pressed="false">🎓 Soy estudiante nuevo: registrarme</button>
+        <button class="role" data-tab="registro" aria-pressed="false">✨ ¿No tienes cuenta? Regístrate</button>
       </nav>
       <section class="section active" id="tab-login">
-        <div class="grid"><article class="card full">
+        <div class="grid"><article class="card full narrow">
           <h2>Iniciar sesión</h2>
-          <p class="muted">Estudiantes: tu usuario es tu <strong>boleta</strong>. Personal: el usuario que te dio la administración.</p>
+          <p class="muted">Estudiantes: tu usuario es tu <strong>boleta</strong>. Entrenadores y personal: tu <strong>correo</strong>.</p>
           <form id="f-login" novalidate>
-            <div class="fields">
-              <label class="field"><span>Usuario</span><input name="usuario" maxlength="40" autocomplete="username" required></label>
+            <div class="fields one">
+              <label class="field"><span>Boleta o correo</span><input name="usuario" maxlength="100" autocomplete="username" required></label>
               <label class="field"><span>Clave</span><input name="clave" type="password" maxlength="200" autocomplete="current-password" required></label>
             </div>
             <div class="msg" id="msg-login" role="status" aria-live="polite"></div>
             <p><button class="btn" id="btn-login" type="submit">Entrar</button></p>
           </form>
+          <p class="tiny muted">¿Aún no tienes cuenta? <a href="#" id="ir-registro">Regístrate como estudiante o entrenador</a>.</p>
         </article></div>
       </section>
       <section class="section" id="tab-registro">
         <div class="grid"><article class="card full">
-          <h2>Registrarme en una selección</h2>
-          <p class="muted">Se crea tu ficha y tu cuenta (usuario = tu boleta). La base valida formato, rangos y duplicados.</p>
+          <h2>Crear mi cuenta</h2>
+          <p class="muted">Elige cómo vas a usar el portal.</p>
+          <div class="choices" role="radiogroup" aria-label="Tipo de cuenta">
+            <button type="button" class="choice active" data-tipo="estudiante" role="radio" aria-checked="true"><span class="ico">🎓</span><strong>Soy estudiante</strong><small>Me registro en una selección y solicito justificantes. Entro con mi boleta.</small></button>
+            <button type="button" class="choice" data-tipo="entrenador" role="radio" aria-checked="false"><span class="ico">📋</span><strong>Soy entrenador</strong><small>Reviso y autorizo solicitudes de mi selección. El administrador aprueba la cuenta. Entro con mi correo.</small></button>
+          </div>
+
           <form id="f-registro" novalidate>
             <div class="fields">
               <label class="field"><span>Boleta <small>10 dígitos</small></span><input name="boleta" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required></label>
@@ -68,7 +74,20 @@
               <label class="field span2"><span>Clave <small>mínimo 10 caracteres, con letras y números</small></span><input name="clave" type="password" minlength="10" maxlength="200" autocomplete="new-password" required></label>
             </div>
             <div class="msg" id="msg-registro" role="status" aria-live="polite"></div>
-            <p><button class="btn" id="btn-registro" type="submit">Registrarme</button></p>
+            <p><button class="btn" id="btn-registro" type="submit">Crear mi cuenta de estudiante</button></p>
+          </form>
+
+          <form id="f-entrenador" novalidate hidden>
+            <div class="fields">
+              <label class="field span2"><span>Nombre completo</span><input name="nombre" maxlength="120" required autocomplete="name"></label>
+              <label class="field"><span>Correo <small>será tu usuario</small></span><input name="correo" type="email" maxlength="100" required autocomplete="email"></label>
+              <label class="field"><span>Teléfono <small>10 a 15 dígitos</small></span><input name="telefono" type="tel" inputmode="numeric" pattern="[0-9]{10,15}" maxlength="15" required></label>
+              <label class="field span2"><span>Certificación o experiencia <small>opcional</small></span><input name="certificacion" maxlength="100"></label>
+              <label class="field span2"><span>Clave <small>mínimo 10 caracteres, con letras y números</small></span><input name="clave" type="password" minlength="10" maxlength="200" autocomplete="new-password" required></label>
+            </div>
+            <div class="note">Tu cuenta quedará <strong>pendiente</strong>: el administrador la revisa, la aprueba y te asigna tu selección.</div>
+            <div class="msg" id="msg-entrenador" role="status" aria-live="polite"></div>
+            <p><button class="btn" id="btn-entrenador" type="submit">Enviar solicitud de entrenador</button></p>
           </form>
         </article></div>
       </section>
@@ -76,6 +95,7 @@
 
     <!-- ================= PRIVADO: el contenido depende del rol ================= -->
     <div id="privado" hidden>
+      <nav class="tabs" id="tabs" aria-label="Secciones" hidden></nav>
       <div class="grid" id="panel"></div>
       <div class="grid" id="panel-clave" hidden>
         <article class="card full"><h2>Cambiar mi clave</h2>
@@ -89,6 +109,9 @@
   </main>
 
   <div id="hoja" class="hoja" hidden></div>
+  <dialog id="dlg"><form method="dialog" id="dlg-form" novalidate><h3 id="dlg-titulo"></h3><p class="muted" id="dlg-texto"></p><div id="dlg-campos" class="fields one"></div>
+    <div class="msg" id="msg-dlg" role="status"></div><div class="acciones end"><button class="btn light" type="button" id="dlg-cancelar">Cancelar</button><button class="btn" type="submit" id="dlg-ok">Aceptar</button></div></form></dialog>
+  <div id="toasts" aria-live="polite"></div>
   <footer class="footer">Sistema de Gestión Deportiva Escolar · Proyecto de Bases de Datos · ESCOM-IPN</footer>
   <script src="app.js"></script>
 </body>

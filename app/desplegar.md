@@ -23,13 +23,15 @@ python3 app/generar-sql-neon.py CLAVE_APP CLAVE_CONSULTA CLAVE_ADMIN_BD CLAVE_AD
 
 Se crea `app/neon-init.sql` (ignorado por git, contiene claves). Ábrelo, copia **todo** y pégalo en **Neon → SQL Editor → Run** con el dueño. Incluye: esquema (P3), dominios y referencias (P4), roles, catálogos, normalización (P6–8), reglas y procedimientos, y el inicio de sesión (migraciones 014–015) con las cuentas iniciales:
 
-| Usuario | Clave | Rol |
+| Usuario (se escribe en "Boleta o correo") | Clave | Rol |
 |---|---|---|
 | `admin` | `CLAVE_ADMIN_WEB` | administrador |
-| `gestor.rvargas` | `CLAVE_PERSONAL` | gestor deportivo |
-| `entrenador.cmendoza`, `.lortega`, `.mtorres`, `.areyes` | `CLAVE_PERSONAL` | entrenadores de cada selección |
+| `rosa.vargas@ipn.mx` | `CLAVE_PERSONAL` | gestor deportivo |
+| `carlos.mendoza@ipn.mx`, `laura.ortega@ipn.mx`, `miguel.torres@ipn.mx`, `ana.reyes@ipn.mx` | `CLAVE_PERSONAL` | entrenadores de cada selección |
 
-Los estudiantes crean su cuenta desde la pantalla **Registrarme** (boleta + clave). Si algo falla a medias: `DROP SCHEMA public CASCADE; CREATE SCHEMA public;` y repite.
+El personal inicia sesión con su **correo**. Después de entrar como `admin` ya **no hace falta usar el SQL Editor**: desde la página el administrador aprueba entrenadores que se registran solos, crea personal, restablece claves, y administra deportes, selecciones y actividades.
+
+Los estudiantes y los entrenadores crean su cuenta desde **Regístrate** (los entrenadores quedan pendientes hasta que el administrador los apruebe). Si algo falla a medias: `DROP SCHEMA public CASCADE; CREATE SCHEMA public;` y repite.
 
 ## 3. Render: publicar
 1. Sube el repositorio a GitHub (`render.yaml` está en la raíz).
@@ -42,6 +44,9 @@ Los estudiantes crean su cuenta desde la pantalla **Registrarme** (boleta + clav
 | `ADMIN_DATABASE_URL` | `postgresql://admin_deportes:<CLAVE_ADMIN_BD>@<host-neon>/neondb?sslmode=require` |
 
 4. **Deploy**. Abre `https://<servicio>.onrender.com/api/salud.php` → `{"ok":true,"base":"conectada"}`; luego la raíz `/`: pantalla de inicio de sesión.
+
+## 3b. Si tu base de Neon YA estaba cargada con la versión anterior
+No la borres: ejecuta **una sola vez**, en el SQL Editor y antes de desplegar el código nuevo, el contenido de `app/migraciones/016-gestion-cuentas.sql`. Cambia los usuarios del personal a su correo y agrega las cuentas pendientes y las funciones de administración. Las claves no cambian. Después despliega en Render.
 
 ## 4. Verificar (capturas para el portafolio)
 - Entra como `admin`, abre **Usuarios** y cambia las claves iniciales con **Cambiar clave**.
