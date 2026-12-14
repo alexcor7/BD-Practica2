@@ -7,9 +7,7 @@ INSERT INTO gestor_deportivo (id_personal, cargo, nivel_acceso)
   SELECT id_personal, 'Gestión deportiva ESCOM', 2 FROM personal_deportivo WHERE correo = 'rosa.vargas@ipn.mx';
 
 SELECT fn_crear_usuario('admin', '__CLAVE_ADMIN__', 'admin');
-SELECT fn_crear_usuario('gestor.rvargas', '__CLAVE_PERSONAL__', 'gestor', NULL, id_personal) FROM personal_deportivo WHERE correo = 'rosa.vargas@ipn.mx';
-SELECT fn_crear_usuario(v.usuario, '__CLAVE_PERSONAL__', 'entrenador', NULL, p.id_personal)
-  FROM (VALUES ('entrenador.cmendoza', 'carlos.mendoza@ipn.mx'), ('entrenador.lortega', 'laura.ortega@ipn.mx'),
-               ('entrenador.mtorres',  'miguel.torres@ipn.mx'),  ('entrenador.areyes',  'ana.reyes@ipn.mx')) AS v(usuario, correo)
-  JOIN personal_deportivo p ON p.correo = v.correo;
+SELECT fn_crear_usuario(correo, '__CLAVE_PERSONAL__', 'gestor', NULL, id_personal) FROM personal_deportivo WHERE correo = 'rosa.vargas@ipn.mx';
+SELECT fn_crear_usuario(p.correo, '__CLAVE_PERSONAL__', 'entrenador', NULL, p.id_personal)
+  FROM personal_deportivo p WHERE p.tipo = 'ENTRENADOR';
 COMMIT;

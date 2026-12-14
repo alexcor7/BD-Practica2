@@ -20,6 +20,36 @@ const badge = e => `<span class="badge${({ vigente: '', autorizada: '', pendient
 const firma = f => f ? badge(f) : '<span class="muted tiny">sin firma</span>';
 const tabla = (cols, filas, vacio) => `<div class="scroll"><table><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${filas.length ? filas.join('') : `<tr><td colspan="${cols.length}" class="empty">${vacio}</td></tr>`}</tbody></table></div>`;
 
+// ---------- utilidades de interfaz ----------
+function toast(texto, tipo = 'ok') {
+  const t = document.createElement('div'); t.className = 'toast ' + tipo; t.textContent = texto; t.setAttribute('role', 'status'); $('toasts').appendChild(t);
+  setTimeout(() => t.classList.add('fuera'), 4200); setTimeout(() => t.remove(), 4800);
+}
+/** Cuadro de diálogo con campos. Devuelve un objeto con los valores o null si se cancela. campos: {name,label,type,options,hint,placeholder,valor} */
+function dialogo({ titulo, texto = '', campos = [], ok = 'Aceptar', peligro = false }) {
+  return new Promise(resolve => {
+    const dlg = $('dlg'), f = $('dlg-form'); $('dlg-titulo').textContent = titulo; $('dlg-texto').textContent = texto; aviso('msg-dlg', '', '');
+    $('dlg-campos').innerHTML = campos.map(c => `<label class="field"><span>${esc(c.label)}${c.hint ? ` <small>${esc(c.hint)}</small>` : ''}</span>${c.type === 'select'
+      ? `<select name="${esc(c.name)}" required><option value="">Elija…</option>${c.options.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('')}</select>`
+      : `<input name="${esc(c.name)}" type="${esc(c.type || 'text')}" value="${esc(c.valor || '')}" placeholder="${esc(c.placeholder || '')}" autocomplete="off" required>`}</label>`).join('');
+    const b = $('dlg-ok'); b.textContent = ok; b.className = 'btn' + (peligro ? ' danger' : '');
+    let listo = false; const cerrar = v => { if (listo) return; listo = true; dlg.close(); resolve(v); };
+    f.onsubmit = e => { e.preventDefault(); if (!f.reportValidity()) return; cerrar(Object.fromEntries(new FormData(f))); };
+    $('dlg-cancelar').onclick = () => cerrar(null); dlg.oncancel = () => cerrar(null);
+    dlg.showModal(); const p = f.querySelector('input,select'); if (p) p.focus();
+  });
+}
+/** Barra de pestañas del panel. lista: [{id,titulo,n}]. */
+function pintarTabs(lista, activa, cambiar) {
+  const nav = $('tabs'); nav.hidden = !lista.length;
+  nav.innerHTML = lista.map(t => `<button class="tab${t.id === activa ? ' active' : ''}" data-t="${t.id}" role="tab" aria-selected="${t.id === activa}">${esc(t.titulo)}${t.n ? `<span class="count">${esc(t.n)}</span>` : ''}</button>`).join('');
+  nav.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => cambiar(b.dataset.t)));
+}
+const vacio = (icono, titulo, texto) => `<article class="card full vacio"><div class="ico">${icono}</div><h2>${esc(titulo)}</h2><p class="muted">${esc(texto)}</p></article>`;
+const metricas = t => [['Estudiantes activos', t.estudiantes], ['Solicitudes pendientes', t.solicitudes_pendientes], ['Justificantes vigentes', t.justificantes_vigentes], ['Documentos por vencer (30 días)', t.documentos_por_vencer]]
+  .map(([n, v]) => `<article class="card stat"><span class="muted tiny">${n}</span><strong class="metric">${esc(v)}</strong></article>`).join('');
+const pestana = {};            // pestaña activa por rol
+
 // ---------- sesión ----------
 async function iniciar() {
   const s = await api('sesion.php'); csrf = s.csrf || ''; usuario = s.autenticado ? s.usuario : null;
@@ -29,22 +59,28 @@ async function iniciar() {
 }
 function mostrar() {
   $('publico').hidden = !!usuario; $('privado').hidden = !usuario; $('sesion-info').hidden = !usuario; $('logo').hidden = !!usuario;
-  $('hoja').hidden = true; $('panel-clave').hidden = true;
-  if (usuario) { $('quien').textContent = `${usuario.nombre} · ${ROL[usuario.rol]}`; ({ estudiante: panelEstudiante, entrenador: panelEntrenador, gestor: panelGestor, admin: panelAdmin })[usuario.rol](); }
+  $('hoja').hidden = true; $('panel-clave').hidden = true; $('tabs').hidden = true; $('tabs').innerHTML = '';
+  if (usuario) { $('quien').textContent = usuario.rol === 'admin' ? 'Administración' : `${usuario.nombre} · ${ROL[usuario.rol]}`; $('panel').innerHTML = '<div class="cargando card full">Cargando…</div>'; ({ estudiante: panelEstudiante, entrenador: panelEntrenador, gestor: panelGestor, admin: panelAdmin })[usuario.rol](); }
 }
-document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('[data-tab]').forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', x === b); });
-  $('tab-login').classList.toggle('active', b.dataset.tab === 'login'); $('tab-registro').classList.toggle('active', b.dataset.tab === 'registro');
+function irA(tab) {
+  document.querySelectorAll('[data-tab]').forEach(x => { x.classList.toggle('active', x.dataset.tab === tab); x.setAttribute('aria-pressed', x.dataset.tab === tab); });
+  $('tab-login').classList.toggle('active', tab === 'login'); $('tab-registro').classList.toggle('active', tab === 'registro');
+}
+document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => irA(b.dataset.tab)));
+$('ir-registro').addEventListener('click', e => { e.preventDefault(); irA('registro'); });
+document.querySelectorAll('.choice').forEach(c => c.addEventListener('click', () => {
+  document.querySelectorAll('.choice').forEach(x => { x.classList.toggle('active', x === c); x.setAttribute('aria-checked', x === c); });
+  $('f-registro').hidden = c.dataset.tipo !== 'estudiante'; $('f-entrenador').hidden = c.dataset.tipo !== 'entrenador';
 }));
 $('f-login').addEventListener('submit', async e => {
   e.preventDefault(); if (!e.target.reportValidity()) return;
   $('btn-login').disabled = true; aviso('msg-login', '', '');
   const d = await api('login.php', Object.fromEntries(new FormData(e.target)));
   $('btn-login').disabled = false;
-  if (d.ok) { csrf = d.csrf; usuario = d.usuario; e.target.reset(); mostrar(); } else aviso('msg-login', 'err', d.error || 'No se pudo iniciar sesión');
+  if (d.ok) { csrf = d.csrf; usuario = d.usuario; e.target.reset(); mostrar(); } else aviso('msg-login', d.pendiente ? 'info' : 'err', d.error || 'No se pudo iniciar sesión');
 });
 $('btn-salir').addEventListener('click', async () => { await api('logout.php', {}); const s = await api('sesion.php'); csrf = s.csrf; usuario = null; mostrar(); });
-$('btn-clave').addEventListener('click', () => { $('panel-clave').hidden = !$('panel-clave').hidden; });
+$('btn-clave').addEventListener('click', () => { $('panel-clave').hidden = !$('panel-clave').hidden; if (!$('panel-clave').hidden) $('panel-clave').scrollIntoView({ behavior: 'smooth' }); });
 $('f-clave').addEventListener('submit', async e => {
   e.preventDefault(); if (!e.target.reportValidity()) return;
   const d = await api('cambiar-clave.php', Object.fromEntries(new FormData(e.target)));
@@ -57,11 +93,18 @@ $('f-registro').addEventListener('submit', async e => {
   $('btn-registro').disabled = false;
   if (d.ok) { aviso('msg-registro', 'ok', d.mensaje); e.target.reset(); } else aviso('msg-registro', 'err', d.error || 'No se pudo registrar');
 });
+$('f-entrenador').addEventListener('submit', async e => {
+  e.preventDefault(); if (!e.target.reportValidity()) return;
+  $('btn-entrenador').disabled = true; aviso('msg-entrenador', '', '');
+  const d = await api('registrar-entrenador.php', Object.fromEntries(new FormData(e.target)));
+  $('btn-entrenador').disabled = false;
+  if (d.ok) { aviso('msg-entrenador', 'ok', d.mensaje); e.target.reset(); } else aviso('msg-entrenador', 'err', d.error || 'No se pudo enviar la solicitud');
+});
 
 // ---------- justificante (se muestra y se imprime) ----------
 async function verJustificante(id) {
   const d = await api('justificante.php?id=' + encodeURIComponent(id));
-  if (!d.ok) return alert(d.error);
+  if (!d.ok) return toast(d.error, 'err');
   const j = d.justificante;
   $('hoja').innerHTML = `<h2>Justificante deportivo ESCOM-IPN · folio J-${String(j.id_justificante).padStart(5, '0')}</h2><dl>
     <dt>Estudiante</dt><dd>${esc(j.estudiante)}</dd><dt>Boleta</dt><dd>${esc(j.boleta)} · ${esc(j.carrera)}</dd>
@@ -110,7 +153,7 @@ async function panelEstudiante() {
   });
   cont.querySelectorAll('[data-cancelar]').forEach(b => b.addEventListener('click', async () => {
     if (!confirm('¿Cancelar esta solicitud?')) return;
-    const r = await api('cancelar.php', { id_solicitud: b.dataset.cancelar }); if (r.ok) panelEstudiante(); else alert(r.error);
+    const r = await api('cancelar.php', { id_solicitud: b.dataset.cancelar }); if (r.ok) panelEstudiante(); else toast(r.error, 'err');
   }));
 }
 
@@ -122,68 +165,160 @@ function enlazarFirmas(cont, recargar) {
     const id = b.dataset.firmar, obs = cont.querySelector(`[data-obs="${id}"]`).value;
     b.disabled = true;
     const r = await api('firmar.php', { id_solicitud: id, resultado: b.dataset.res, observacion: obs });
-    if (r.ok) recargar(); else { alert(r.error); b.disabled = false; }
+    if (r.ok) { toast(r.estado === 'autorizada' ? 'Solicitud autorizada.' : r.estado === 'rechazada' ? 'Solicitud rechazada.' : 'Firma registrada.'); recargar(); } else { toast(r.error, 'err'); b.disabled = false; }
   }));
 }
 
+// ---------- actividades (entrenador de la selección, gestor y administrador) ----------
+function htmlActividades(sels) {
+  if (!sels.length) return vacio('📅', 'Aún no hay una selección', 'Cuando el administrador te asigne una selección podrás programar sus actividades aquí.');
+  const hoy = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  return `<article class="card full"><h2>Programar una actividad</h2><p class="muted">Los estudiantes de la selección verán la actividad para pedir su justificante.</p>
+    <form id="f-act" novalidate><div class="fields">
+      <label class="field span2"><span>Selección</span><select name="id_seleccion" required>${sels.map(s => `<option value="${esc(s.id_seleccion)}">${esc(s.nombre)} (${esc(s.rama)})</option>`).join('')}</select></label>
+      <label class="field"><span>Tipo</span><select name="tipo_actividad" required>${Object.entries(TIPO).map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></label>
+      <label class="field"><span>Lugar</span><input name="lugar" maxlength="100" required placeholder="Cancha, gimnasio, alberca…"></label>
+      <label class="field"><span>Fecha</span><input name="fecha" type="date" min="${hoy}" required></label>
+      <label class="field"><span>Inicio</span><input name="hora_inicio" type="time" required></label>
+      <label class="field"><span>Fin</span><input name="hora_fin" type="time" required></label></div>
+      <div class="msg" id="msg-act" role="status" aria-live="polite"></div><p><button class="btn" type="submit">Programar actividad</button></p></form></article>
+    <article class="card full"><h2>Próximas actividades</h2><div id="lista-act" class="cargando">Cargando…</div></article>`;
+}
+function enlazarActividades() {
+  const f = $('f-act'); if (!f) return;
+  const cargar = async () => {
+    const r = await api('actividades.php?id_seleccion=' + encodeURIComponent(f.id_seleccion.value));
+    $('lista-act').className = ''; $('lista-act').innerHTML = r.ok ? tabla(['Fecha', 'Horario', 'Tipo', 'Lugar'], r.actividades.map(a => `<tr><td>${fecha(a.fecha)}</td><td>${hora(a.hora_inicio)} – ${hora(a.hora_fin)}</td><td>${esc(TIPO[a.tipo_actividad] || a.tipo_actividad)}</td><td>${esc(a.lugar)}</td></tr>`), 'No hay actividades próximas.') : `<div class="msg err">${esc(r.error)}</div>`;
+  };
+  f.id_seleccion.addEventListener('change', cargar);
+  f.addEventListener('submit', async e => {
+    e.preventDefault(); if (!f.reportValidity()) return; aviso('msg-act', '', '');
+    const r = await api('actividades.php', Object.fromEntries(new FormData(f)));
+    if (r.ok) { toast('Actividad programada.'); ['lugar', 'fecha', 'hora_inicio', 'hora_fin'].forEach(k => f[k].value = ''); cargar(); } else aviso('msg-act', 'err', r.error);
+  });
+  cargar();
+}
+function pintarVista(html, enlazar) { $('panel').innerHTML = html; if (enlazar) enlazar($('panel')); }
+
 // ---------- entrenador ----------
 async function panelEntrenador() {
-  const d = await api('entrenador.php'); const cont = $('panel');
-  if (!d.ok) { cont.innerHTML = `<article class="card full"><div class="msg err">${esc(d.error)}</div></article>`; return; }
-  const nom = id => { const s = d.selecciones.find(x => x.id_seleccion == id); return s ? `${s.nombre} (${s.rama})` : ''; };
-  cont.innerHTML = `
-    <article class="card full"><h2>${d.selecciones.map(s => esc(s.nombre) + ' (' + esc(s.rama) + ')').join(' · ') || 'Sin selección asignada'}</h2><span class="badge">${d.plantilla.length} integrante(s)</span></article>
-    <article class="card full"><h2>Solicitudes por revisar</h2>${tabla(['Folio', 'Estudiante', 'Actividad', 'Motivo', 'Resolver'], d.por_revisar.map(x => `<tr><td>${esc(x.id_solicitud)}</td><td>${esc(x.estudiante)}<br><span class="muted tiny">${esc(x.boleta)}</span></td><td>${esc(TIPO[x.tipo_actividad] || x.tipo_actividad)} · ${fecha(x.fecha)}</td><td>${esc(x.motivo)}</td><td>${botonesFirma(x.id_solicitud)}</td></tr>`), 'No hay solicitudes pendientes de tu revisión.')}</article>
-    <article class="card full"><h2>Plantilla</h2>${tabla(['Boleta', 'Nombre', 'Carrera', 'Promedio', 'Adeudos'], d.plantilla.map(x => `<tr><td>${esc(x.boleta)}</td><td>${esc(x.nombre)}</td><td>${esc(x.carrera)}</td><td>${esc(x.promedio)}</td><td>${esc(x.adeudos)}</td></tr>`), 'Aún no hay estudiantes en tu selección.')}</article>
-    <article class="card"><h2>Próximas actividades</h2>${d.actividades.length ? d.actividades.map(a => `<p><strong>${esc(TIPO[a.tipo_actividad] || a.tipo_actividad)}</strong><br><span class="muted tiny">${fecha(a.fecha)} · ${hora(a.hora_inicio)} · ${esc(a.lugar)}</span></p>`).join('') : '<p class="empty">No hay actividades próximas.</p>'}</article>
-    <article class="card"><h2>Mis últimas firmas</h2>${tabla(['Folio', 'Boleta', 'Mi firma', 'Estado'], d.resueltas.map(x => `<tr><td>${esc(x.id_solicitud)}</td><td>${esc(x.boleta)}</td><td>${badge(x.mi_firma)}</td><td>${badge(x.estado)}</td></tr>`), 'Aún no has firmado solicitudes.')}</article>`;
-  enlazarFirmas(cont, panelEntrenador);
+  const d = await api('entrenador.php');
+  if (!d.ok) { $('panel').innerHTML = `<article class="card full"><div class="msg err">${esc(d.error)}</div></article>`; return; }
+  const activa = pestana.entrenador || 'solicitudes';
+  pintarTabs([{ id: 'solicitudes', titulo: 'Solicitudes', n: d.por_revisar.length }, { id: 'plantilla', titulo: 'Mi selección' }, { id: 'actividades', titulo: 'Actividades' }], activa, t => { pestana.entrenador = t; panelEntrenador(); });
+  const cab = `<article class="card full banda"><div><span class="muted tiny">Tu selección</span><h2>${d.selecciones.map(s => esc(s.nombre) + ' (' + esc(s.rama) + ')').join(' · ') || 'Sin selección asignada'}</h2></div><span class="badge">${d.plantilla.length} integrante(s)</span></article>`;
+  if (!d.selecciones.length && activa !== 'actividades') return pintarVista(vacio('⏳', 'Aún no tienes una selección', 'El administrador te asignará una selección. Cuando lo haga, aquí verás tu plantilla y las solicitudes de tus estudiantes.'));
+  if (activa === 'plantilla') return pintarVista(cab + `<article class="card full"><h2>Plantilla</h2>${tabla(['Boleta', 'Nombre', 'Carrera', 'Promedio', 'Adeudos'], d.plantilla.map(x => `<tr><td>${esc(x.boleta)}</td><td>${esc(x.nombre)}</td><td>${esc(x.carrera)}</td><td>${esc(x.promedio)}</td><td>${esc(x.adeudos)}</td></tr>`), 'Aún no hay estudiantes en tu selección.')}</article>`);
+  if (activa === 'actividades') return pintarVista(htmlActividades(d.selecciones), enlazarActividades);
+  pintarVista(cab + `<article class="card full"><h2>Solicitudes por revisar</h2>${tabla(['Folio', 'Estudiante', 'Actividad', 'Motivo', 'Resolver'], d.por_revisar.map(x => `<tr><td>${esc(x.id_solicitud)}</td><td>${esc(x.estudiante)}<br><span class="muted tiny">${esc(x.boleta)}</span></td><td>${esc(TIPO[x.tipo_actividad] || x.tipo_actividad)} · ${fecha(x.fecha)}</td><td>${esc(x.motivo)}</td><td>${botonesFirma(x.id_solicitud)}</td></tr>`), 'No hay solicitudes pendientes de tu revisión.')}</article>
+    <article class="card full"><h2>Mis últimas firmas</h2>${tabla(['Folio', 'Boleta', 'Actividad', 'Mi firma', 'Estado'], d.resueltas.map(x => `<tr><td>${esc(x.id_solicitud)}</td><td>${esc(x.boleta)}</td><td>${esc(TIPO[x.tipo_actividad] || x.tipo_actividad)} · ${fecha(x.fecha)}</td><td>${badge(x.mi_firma)}</td><td>${badge(x.estado)}</td></tr>`), 'Aún no has firmado solicitudes.')}</article>`, c => enlazarFirmas(c, panelEntrenador));
 }
+
+// ---------- vistas compartidas por gestor y administrador ----------
+const filaEmitido = x => `<tr><td>J-${String(x.id_justificante).padStart(5, '0')}</td><td>${esc(x.id_solicitud)}</td><td>${esc(x.boleta)}</td><td>${esc(TIPO[x.tipo_actividad] || x.tipo_actividad)} · ${fecha(x.fecha)}</td><td>${fecha(x.fecha_emision)}</td><td>${fecha(x.fecha_caducidad)}</td><td>${badge(x.estado)}</td><td><button class="btn small" onclick="verJustificante(${x.id_justificante})">Ver</button></td></tr>`;
+const htmlEmitidos = g => `<article class="card full"><h2>Justificantes emitidos (últimos 15)</h2>${tabla(['Folio', 'Solicitud', 'Boleta', 'Actividad', 'Emisión', 'Caduca', 'Estado', ''], g.emitidos.map(filaEmitido), 'Aún no se han emitido justificantes.')}</article>`;
+const htmlPorSeleccion = g => `<article class="card full"><h2>Por selección</h2>${tabla(['Selección', 'Deporte', 'Estudiantes', 'Promedio', 'Pendientes'], g.selecciones.map(x => `<tr><td>${esc(x.nombre)} (${esc(x.rama)})</td><td>${esc(x.deporte)}</td><td>${esc(x.estudiantes)}</td><td>${esc(x.promedio ?? '—')}</td><td>${esc(x.pendientes)}</td></tr>`), 'Aún no hay selecciones.')}</article>`;
+const htmlPorValidar = g => `<article class="card full"><h2>Solicitudes por validar</h2><p class="muted">El entrenador ya autorizó; falta tu validación para emitir el justificante.</p>${tabla(['Folio', 'Estudiante', 'Actividad', 'Motivo', 'Resolver'], g.por_validar.map(x => `<tr><td>${esc(x.id_solicitud)}</td><td>${esc(x.estudiante)}<br><span class="muted tiny">${esc(x.boleta)}</span></td><td>${esc(TIPO[x.tipo_actividad] || x.tipo_actividad)} · ${fecha(x.fecha)}</td><td>${esc(x.motivo)}${x.obs_entrenador ? `<br><span class="muted tiny">Entrenador: ${esc(x.obs_entrenador)}</span>` : ''}</td><td>${botonesFirma(x.id_solicitud)}</td></tr>`), 'No hay solicitudes por validar.')}</article>`;
 
 // ---------- gestor ----------
 async function panelGestor() {
-  const d = await api('gestion.php'); const cont = $('panel');
-  if (!d.ok) { cont.innerHTML = `<article class="card full"><div class="msg err">${esc(d.error)}</div></article>`; return; }
-  cont.innerHTML = resumenHtml(d, true); enlazarFirmas(cont, panelGestor);
-}
-function resumenHtml(d, puedeFirmar) {
-  const t = d.totales;
-  return `
-    <article class="card"><h2>Estudiantes activos</h2><strong class="metric">${esc(t.estudiantes)}</strong></article>
-    <article class="card"><h2>Solicitudes pendientes</h2><strong class="metric">${esc(t.solicitudes_pendientes)}</strong></article>
-    <article class="card"><h2>Justificantes vigentes</h2><strong class="metric">${esc(t.justificantes_vigentes)}</strong></article>
-    <article class="card"><h2>Documentos vencidos o por vencer (30 días)</h2><strong class="metric">${esc(t.documentos_por_vencer)}</strong></article>
-    <article class="card full"><h2>Solicitudes por validar (el entrenador ya autorizó)</h2>${tabla(['Folio', 'Estudiante', 'Actividad', 'Motivo', puedeFirmar ? 'Resolver' : ''], d.por_validar.map(x => `<tr><td>${esc(x.id_solicitud)}</td><td>${esc(x.estudiante)}<br><span class="muted tiny">${esc(x.boleta)}</span></td><td>${esc(TIPO[x.tipo_actividad] || x.tipo_actividad)} · ${fecha(x.fecha)}</td><td>${esc(x.motivo)}</td><td>${puedeFirmar ? botonesFirma(x.id_solicitud) : ''}</td></tr>`), 'No hay solicitudes por validar.')}</article>
-    <article class="card full"><h2>Justificantes emitidos (últimos 15)</h2>${tabla(['Folio', 'Solicitud', 'Boleta', 'Actividad', 'Emisión', 'Caduca', 'Estado', ''], d.emitidos.map(x => `<tr><td>J-${String(x.id_justificante).padStart(5, '0')}</td><td>${esc(x.id_solicitud)}</td><td>${esc(x.boleta)}</td><td>${esc(TIPO[x.tipo_actividad] || x.tipo_actividad)} · ${fecha(x.fecha)}</td><td>${fecha(x.fecha_emision)}</td><td>${fecha(x.fecha_caducidad)}</td><td>${badge(x.estado)}</td><td><button class="btn small" onclick="verJustificante(${x.id_justificante})">Ver</button></td></tr>`), 'Aún no se han emitido justificantes.')}</article>
-    <article class="card full"><h2>Por selección</h2>${tabla(['Selección', 'Deporte', 'Estudiantes', 'Promedio', 'Pendientes'], d.selecciones.map(x => `<tr><td>${esc(x.nombre)} (${esc(x.rama)})</td><td>${esc(x.deporte)}</td><td>${esc(x.estudiantes)}</td><td>${esc(x.promedio ?? '—')}</td><td>${esc(x.pendientes)}</td></tr>`), '')}</article>`;
+  const g = await api('gestion.php');
+  if (!g.ok) { $('panel').innerHTML = `<article class="card full"><div class="msg err">${esc(g.error)}</div></article>`; return; }
+  const activa = pestana.gestor || 'validar';
+  pintarTabs([{ id: 'validar', titulo: 'Por validar', n: g.por_validar.length }, { id: 'emitidos', titulo: 'Justificantes' }, { id: 'selecciones', titulo: 'Selecciones' }, { id: 'actividades', titulo: 'Actividades' }], activa, t => { pestana.gestor = t; panelGestor(); });
+  if (activa === 'emitidos') return pintarVista(htmlEmitidos(g));
+  if (activa === 'selecciones') return pintarVista(htmlPorSeleccion(g));
+  if (activa === 'actividades') return pintarVista(htmlActividades(g.selecciones), enlazarActividades);
+  pintarVista(metricas(g.totales) + htmlPorValidar(g), c => enlazarFirmas(c, panelGestor));
 }
 
 // ---------- administración ----------
 async function panelAdmin() {
-  const [g, us, bi, pe] = await Promise.all([api('gestion.php'), api('admin.php?accion=usuarios'), api('admin.php?accion=bitacora'), api('admin.php?accion=personal')]);
-  const cont = $('panel'); const sinAdmin = !us.ok;
-  const usuarios = (us.usuarios || []).map(u => `<tr><td>${esc(u.nombre_usuario)}</td><td>${esc(u.nombre)}</td><td>${esc(ROL[u.rol])}</td><td>${u.activo ? badge('vigente').replace('vigente', 'activa') : badge('cancelado').replace('cancelado', 'desactivada')}${u.bloqueado_hasta && new Date(u.bloqueado_hasta) > new Date() ? ' ' + badge('rechazada').replace('rechazada', 'bloqueada') : ''}</td><td>${esc(u.ultimo_acceso ? String(u.ultimo_acceso).slice(0, 16) : 'nunca')}</td>
-    <td class="acciones">${u.rol === 'admin' ? '' : `<button class="btn small light" data-act="${u.id_usuario}" data-val="${u.activo ? 0 : 1}">${u.activo ? 'Desactivar' : 'Activar'}</button><button class="btn small light" data-desb="${u.id_usuario}">Desbloquear</button>`}</td></tr>`);
-  cont.innerHTML = (g.ok ? resumenHtml(g, false) : '') + `
-    <article class="card full"><h2>Cuentas</h2>${sinAdmin ? `<div class="msg err">${esc(us.error)}</div>` : tabla(['Usuario', 'Nombre', 'Perfil', 'Estado', 'Último acceso', ''], usuarios, 'Sin cuentas.')}</article>
-    <article class="card full"><h2>Crear cuenta de personal</h2>
-      <form id="f-usuario" novalidate><div class="fields">
-        <label class="field"><span>Persona</span><select name="id_personal" required><option value="">Elija…</option>${(pe.personal || []).map(p => `<option value="${esc(p.id_personal)}" data-rol="${p.tipo === 'GESTOR' ? 'gestor' : 'entrenador'}">${esc(p.nombre)} (${p.tipo === 'GESTOR' ? 'gestor' : 'entrenador'})</option>`).join('')}</select></label>
-        <label class="field"><span>Usuario <small>minúsculas, 3 a 40</small></span><input name="usuario" maxlength="40" required></label>
-        <label class="field span2"><span>Clave inicial <small>mínimo 10, letras y números</small></span><input name="clave" type="password" minlength="10" autocomplete="new-password" required></label></div>
-        <div class="msg" id="msg-usuario" role="status" aria-live="polite"></div><p><button class="btn" type="submit">Crear cuenta</button></p></form></article>
-    <article class="card"><h2>Cierre de semestre</h2><p class="muted">Abre la evaluación de beca de hoy para todos los estudiantes activos (se puede repetir el mismo día).</p>
-      <button class="btn" id="btn-eval" type="button">Abrir evaluación de beca</button><div class="msg" id="msg-eval" role="status" aria-live="polite"></div></article>
-    <article class="card"><h2>Accesos recientes</h2>${bi.ok ? tabla(['Fecha', 'Usuario', 'Evento'], bi.bitacora.slice(0, 10).map(b => `<tr><td>${esc(String(b.fecha).slice(0, 16))}</td><td>${esc(b.nombre_usuario)}</td><td>${esc(b.evento.replace('_', ' '))}</td></tr>`), 'Sin accesos.') : `<div class="msg err">${esc(bi.error)}</div>`}</article>`;
-  const f = $('f-usuario');
-  if (f) f.addEventListener('submit', async e => {
-    e.preventDefault(); if (!f.reportValidity()) return;
-    const op = f.id_personal.selectedOptions[0];
-    const r = await api('admin.php', { accion: 'crear_usuario', rol: op.dataset.rol, id_personal: f.id_personal.value, usuario: f.usuario.value, clave: f.clave.value });
-    if (r.ok) panelAdmin(); else aviso('msg-usuario', 'err', r.error);
+  const [g, us, ca, bi] = await Promise.all([api('gestion.php'), api('admin.php?accion=usuarios'), api('admin.php?accion=catalogos'), api('admin.php?accion=bitacora')]);
+  if (!g.ok || !us.ok) { $('panel').innerHTML = `<article class="card full"><div class="msg err">${esc(g.error || us.error)}</div></article>`; return; }
+  const pend = us.usuarios.filter(u => u.estado === 'pendiente');
+  const activa = pestana.admin || 'resumen';
+  pintarTabs([{ id: 'resumen', titulo: 'Resumen' }, { id: 'cuentas', titulo: 'Cuentas', n: pend.length }, { id: 'personal', titulo: 'Nuevo personal' }, { id: 'catalogo', titulo: 'Deportes y selecciones' }, { id: 'actividades', titulo: 'Actividades' }, { id: 'sistema', titulo: 'Sistema' }], activa, t => { pestana.admin = t; panelAdmin(); });
+  const recargar = () => panelAdmin();
+  const accion = async (cuerpo, ok) => { const r = await api('admin.php', cuerpo); if (r.ok) { toast(ok); recargar(); } else toast(r.error, 'err'); return r; };
+  if (activa === 'resumen') return pintarVista(metricas(g.totales) + htmlPorValidar(g) + htmlPorSeleccion(g) + htmlEmitidos(g), c => enlazarFirmas(c, panelAdmin));
+  if (activa === 'actividades') return pintarVista(htmlActividades(g.selecciones), enlazarActividades);
+
+  if (activa === 'cuentas') {
+    const estado = u => u.estado === 'pendiente' ? badge('pendiente') : (u.activo ? '<span class="badge">activa</span>' : '<span class="badge danger">desactivada</span>') + (u.bloqueado_hasta && new Date(u.bloqueado_hasta) > new Date() ? ' <span class="badge danger">bloqueada</span>' : '');
+    const filas = us.usuarios.filter(u => u.estado !== 'pendiente').map(u => `<tr><td>${esc(u.nombre_usuario)}</td><td>${esc(u.nombre)}</td><td>${esc(ROL[u.rol])}</td><td>${estado(u)}</td><td>${esc(u.ultimo_acceso ? String(u.ultimo_acceso).slice(0, 16) : 'nunca')}</td>
+      <td class="acciones">${u.rol === 'admin' ? '' : `<button class="btn small light" data-act="${u.id_usuario}" data-val="${u.activo ? 0 : 1}">${u.activo ? 'Desactivar' : 'Activar'}</button><button class="btn small light" data-desb="${u.id_usuario}">Desbloquear</button>`}<button class="btn small light" data-clave="${u.id_usuario}" data-nom="${esc(u.nombre_usuario)}">Nueva clave</button></td></tr>`);
+    const tarjetas = pend.map(u => `<div class="pendiente"><div><strong>${esc(u.nombre)}</strong><br><span class="muted tiny">${esc(u.nombre_usuario)} · tel. ${esc(u.telefono || '—')}${u.certificacion ? ' · ' + esc(u.certificacion) : ''}</span></div>
+      <div class="acciones"><button class="btn small" data-aprobar="${u.id_usuario}">Aprobar</button><button class="btn small danger" data-rechazar="${u.id_usuario}" data-nom="${esc(u.nombre)}">Rechazar</button></div></div>`).join('');
+    pintarVista(`<article class="card full"><h2>Solicitudes de entrenador por aprobar ${pend.length ? `<span class="badge warn">${pend.length}</span>` : ''}</h2>
+      ${pend.length ? `<p class="muted">Estas personas se registraron como entrenador. No pueden entrar hasta que apruebes su cuenta; después asígnales una selección en «Deportes y selecciones».</p>${tarjetas}` : '<p class="empty">No hay solicitudes pendientes.</p>'}</article>
+      <article class="card full"><h2>Cuentas</h2>${tabla(['Usuario', 'Nombre', 'Perfil', 'Estado', 'Último acceso', ''], filas, 'Sin cuentas.')}</article>`, c => {
+      c.querySelectorAll('[data-aprobar]').forEach(b => b.addEventListener('click', () => accion({ accion: 'resolver_cuenta', id_usuario: b.dataset.aprobar, aprobar: true }, 'Cuenta aprobada. Ya puede iniciar sesión.')));
+      c.querySelectorAll('[data-rechazar]').forEach(b => b.addEventListener('click', async () => { if (await dialogo({ titulo: 'Rechazar solicitud', texto: `Se eliminará la solicitud de ${b.dataset.nom}. Podrá volver a registrarse.`, ok: 'Rechazar', peligro: true })) accion({ accion: 'resolver_cuenta', id_usuario: b.dataset.rechazar, aprobar: false }, 'Solicitud rechazada.'); }));
+      c.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => accion({ accion: 'activar', id_usuario: b.dataset.act, activo: b.dataset.val === '1' }, b.dataset.val === '1' ? 'Cuenta activada.' : 'Cuenta desactivada.')));
+      c.querySelectorAll('[data-desb]').forEach(b => b.addEventListener('click', () => accion({ accion: 'desbloquear', id_usuario: b.dataset.desb }, 'Cuenta desbloqueada.')));
+      c.querySelectorAll('[data-clave]').forEach(b => b.addEventListener('click', async () => {
+        const v = await dialogo({ titulo: 'Nueva clave', texto: `Define una clave nueva para ${b.dataset.nom}. Se desbloquea la cuenta.`, campos: [{ name: 'clave', label: 'Clave nueva', hint: 'mínimo 10, letras y números', type: 'password' }], ok: 'Guardar clave' });
+        if (v) { const r = await api('admin.php', { accion: 'restablecer_clave', id_usuario: b.dataset.clave, clave: v.clave }); toast(r.ok ? 'Clave restablecida.' : r.error, r.ok ? 'ok' : 'err'); }
+      }));
+    });
+    return;
+  }
+
+  if (activa === 'personal') {
+    pintarVista(`<article class="card full narrow"><h2>Crear cuenta de personal</h2><p class="muted">Registra a una persona nueva y su cuenta en un solo paso. Entrará con su correo.</p>
+      <form id="f-personal" novalidate><div class="fields">
+        <label class="field span2"><span>Perfil</span><select name="tipo" id="p-tipo" required><option value="ENTRENADOR">Entrenador</option><option value="GESTOR">Gestor deportivo</option></select></label>
+        <label class="field span2"><span>Nombre completo</span><input name="nombre" maxlength="120" required></label>
+        <label class="field"><span>Correo <small>será su usuario</small></span><input name="correo" type="email" maxlength="100" required></label>
+        <label class="field"><span>Teléfono <small>10 a 15 dígitos</small></span><input name="telefono" type="tel" inputmode="numeric" pattern="[0-9]{10,15}" maxlength="15" required></label>
+        <label class="field span2"><span id="p-detalle-l">Certificación <small>opcional</small></span><input name="detalle" maxlength="100"></label>
+        <label class="field span2"><span>Clave inicial <small>mínimo 10, letras y números; la persona puede cambiarla al entrar</small></span><input name="clave" type="password" minlength="10" autocomplete="new-password" required></label></div>
+        <div class="msg" id="msg-personal" role="status" aria-live="polite"></div><p><button class="btn" type="submit">Crear cuenta</button></p></form></article>`, c => {
+      const f = $('f-personal'); $('p-tipo').addEventListener('change', () => { $('p-detalle-l').innerHTML = $('p-tipo').value === 'GESTOR' ? 'Cargo <small>opcional</small>' : 'Certificación <small>opcional</small>'; });
+      f.addEventListener('submit', async e => {
+        e.preventDefault(); if (!f.reportValidity()) return;
+        const r = await api('admin.php', { accion: 'crear_personal', ...Object.fromEntries(new FormData(f)) });
+        if (r.ok) { toast('Cuenta creada. Ya puede iniciar sesión con su correo.'); f.reset(); aviso('msg-personal', '', ''); } else aviso('msg-personal', 'err', r.error);
+      });
+    });
+    return;
+  }
+
+  if (activa === 'catalogo') {
+    if (!ca.ok) return pintarVista(`<article class="card full"><div class="msg err">${esc(ca.error)}</div></article>`);
+    const libres = ca.entrenadores.filter(e => !e.id_seleccion);
+    const filas = ca.selecciones.map(s => `<tr><td>${esc(s.nombre)} (${esc(s.rama)})</td><td>${esc(s.deporte)}</td><td>${esc(s.entrenador)}<br><span class="muted tiny">${esc(s.correo_entrenador)}</span></td><td>${esc(s.estudiantes)}</td><td>${s.estado === 'activa' ? '<span class="badge">activa</span>' : '<span class="badge danger">inactiva</span>'}</td>
+      <td class="acciones"><button class="btn small light" data-asignar="${s.id_seleccion}" data-nom="${esc(s.nombre)} (${esc(s.rama)})">Cambiar entrenador</button><button class="btn small light" data-estado="${s.id_seleccion}" data-val="${s.estado === 'activa' ? 'inactiva' : 'activa'}">${s.estado === 'activa' ? 'Desactivar' : 'Activar'}</button></td></tr>`);
+    pintarVista(`<article class="card"><h2>Nuevo deporte</h2><form id="f-deporte" novalidate><div class="fields one">
+        <label class="field"><span>Nombre</span><input name="nombre" maxlength="60" required></label>
+        <label class="field"><span>Descripción <small>opcional</small></span><input name="descripcion" maxlength="250"></label></div>
+        <div class="msg" id="msg-deporte" role="status"></div><p><button class="btn" type="submit">Crear deporte</button></p></form></article>
+      <article class="card"><h2>Nueva selección</h2>${libres.length && ca.deportes.length ? `<form id="f-seleccion" novalidate><div class="fields one">
+        <label class="field"><span>Nombre</span><input name="nombre" maxlength="80" required placeholder="Ej. Voleibol ESCOM"></label>
+        <label class="field"><span>Rama</span><select name="rama" required><option value="">Elija…</option><option value="varonil">Varonil</option><option value="femenil">Femenil</option></select></label>
+        <label class="field"><span>Deporte</span><select name="id_deporte" required><option value="">Elija…</option>${ca.deportes.map(d => `<option value="${esc(d.id_deporte)}">${esc(d.nombre)}</option>`).join('')}</select></label>
+        <label class="field"><span>Entrenador <small>sin selección asignada</small></span><select name="id_entrenador" required><option value="">Elija…</option>${libres.map(e => `<option value="${esc(e.id_personal)}">${esc(e.nombre)}</option>`).join('')}</select></label></div>
+        <div class="msg" id="msg-seleccion" role="status"></div><p><button class="btn" type="submit">Crear selección</button></p></form>` : '<p class="empty">Para crear una selección necesitas un deporte y un entrenador activo sin selección. Aprueba o crea entrenadores en «Cuentas» y «Nuevo personal».</p>'}</article>
+      <article class="card full"><h2>Selecciones</h2>${tabla(['Selección', 'Deporte', 'Entrenador', 'Estudiantes', 'Estado', ''], filas, 'Aún no hay selecciones.')}</article>`, c => {
+      const enviar = (id, accionNombre, msg, ok) => { const f = $(id); if (f) f.addEventListener('submit', async e => { e.preventDefault(); if (!f.reportValidity()) return; const r = await api('admin.php', { accion: accionNombre, ...Object.fromEntries(new FormData(f)) }); if (r.ok) { toast(ok); recargar(); } else aviso(msg, 'err', r.error); }); };
+      enviar('f-deporte', 'crear_deporte', 'msg-deporte', 'Deporte creado.'); enviar('f-seleccion', 'crear_seleccion', 'msg-seleccion', 'Selección creada.');
+      c.querySelectorAll('[data-asignar]').forEach(b => b.addEventListener('click', async () => {
+        if (!libres.length) return toast('No hay entrenadores activos sin selección. Aprueba o crea uno primero.', 'err');
+        const v = await dialogo({ titulo: 'Cambiar entrenador', texto: b.dataset.nom, campos: [{ name: 'id_entrenador', label: 'Nuevo entrenador', type: 'select', options: libres.map(e => [e.id_personal, e.nombre]) }], ok: 'Asignar' });
+        if (v) { const r = await api('admin.php', { accion: 'asignar_entrenador', id_seleccion: b.dataset.asignar, id_entrenador: v.id_entrenador }); if (r.ok) { toast('Entrenador asignado.'); recargar(); } else toast(r.error, 'err'); }
+      }));
+      c.querySelectorAll('[data-estado]').forEach(b => b.addEventListener('click', () => accion({ accion: 'estado_seleccion', id_seleccion: b.dataset.estado, estado: b.dataset.val }, 'Estado actualizado.')));
+    });
+    return;
+  }
+
+  // sistema: cierre de semestre y bitácora
+  pintarVista(`<article class="card"><h2>Cierre de semestre</h2><p class="muted">Abre la evaluación de beca de hoy para todos los estudiantes activos (se puede repetir el mismo día).</p>
+      <button class="btn" id="btn-eval" type="button">Abrir evaluación de beca</button></article>
+    <article class="card"><h2>Seguridad</h2><p class="muted">Las claves se guardan cifradas (bcrypt). Cinco intentos fallidos bloquean la cuenta 15 minutos; desde «Cuentas» puedes desbloquearla o definir una clave nueva.</p></article>
+    <article class="card full"><h2>Accesos recientes</h2>${bi.ok ? tabla(['Fecha', 'Usuario', 'Evento'], bi.bitacora.map(b => `<tr><td>${esc(String(b.fecha).slice(0, 16))}</td><td>${esc(b.nombre_usuario)}</td><td>${esc(b.evento.replace(/_/g, ' '))}</td></tr>`), 'Sin accesos.') : `<div class="msg err">${esc(bi.error)}</div>`}</article>`, c => {
+    $('btn-eval').addEventListener('click', async () => { const r = await api('admin.php', { accion: 'evaluacion_beca' }); toast(r.ok ? `Evaluación abierta: ${r.evaluadas} estudiante(s).` : r.error, r.ok ? 'ok' : 'err'); });
   });
-  cont.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', async () => { const r = await api('admin.php', { accion: 'activar', id_usuario: b.dataset.act, activo: b.dataset.val === '1' }); if (r.ok) panelAdmin(); else alert(r.error); }));
-  cont.querySelectorAll('[data-desb]').forEach(b => b.addEventListener('click', async () => { const r = await api('admin.php', { accion: 'desbloquear', id_usuario: b.dataset.desb }); if (r.ok) panelAdmin(); else alert(r.error); }));
-  const ev = $('btn-eval'); if (ev) ev.addEventListener('click', async () => { const r = await api('admin.php', { accion: 'evaluacion_beca' }); aviso('msg-eval', r.ok ? 'ok' : 'err', r.ok ? `Evaluación abierta: ${r.evaluadas} estudiante(s).` : r.error); });
 }
 iniciar();

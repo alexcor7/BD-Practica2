@@ -77,9 +77,9 @@ st, d = e1.llamar("solicitar.php", {"num_actividad": act[2]["num_actividad"], "m
 st, d = e1.llamar("cancelar.php", {"id_solicitud": f3}); ok(st == 200, "cancelar una solicitud propia pendiente", (st, d))
 
 print("══ Firma por pasos: entrenador → gestor → justificante")
-ent = Cliente(); st, d = ent.entrar("entrenador.cmendoza", CLAVE_PERSONAL); ok(st == 200 and d["usuario"]["rol"] == "entrenador", "login del entrenador de la selección 1")
-otro = Cliente(); otro.entrar("entrenador.lortega", CLAVE_PERSONAL)
-ges = Cliente(); st, d = ges.entrar("gestor.rvargas", CLAVE_PERSONAL); ok(st == 200 and d["usuario"]["rol"] == "gestor", "login del gestor")
+ent = Cliente(); st, d = ent.entrar("carlos.mendoza@ipn.mx", CLAVE_PERSONAL); ok(st == 200 and d["usuario"]["rol"] == "entrenador", "login del entrenador de la selección 1")
+otro = Cliente(); otro.entrar("laura.ortega@ipn.mx", CLAVE_PERSONAL)
+ges = Cliente(); st, d = ges.entrar("rosa.vargas@ipn.mx", CLAVE_PERSONAL); ok(st == 200 and d["usuario"]["rol"] == "gestor", "login del gestor")
 st, d = ent.llamar("entrenador.php"); ok(st == 200 and any(str(x["id_solicitud"]) == str(f1) for x in d["por_revisar"]), "el entrenador ve la solicitud por revisar")
 st, d = otro.llamar("entrenador.php"); ok(st == 200 and not any(str(x["id_solicitud"]) == str(f1) for x in d["por_revisar"]), "otro entrenador NO ve solicitudes de selecciones ajenas")
 st, d = otro.llamar("firmar.php", {"id_solicitud": f1, "resultado": "autorizada"}); ok(st == 403, "un entrenador de otra selección no puede firmar → 403", (st, d))
@@ -112,15 +112,75 @@ id_b2 = [u for u in d["usuarios"] if u["nombre_usuario"] == B2][0]["id_usuario"]
 st, d = adm.llamar("admin.php", {"accion": "desbloquear", "id_usuario": id_b2}); ok(st == 200, "el administrador desbloquea la cuenta")
 st, d = Cliente().entrar(B2, "Clave-estudiante-1"); ok(st == 200, "la cuenta vuelve a entrar")
 st, d = adm.llamar("admin.php", {"accion": "activar", "id_usuario": id_b2, "activo": False}); st, d = Cliente().entrar(B2, "Clave-estudiante-1"); ok(st == 401, "una cuenta desactivada no entra")
-for c, ruta in [(ent, "admin.php?accion=bitacora"), (ges, "admin.php?accion=usuarios"), (e1, "admin.php?accion=personal")]:
+for c, ruta in [(ent, "admin.php?accion=bitacora"), (ges, "admin.php?accion=usuarios"), (e1, "admin.php?accion=catalogos")]:
     st, d = c.llamar(ruta); ok(st == 403, f"un no-administrador en {ruta} → 403", st)
 
 print("══ Administración")
-st, d = adm.llamar("admin.php", {"accion": "crear_usuario", "rol": "entrenador", "id_personal": 1, "usuario": "entrenador.cmendoza", "clave": "Otra-clave-12345"}); ok(st == 409, "usuario repetido → 409", (st, d))
+st, d = adm.llamar("admin.php", {"accion": "crear_personal", "tipo": "ENTRENADOR", "nombre": "Repetido", "telefono": "5500000001", "correo": "carlos.mendoza@ipn.mx", "clave": "Otra-clave-12345"}); ok(st == 409, "correo de personal repetido → 409", (st, d))
 st, d = adm.llamar("admin.php", {"accion": "evaluacion_beca"}); ok(st == 200 and d["evaluadas"] >= 2, f"abrir evaluación de beca ({d.get('evaluadas')} estudiantes)", (st, d))
 st, d = adm.llamar("admin.php", {"accion": "evaluacion_beca"}); ok(st == 200, "repetirla el mismo día no duplica ni falla")
 st, d = adm.llamar("admin.php?accion=bitacora"); ev = {b["evento"] for b in d["bitacora"]}; ok({"login_ok", "login_fallido"} <= ev, "la bitácora registra accesos correctos y fallidos")
 ok(sql("SELECT count(*) FROM acceso_bitacora WHERE evento='bloqueo'") != "0", "la bitácora registra el bloqueo")
+
+print("══ Gestión de cuentas desde la aplicación (sin tocar la base)")
+sfx = sufijo[:5]
+# 1) alta pública del entrenador: queda pendiente
+corr = f"entrena{sfx}@ipn.mx"
+pub = Cliente(); pub.sesion()
+st, d = pub.llamar("registrar-entrenador.php", {"nombre": "Nuevo Entrenador Prueba", "telefono": "5512300000", "correo": corr, "certificacion": "Nivel 1", "clave": "corta"}, csrf=False); ok(st == 422, "entrenador con clave débil → 422", (st, d))
+st, d = pub.llamar("registrar-entrenador.php", {"nombre": "Nuevo Entrenador Prueba", "telefono": "5512300000", "correo": corr, "certificacion": "Nivel 1", "clave": "Clave-entrenador-1"}, csrf=False); ok(st == 201, "alta pública del entrenador → 201", (st, d))
+st, d = pub.llamar("registrar-entrenador.php", {"nombre": "Otro", "telefono": "5512300001", "correo": corr, "clave": "Clave-entrenador-1"}, csrf=False); ok(st == 409, "correo repetido → 409", (st, d))
+ok(sql(f"SELECT estado || '/' || activo::text FROM usuario WHERE nombre_usuario='{corr}'") == "pendiente/false", "la cuenta del entrenador quedó PENDIENTE e inactiva")
+nuevo_ent = Cliente(); st, d = nuevo_ent.entrar(corr, "Clave-entrenador-1"); ok(st == 403 and d.get("pendiente"), "una cuenta pendiente no puede entrar (mensaje de aprobación pendiente)", (st, d))
+st, d = Cliente().entrar(corr, "clave-equivocada-1"); ok(st == 401, "con clave equivocada una cuenta pendiente no revela su estado → 401", (st, d))
+# 2) el administrador la ve y la aprueba
+st, d = adm.llamar("admin.php?accion=usuarios"); pend = [u for u in d["usuarios"] if u["nombre_usuario"] == corr]; ok(st == 200 and pend and pend[0]["estado"] == "pendiente", "el administrador ve la solicitud pendiente")
+id_pend = pend[0]["id_usuario"]
+st, d = ent.llamar("admin.php", {"accion": "resolver_cuenta", "id_usuario": id_pend, "aprobar": True}); ok(st == 403, "un entrenador NO puede aprobar cuentas → 403", st)
+st, d = adm.llamar("admin.php", {"accion": "resolver_cuenta", "id_usuario": id_pend, "aprobar": True}); ok(st == 200, "el administrador aprueba la cuenta", (st, d))
+st, d = adm.llamar("admin.php", {"accion": "resolver_cuenta", "id_usuario": id_pend, "aprobar": True}); ok(st == 404, "aprobar dos veces → 404 (ya no está pendiente)", (st, d))
+st, d = nuevo_ent.entrar(corr, "Clave-entrenador-1"); ok(st == 200 and d["usuario"]["rol"] == "entrenador", "tras aprobarla, el entrenador entra con su correo")
+st, d = nuevo_ent.llamar("entrenador.php"); ok(st == 200 and d["selecciones"] == [], "sin selección asignada ve su panel vacío")
+# 3) el administrador crea deporte y selección y asigna al entrenador
+st, d = adm.llamar("admin.php?accion=catalogos"); ok(st == 200 and any(e["correo"] == corr for e in d["entrenadores"]), "el catálogo lista al nuevo entrenador activo")
+st, d = adm.llamar("admin.php", {"accion": "crear_deporte", "nombre": f"Voleibol {sfx}", "descripcion": "Deporte de conjunto"}); ok(st == 201, "crear deporte", (st, d)); id_dep = d.get("id_deporte")
+st, d = adm.llamar("admin.php", {"accion": "crear_deporte", "nombre": f"Voleibol {sfx}"}); ok(st == 409, "deporte repetido → 409", (st, d))
+id_ent_nuevo = [e for e in adm.llamar("admin.php?accion=catalogos")[1]["entrenadores"] if e["correo"] == corr][0]["id_personal"]
+st, d = adm.llamar("admin.php", {"accion": "crear_seleccion", "nombre": f"Voleibol ESCOM {sfx}", "rama": "mixta", "id_deporte": id_dep, "id_entrenador": id_ent_nuevo}); ok(st == 422, "rama inválida → 422", (st, d))
+st, d = adm.llamar("admin.php", {"accion": "crear_seleccion", "nombre": f"Voleibol ESCOM {sfx}", "rama": "femenil", "id_deporte": id_dep, "id_entrenador": id_ent_nuevo}); ok(st == 201, "crear selección con el nuevo entrenador", (st, d)); id_sel = d.get("id_seleccion")
+st, d = adm.llamar("admin.php", {"accion": "asignar_entrenador", "id_seleccion": id_sel, "id_entrenador": 1}); ok(st == 409, "un entrenador no puede dirigir dos selecciones → 409", (st, d))
+st, d = nuevo_ent.llamar("entrenador.php"); ok(st == 200 and len(d["selecciones"]) == 1, "el entrenador ya ve su selección")
+# 4) actividades: las crea el entrenador de ESA selección
+futuro = time.strftime("%Y-%m-%d", time.localtime(time.time() + 86400 * 9))
+act = {"id_seleccion": id_sel, "tipo_actividad": "entrenamiento", "fecha": futuro, "hora_inicio": "16:00", "hora_fin": "18:00", "lugar": "Cancha 2"}
+st, d = nuevo_ent.llamar("actividades.php", act); ok(st == 201 and d["num_actividad"] == 1, "el entrenador crea una actividad en su selección", (st, d))
+st, d = otro.llamar("actividades.php", act); ok(st == 403, "otro entrenador no crea actividades en una selección ajena → 403", (st, d))
+st, d = e1.llamar("actividades.php", act); ok(st == 403, "un estudiante no crea actividades → 403", (st, d))
+st, d = nuevo_ent.llamar("actividades.php", {**act, "hora_fin": "15:00"}); ok(st == 422, "hora de fin anterior al inicio → 422", (st, d))
+st, d = nuevo_ent.llamar("actividades.php", {**act, "fecha": "2020-01-01"}); ok(st == 422, "fecha pasada → 422", (st, d))
+st, d = nuevo_ent.llamar("actividades.php", act); ok(st == 409 and "fecha y hora" in d["error"], "misma selección, misma fecha y hora → 409 con mensaje claro", (st, d))
+st, d = ges.llamar("actividades.php", {**act, "tipo_actividad": "partido", "hora_inicio": "19:00", "hora_fin": "20:30"}); ok(st == 201 and d["num_actividad"] == 2, "el gestor también crea actividades (numeración consecutiva)", (st, d))
+st, d = nuevo_ent.llamar(f"actividades.php?id_seleccion={id_sel}"); ok(st == 200 and len(d["actividades"]) == 2, "se listan las actividades de la selección")
+# 5) el administrador crea personal directamente, restablece claves
+corr2 = f"gestor{sfx}@ipn.mx"
+st, d = adm.llamar("admin.php", {"accion": "crear_personal", "tipo": "GESTOR", "nombre": "Gestor Prueba Dos", "telefono": "5512300002", "correo": corr2, "detalle": "Coordinación", "clave": "Clave-gestor-2026"}); ok(st == 201, "el administrador crea un gestor (ficha + cuenta en un paso)", (st, d)); id_g2 = d.get("id_usuario")
+g2 = Cliente(); st, d = g2.entrar(corr2, "Clave-gestor-2026"); ok(st == 200 and d["usuario"]["rol"] == "gestor", "el gestor nuevo entra con su correo")
+st, d = adm.llamar("admin.php", {"accion": "crear_personal", "tipo": "GESTOR", "nombre": "Mala Clave", "telefono": "5512300003", "correo": f"mala{sfx}@ipn.mx", "clave": "corta"}); ok(st == 422, "crear personal con clave débil → 422", (st, d))
+ok(sql(f"SELECT count(*) FROM personal_deportivo WHERE correo='mala{sfx}@ipn.mx'") == "0", "…y no deja ficha a medias (todo o nada)")
+st, d = adm.llamar("admin.php", {"accion": "restablecer_clave", "id_usuario": id_g2, "clave": "Clave-restablecida-9"}); ok(st == 200, "restablecer clave", (st, d))
+ok(Cliente().entrar(corr2, "Clave-gestor-2026")[0] == 401 and Cliente().entrar(corr2, "Clave-restablecida-9")[0] == 200, "la clave anterior ya no sirve; la restablecida sí")
+st, d = adm.llamar("admin.php", {"accion": "restablecer_clave", "id_usuario": id_g2, "clave": "corta"}); ok(st == 422, "restablecer con clave débil → 422", (st, d))
+st, d = ges.llamar("admin.php", {"accion": "restablecer_clave", "id_usuario": id_g2, "clave": "Otra-clave-12345"}); ok(st == 403, "el gestor no restablece claves → 403", st)
+# 6) rechazar una solicitud pendiente borra la ficha y permite volver a registrarse
+corr3 = f"rechazo{sfx}@ipn.mx"
+pub.llamar("registrar-entrenador.php", {"nombre": "Para Rechazar", "telefono": "5512300004", "correo": corr3, "clave": "Clave-entrenador-1"}, csrf=False)
+id_r = [u for u in adm.llamar("admin.php?accion=usuarios")[1]["usuarios"] if u["nombre_usuario"] == corr3][0]["id_usuario"]
+st, d = adm.llamar("admin.php", {"accion": "resolver_cuenta", "id_usuario": id_r, "aprobar": False}); ok(st == 200, "el administrador rechaza la solicitud", (st, d))
+ok(sql(f"SELECT count(*) FROM personal_deportivo WHERE correo='{corr3}'") == "0", "al rechazar no queda ficha")
+st, d = pub.llamar("registrar-entrenador.php", {"nombre": "Para Rechazar", "telefono": "5512300004", "correo": corr3, "clave": "Clave-entrenador-1"}, csrf=False); ok(st == 201, "la persona rechazada puede volver a solicitar", (st, d))
+ev = {b["evento"] for b in adm.llamar("admin.php?accion=bitacora")[1]["bitacora"]}; ok({"cuenta_pendiente", "cuenta_aprobada", "cuenta_rechazada", "clave_restablecida"} <= ev, "la bitácora registra pendientes, aprobaciones, rechazos y restablecimientos")
+ok(sql_como("app_deportes", "SELECT fn_resolver_cuenta(1, true)").returncode != 0, "la aplicación (rol app_deportes) NO puede aprobar cuentas")
+ok(sql_como("app_deportes", "SELECT fn_crear_personal('x','5500000000','x@x.mx','GESTOR','x','Clave-valida-1')").returncode != 0, "la aplicación NO puede crear personal")
 
 print("══ Cambio de clave y cierre de sesión")
 st, d = e1.llamar("cambiar-clave.php", {"actual": "mal-la-actual-1", "nueva": "Nueva-clave-12345"}); ok(st == 403, "clave actual incorrecta → 403", (st, d))
