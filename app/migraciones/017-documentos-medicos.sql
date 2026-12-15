@@ -1,6 +1,6 @@
 -- 017 · Documentos médicos subidos por el estudiante.
 -- Reglas: solo el estudiante sube sus documentos; MÁXIMO UN examen médico por estudiante; VARIAS recetas o consultas.
--- El archivo (PDF, JPG o PNG, hasta 3 MB) se guarda en la base (BYTEA): en Render el disco es efímero, la base no.
+-- El archivo (solo PDF, hasta 3 MB) se guarda en la base (BYTEA): en Render el disco es efímero, la base no.
 -- Se ejecuta UNA vez sobre una base que ya tiene 001-016 (la transacción deshace todo si algo falla).
 BEGIN;
 
@@ -21,7 +21,7 @@ ALTER TABLE documento_medico ADD CONSTRAINT ck_documento_tipo
 -- 3) Coherencia del archivo subido
 ALTER TABLE documento_medico ADD CONSTRAINT ck_documento_contenido CHECK (
     contenido IS NULL OR (
-        mime_type IN ('application/pdf', 'image/jpeg', 'image/png')
+        mime_type = 'application/pdf'
         AND tamano_bytes = octet_length(contenido) AND tamano_bytes BETWEEN 1 AND 3145728));
 
 -- 4) Datos históricos: la regla "un solo examen" exige que no haya duplicados previos.
@@ -43,7 +43,7 @@ GRANT USAGE, SELECT ON SEQUENCE seq_documento_subido TO rol_app;
 CREATE FUNCTION fn_subir_documento(p_boleta VARCHAR, p_tipo VARCHAR, p_emision DATE, p_descripcion VARCHAR,
                                    p_nombre VARCHAR, p_mime VARCHAR, p_contenido BYTEA)
 RETURNS VARCHAR LANGUAGE plpgsql AS $$
-DECLARE v_num VARCHAR; v_ext VARCHAR; v_vigencia INT;
+DECLARE v_num VARCHAR; v_vigencia INT;
 BEGIN
     IF NOT EXISTS (SELECT 1 FROM estudiante WHERE boleta = p_boleta AND fecha_baja IS NULL) THEN
         RAISE EXCEPTION 'Tu ficha de estudiante no está activa' USING ERRCODE = 'P0002';
@@ -60,10 +60,8 @@ BEGIN
     IF octet_length(p_contenido) > 3145728 THEN
         RAISE EXCEPTION 'El archivo pesa más de 3 MB' USING ERRCODE = '23514';
     END IF;
-    v_ext := CASE p_mime WHEN 'application/pdf' THEN 'pdf' WHEN 'image/jpeg' THEN 'jpg' WHEN 'image/png' THEN 'png'
-                         ELSE NULL END;
-    IF v_ext IS NULL THEN
-        RAISE EXCEPTION 'Solo se aceptan archivos PDF, JPG o PNG' USING ERRCODE = '23514';
+    IF p_mime IS DISTINCT FROM 'application/pdf' OR substring(p_contenido FROM 1 FOR 5) <> '\x255044462d'::bytea THEN
+        RAISE EXCEPTION 'Solo se aceptan archivos PDF' USING ERRCODE = '23514';
     END IF;
     IF p_tipo = 'examen' AND EXISTS (SELECT 1 FROM documento_medico WHERE boleta = p_boleta AND tipo_documento = 'examen') THEN
         RAISE EXCEPTION 'Ya tienes un examen médico. Solo se permite uno: elimínalo si quieres subir otro' USING ERRCODE = '23505';
@@ -76,7 +74,7 @@ BEGIN
     INSERT INTO documento_medico (boleta, num_oficio, tipo_documento, fecha_emision, fecha_vencimiento, archivo,
                                   contenido, mime_type, tamano_bytes, nombre_original, descripcion, subido_en)
     VALUES (p_boleta, v_num, p_tipo, p_emision, p_emision + v_vigencia,
-            'docs/' || p_boleta || '_' || v_num || '.' || v_ext,
+            'docs/' || p_boleta || '_' || v_num || '.pdf',
             p_contenido, p_mime, octet_length(p_contenido), left(p_nombre, 120), left(nullif(btrim(p_descripcion), ''), 120), now());
     RETURN v_num;
 END $$;

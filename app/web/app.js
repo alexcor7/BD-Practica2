@@ -158,14 +158,15 @@ async function panelEstudiante() {
           <option value="receta"${tieneExamen ? ' selected' : ''}>Receta médica</option><option value="consulta">Consulta médica</option></select>
         <label class="field inline"><span class="tiny muted">Fecha del documento</span><input id="doc-fecha" type="date" required max="${new Date().toISOString().slice(0, 10)}"></label>
         <input id="doc-desc" placeholder="Descripción (médico, motivo…)" aria-label="Descripción" maxlength="120">
-        <input id="doc-archivo" type="file" accept="application/pdf,image/jpeg,image/png,.pdf,.jpg,.jpeg,.png" aria-label="Archivo" required>
+        <input id="doc-archivo" type="file" accept="application/pdf,.pdf" aria-label="Archivo" required>
         <button class="btn" id="btn-doc" type="submit">Subir</button></form>
       <div class="msg" id="msg-doc" role="status" aria-live="polite"></div>
-      <div class="note">PDF, JPG o PNG de hasta 3 MB. Solo puedes tener <strong>un examen médico</strong>; recetas y consultas puedes subir las que necesites. Solo tú ves tus archivos.</div></article>`;
+      <div class="note">Solo archivos PDF de hasta 3 MB. Solo puedes tener <strong>un examen médico</strong>; recetas y consultas puedes subir las que necesites. Solo tú ves tus archivos.</div></article>`;
   $('f-doc').addEventListener('submit', async ev => {
     ev.preventDefault(); const arch = $('doc-archivo').files[0];
     if (!$('doc-fecha').value) return aviso('msg-doc', 'err', 'Indica la fecha del documento');
     if (!arch) return aviso('msg-doc', 'err', 'Selecciona un archivo');
+    if (!/\.pdf$/i.test(arch.name) && arch.type !== 'application/pdf') return aviso('msg-doc', 'err', 'Solo se aceptan archivos PDF');
     if (arch.size > 3 * 1048576) return aviso('msg-doc', 'err', 'El archivo pesa más de 3 MB');
     const fd = new FormData(); fd.append('tipo', $('doc-tipo').value); fd.append('fecha_emision', $('doc-fecha').value); fd.append('descripcion', $('doc-desc').value); fd.append('archivo', arch);
     $('btn-doc').disabled = true; aviso('msg-doc', 'info', 'Subiendo…');

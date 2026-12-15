@@ -3,7 +3,7 @@
 //   GET  documentos.php?id=DOC-12   -> descarga/visualiza su archivo
 //   POST documentos.php             -> multipart: tipo (examen|receta|consulta), fecha_emision, descripcion, archivo
 //   POST documentos.php?eliminar=1  -> JSON {num_oficio}
-// Reglas: un solo examen médico; varias recetas/consultas; PDF, JPG o PNG de hasta 3 MB (las valida también la base).
+// Reglas: un solo examen médico; varias recetas/consultas; solo PDF de hasta 3 MB (las valida también la base).
 require __DIR__ . '/comun.php';
 $u = exigir(['estudiante']); $boleta = $u['boleta'];
 const MAX_BYTES = 3145728;
@@ -49,7 +49,7 @@ try {
     if ($f['size'] > MAX_BYTES) responder(422, ['ok' => false, 'error' => 'El archivo pesa más de 3 MB']);
     // el tipo se decide por el CONTENIDO (no por la extensión ni por lo que declare el navegador)
     $mime = (new finfo(FILEINFO_MIME_TYPE))->file($f['tmp_name']);
-    if (!in_array($mime, ['application/pdf', 'image/jpeg', 'image/png'], true)) responder(422, ['ok' => false, 'error' => 'Solo se aceptan archivos PDF, JPG o PNG']);
+    if ($mime !== 'application/pdf') responder(422, ['ok' => false, 'error' => 'Solo se aceptan archivos PDF']);
     $flujo = fopen($f['tmp_name'], 'rb');
     $nombre = preg_replace('/[^\p{L}\p{N}._ -]+/u', '_', basename((string)$f['name']));
 
