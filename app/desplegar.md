@@ -48,6 +48,9 @@ Los estudiantes y los entrenadores crean su cuenta desde **Regístrate** (los en
 ## 3b. Si tu base de Neon YA estaba cargada con la versión anterior
 No la borres: ejecuta **una sola vez**, en el SQL Editor y antes de desplegar el código nuevo, el contenido de `app/migraciones/016-gestion-cuentas.sql`. Cambia los usuarios del personal a su correo y agrega las cuentas pendientes y las funciones de administración. Las claves no cambian. Después despliega en Render.
 
+### 3c · Documentos médicos del estudiante (migración 017)
+Si tu base de Neon ya estaba cargada, ejecuta **una sola vez**, en el SQL Editor y **antes** de desplegar el código nuevo, el contenido de `app/migraciones/017-documentos-medicos.sql`. Añade las columnas del archivo (se guarda en la base, porque el disco de Render se borra en cada despliegue), permite los tipos `receta` y `consulta`, crea la regla «un solo examen médico por estudiante» y la función `fn_subir_documento`. Si algún estudiante tenía dos exámenes de datos históricos, se conserva el más reciente y el anterior pasa a tipo `otro` (no se borra nada). Si la ejecutas otra vez, falla y no cambia nada. En una base nueva (`generar-sql-neon.py`) ya va incluida.
+
 ## 4. Verificar (capturas para el portafolio)
 - Entra como `admin`, abre **Usuarios** y cambia las claves iniciales con **Cambiar clave**.
 - Regístrate como estudiante, solicita un justificante; entra como entrenador (autoriza) y como gestor (valida y emite). Descarga/imprime el justificante.

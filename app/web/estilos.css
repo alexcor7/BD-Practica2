@@ -431,3 +431,10 @@ dialog h3 { margin: 0 0 6px; font-size: 20px; color: var(--navy); }
 td.acciones { display: table-cell; white-space: nowrap; }
 td.acciones > * { margin: 2px 6px 2px 0; }
 td.acciones .obs { white-space: normal; }
+
+/* ---- documentos médicos ---- */
+.card h3.subir { margin: 22px 0 8px; font-size: 16px; }
+a.btn { display: inline-block; text-decoration: none; }
+.form-row input[type=file] { flex: 1 1 220px; min-width: 0; padding: 8px 10px; background: var(--card, #fff); border: 1px dashed var(--line, #c3ccd6); border-radius: 10px; font: inherit; }
+.form-row .field.inline { display: flex; flex-direction: column; gap: 2px; margin: 0; }
+td.acciones a.btn.small { margin-right: 6px; }

@@ -13,9 +13,8 @@ try {
     if (!$e) responder(404, ['ok' => false, 'error' => 'Tu ficha de estudiante no está activa']);
     $e['telefono'] = substr($e['telefono'], 0, 2) . ' •••• ' . substr($e['telefono'], -4);       // dato personal: solo enmascarado
     $e['elegible_beca'] = ((float)$e['promedio'] >= 6.0 && (int)$e['adeudos'] <= 1);
-    $docs = $q("SELECT tipo_documento, fecha_emision, fecha_vencimiento,
-                       CASE WHEN fecha_vencimiento < CURRENT_DATE THEN 'vencido' WHEN fecha_vencimiento < CURRENT_DATE + 30 THEN 'por vencer' ELSE 'vigente' END AS estado
-                  FROM documento_medico WHERE boleta = :b ORDER BY fecha_vencimiento DESC", [':b' => $boleta]);
+    $docs = $q("SELECT num_oficio, tipo_documento, descripcion, nombre_original, mime_type, tamano_bytes, tiene_archivo, fecha_emision, fecha_vencimiento, estado
+                  FROM v_documento_estudiante WHERE boleta = :b ORDER BY fecha_emision DESC, num_oficio DESC", [':b' => $boleta]);
     $sol = $q("SELECT sj.id_solicitud, a.tipo_actividad, a.fecha, sj.estado, sj.motivo,
                       (SELECT au.resultado FROM autorizacion au WHERE au.id_solicitud = sj.id_solicitud AND au.tipo_revisor = 'ENTRENADOR') AS firma_entrenador,
                       (SELECT au.resultado FROM autorizacion au WHERE au.id_solicitud = sj.id_solicitud AND au.tipo_revisor = 'GESTOR') AS firma_gestor,
