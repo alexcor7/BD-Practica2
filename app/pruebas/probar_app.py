@@ -19,6 +19,20 @@ class Cliente:
         except urllib.error.HTTPError as e:
             try: return e.code, json.loads(e.read() or b"{}")
             except Exception: return e.code, {}
+    def subir(s, campos, nombre="doc.pdf", datos=b"", csrf=True):
+        lim = "----prueba" + str(random.randint(10**8, 10**9)); cuerpo = b""
+        for k, v in campos.items(): cuerpo += f'--{lim}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
+        if nombre is not None: cuerpo += f'--{lim}\r\nContent-Disposition: form-data; name="archivo"; filename="{nombre}"\r\nContent-Type: application/octet-stream\r\n\r\n'.encode() + datos + b"\r\n"
+        cuerpo += f"--{lim}--\r\n".encode()
+        h = {"Content-Type": "multipart/form-data; boundary=" + lim}
+        if csrf and s.csrf: h["X-CSRF"] = s.csrf
+        try: r = s.op.open(urllib.request.Request(BASE + "/api/documentos.php", data=cuerpo, headers=h)); return r.status, json.loads(r.read() or b"{}")
+        except urllib.error.HTTPError as e:
+            try: return e.code, json.loads(e.read() or b"{}")
+            except Exception: return e.code, {}
+    def bajar(s, num):
+        try: r = s.op.open(urllib.request.Request(BASE + "/api/documentos.php?id=" + num)); return r.status, r.headers, r.read()
+        except urllib.error.HTTPError as e: return e.code, e.headers, e.read()
     def sesion(s): c, d = s.llamar("sesion.php"); s.csrf = d.get("csrf", ""); return d
     def entrar(s, u, c):
         s.sesion(); st, d = s.llamar("login.php", {"usuario": u, "clave": c})
@@ -93,7 +107,8 @@ st, d = e1.llamar("mi-perfil.php"); s1 = [x for x in d["solicitudes"] if str(x["
 ok(s1["estado"] == "autorizada" and s1["id_justificante"] and s1["firma_entrenador"] == "autorizada" and s1["firma_gestor"] == "autorizada", "el estudiante ve su solicitud autorizada con las dos firmas y su justificante")
 jid = s1["id_justificante"]
 st, d = e1.llamar(f"justificante.php?id={jid}"); ok(st == 200 and d["justificante"]["boleta"] == B1 and d["justificante"]["firma_entrenador"], "el estudiante abre su justificante")
-e2 = Cliente(); e2.entrar(B2, "Clave-estudiante-1")
+B3 = "2026" + sufijo[2:7] + "9"; anon.llamar("registrar.php", datos(B3), csrf=False)
+e2 = Cliente(); st, d = e2.entrar(B3, "Clave-estudiante-1"); ok(st == 200, "otro estudiante entra con su cuenta", (st, d))
 st, d = e2.llamar(f"justificante.php?id={jid}"); ok(st == 404, "otro estudiante NO puede ver ese justificante (404)", st)
 st, d = otro.llamar(f"justificante.php?id={jid}"); ok(st == 404, "un entrenador de otra selección NO puede verlo (404)", st)
 st, d = ent.llamar(f"justificante.php?id={jid}"); ok(st == 200, "el entrenador de la selección sí")
@@ -181,6 +196,44 @@ st, d = pub.llamar("registrar-entrenador.php", {"nombre": "Para Rechazar", "tele
 ev = {b["evento"] for b in adm.llamar("admin.php?accion=bitacora")[1]["bitacora"]}; ok({"cuenta_pendiente", "cuenta_aprobada", "cuenta_rechazada", "clave_restablecida"} <= ev, "la bitácora registra pendientes, aprobaciones, rechazos y restablecimientos")
 ok(sql_como("app_deportes", "SELECT fn_resolver_cuenta(1, true)").returncode != 0, "la aplicación (rol app_deportes) NO puede aprobar cuentas")
 ok(sql_como("app_deportes", "SELECT fn_crear_personal('x','5500000000','x@x.mx','GESTOR','x','Clave-valida-1')").returncode != 0, "la aplicación NO puede crear personal")
+
+print("══ Documentos médicos del estudiante (un examen, varias recetas)")
+PDF = b"%PDF-1.4\n1 0 obj<</Type/Catalog>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n"
+PNG = bytes.fromhex("89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d49444154789c6360f8cfc0f01f0005000201a5f645400000000049454e44ae426082")
+hoy = time.strftime("%Y-%m-%d")
+e1.sesion(); st, d = e1.entrar(B1, "Clave-estudiante-1"); ok(st == 200, "el estudiante entra para gestionar sus documentos")
+st, d = e1.subir({"tipo": "examen", "fecha_emision": hoy, "descripcion": "Examen del IMSS"}, "examen.pdf", PDF); ok(st == 201 and d.get("num_oficio", "").startswith("DOC-"), "sube su examen médico (PDF) → 201", (st, d))
+num_examen = d.get("num_oficio", "")
+st, d = e1.subir({"tipo": "examen", "fecha_emision": hoy}, "otro.pdf", PDF); ok(st == 409 and "un examen" in d.get("error", "").lower(), "un SEGUNDO examen se rechaza (solo uno) → 409", (st, d))
+st, d = e1.subir({"tipo": "receta", "fecha_emision": hoy, "descripcion": "Receta 1"}, "r1.pdf", PDF); ok(st == 201, "sube una receta → 201", (st, d)); num_r1 = d.get("num_oficio", "")
+st, d = e1.subir({"tipo": "receta", "fecha_emision": hoy, "descripcion": "Receta 2"}, "r2.png", PNG); ok(st == 201, "sube otra receta (PNG) → 201", (st, d))
+st, d = e1.subir({"tipo": "consulta", "fecha_emision": hoy}, "c.pdf", PDF); ok(st == 201, "sube una consulta → 201 (varias permitidas)", (st, d))
+st, d = e1.llamar("mi-perfil.php"); mis = [x for x in d["documentos"] if x.get("tiene_archivo")]
+ok(st == 200 and len(mis) == 4 and sum(x["tipo_documento"] == "examen" for x in mis) == 1, "mi-perfil lista 4 documentos con archivo y un solo examen", [x["tipo_documento"] for x in mis])
+ok(all("contenido" not in x for x in d["documentos"]), "el listado NO arrastra el contenido de los archivos")
+st, h, cuerpo = e1.bajar(num_examen); ok(st == 200 and cuerpo == PDF and h.get("Content-Type") == "application/pdf", "descarga su examen: mismo contenido y tipo application/pdf", (st, h.get("Content-Type")))
+ok(h.get("X-Content-Type-Options") == "nosniff" and "sandbox" in (h.get("Content-Security-Policy") or ""), "la descarga lleva nosniff y CSP sandbox")
+B3 = "2026" + sufijo[2:7] + "9"; anon.llamar("registrar.php", datos(B3), csrf=False)
+e2 = Cliente(); st, d = e2.entrar(B3, "Clave-estudiante-1"); ok(st == 200, "otro estudiante entra con su cuenta", (st, d))
+st, h, cuerpo = e2.bajar(num_examen); ok(st == 404, "otro estudiante NO puede ver ese archivo → 404", st)
+st, d = e2.llamar("documentos.php?eliminar=1", {"num_oficio": num_examen}); ok(st == 404, "otro estudiante NO puede eliminarlo → 404", (st, d))
+st, d = e1.subir({"tipo": "receta", "fecha_emision": hoy}, "falso.pdf", b"esto es texto, no un PDF"); ok(st == 422 and "PDF, JPG o PNG" in d.get("error", ""), "un archivo falso con extensión .pdf se rechaza (se revisa el contenido)", (st, d))
+st, d = e1.subir({"tipo": "receta", "fecha_emision": hoy}, "grande.pdf", PDF + b"0" * (3 * 1048576 + 10)); ok(st == 422 and "3 MB" in d.get("error", ""), "archivo de más de 3 MB → 422", (st, d))
+st, d = e1.subir({"tipo": "receta", "fecha_emision": "2999-01-01"}, "f.pdf", PDF); ok(st == 422, "fecha futura → 422", (st, d))
+st, d = e1.subir({"tipo": "constancia", "fecha_emision": hoy}, "f.pdf", PDF); ok(st == 422, "tipo no permitido para subir → 422", (st, d))
+st, d = e1.subir({"tipo": "receta", "fecha_emision": hoy}, None); ok(st == 422, "sin archivo → 422", (st, d))
+st, d = e1.subir({"tipo": "receta", "fecha_emision": hoy}, "f.pdf", PDF, csrf=False); ok(st == 403, "subida sin token CSRF → 403", st)
+st, d = Cliente().subir({"tipo": "receta", "fecha_emision": hoy}, "f.pdf", PDF); ok(st == 401, "sin sesión no se puede subir → 401", st)
+st, d = adm.subir({"tipo": "receta", "fecha_emision": hoy}, "f.pdf", PDF); ok(st == 403, "un administrador NO sube documentos médicos → 403", st)
+ok(sql(f"SELECT octet_length(contenido)||'/'||mime_type FROM documento_medico WHERE num_oficio='{num_examen}'") == f"{len(PDF)}/application/pdf", "el archivo quedó guardado en la base (BYTEA) con su tipo y tamaño")
+r = sql_como("postgres", f"INSERT INTO documento_medico (boleta,num_oficio,tipo_documento,fecha_emision,fecha_vencimiento,archivo) VALUES ('{B1}','X-1','examen',CURRENT_DATE,CURRENT_DATE+10,'docs/x1.pdf')")
+ok(r.returncode != 0 and "uq_un_examen_por_estudiante" in r.stderr, "la base misma impide un segundo examen (índice único parcial), aunque se salten la aplicación")
+st, d = e1.llamar("documentos.php?eliminar=1", {"num_oficio": num_r1}); ok(st == 200, "elimina una de sus recetas → 200", (st, d))
+st, h, _ = e1.bajar(num_r1); ok(st == 404, "la receta eliminada ya no se descarga")
+st, d = e1.llamar("documentos.php?eliminar=1", {"num_oficio": num_examen}); ok(st == 200, "elimina su examen", (st, d))
+st, d = e1.subir({"tipo": "examen", "fecha_emision": hoy}, "nuevo.pdf", PDF); ok(st == 201, "ya puede subir un examen nuevo → 201", (st, d))
+r = sql_como("app_deportes", "SELECT fn_subir_documento('0','examen',CURRENT_DATE,'x','x','application/pdf','\\x25504446'::bytea)"); ok("no está activa" in r.stderr and "permission denied" not in r.stderr, "el rol de la aplicación puede ejecutar la función de subida (y esta valida la ficha)", r.stderr)
+ok(sql_como("consulta_deportes", "INSERT INTO documento_medico (boleta,num_oficio,tipo_documento,fecha_emision,fecha_vencimiento,archivo) VALUES ('x','x','otro',CURRENT_DATE,CURRENT_DATE+1,'docs/x.pdf')").returncode != 0, "el rol de solo consulta NO puede insertar documentos")
 
 print("══ Cambio de clave y cierre de sesión")
 st, d = e1.llamar("cambiar-clave.php", {"actual": "mal-la-actual-1", "nueva": "Nueva-clave-12345"}); ok(st == 403, "clave actual incorrecta → 403", (st, d))

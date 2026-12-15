@@ -121,7 +121,12 @@ async function panelEstudiante() {
   const d = await api('mi-perfil.php'); const cont = $('panel');
   if (!d.ok) { cont.innerHTML = `<article class="card full"><div class="msg err">${esc(d.error)}</div></article>`; return; }
   const e = d.estudiante;
-  const docs = d.documentos.map(x => `<tr><td>${esc(x.tipo_documento)}</td><td>${fecha(x.fecha_emision)}</td><td>${fecha(x.fecha_vencimiento)}</td><td>${badge(x.estado)}</td></tr>`);
+  const TDOC = { examen: 'Examen médico', receta: 'Receta', consulta: 'Consulta médica', constancia: 'Constancia', certificado: 'Certificado', otro: 'Otro' };
+  const kb = n => n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+  const docs = d.documentos.map(x => `<tr><td><strong>${esc(TDOC[x.tipo_documento] || x.tipo_documento)}</strong>${x.descripcion ? `<br><span class="muted tiny">${esc(x.descripcion)}</span>` : ''}</td>
+    <td>${fecha(x.fecha_emision)}</td><td>${fecha(x.fecha_vencimiento)}</td><td>${badge(x.estado)}</td>
+    <td class="acciones">${x.tiene_archivo ? `<a class="btn small" href="${API}documentos.php?id=${encodeURIComponent(x.num_oficio)}" target="_blank" rel="noopener">Ver (${kb(x.tamano_bytes)})</a><button class="btn small danger" data-eliminar-doc="${esc(x.num_oficio)}">Eliminar</button>` : '<span class="muted tiny">registro sin archivo</span>'}</td></tr>`);
+  const tieneExamen = d.documentos.some(x => x.tipo_documento === 'examen');
   const sols = d.solicitudes.map(x => `<tr><td>${esc(x.id_solicitud)}</td><td>${esc(TIPO[x.tipo_actividad] || x.tipo_actividad)} · ${fecha(x.fecha)}</td><td>${firma(x.firma_entrenador)}</td><td>${firma(x.firma_gestor)}</td><td>${badge(x.estado)}${x.motivo_rechazo ? `<br><span class="muted tiny">${esc(x.motivo_rechazo)}</span>` : ''}</td>
     <td class="acciones">${x.id_justificante ? `<button class="btn small" onclick="verJustificante(${x.id_justificante})">Ver justificante</button>` : ''}${x.estado === 'pendiente' ? `<button class="btn small danger" data-cancelar="${esc(x.id_solicitud)}">Cancelar</button>` : ''}</td></tr>`);
   const libres = d.actividades.filter(a => !a.ya_solicitada);
@@ -144,7 +149,35 @@ async function panelEstudiante() {
       <div class="msg" id="msg-sol" role="status" aria-live="polite"></div>
       <div class="note">Flujo: revisión del entrenador → validación del gestor → emisión del justificante.</div></article>
     <article class="card full"><h2>Mis solicitudes</h2>${tabla(['Folio', 'Actividad', 'Entrenador', 'Gestor', 'Estado', ''], sols, 'Aún no tienes solicitudes.')}</article>
-    <article class="card full"><h2>Mis documentos médicos</h2>${tabla(['Documento', 'Emisión', 'Vencimiento', 'Estado'], docs, 'Aún no hay documentos médicos registrados.')}</article>`;
+    <article class="card full"><h2>Mis documentos médicos</h2>
+      ${tabla(['Documento', 'Emisión', 'Vencimiento', 'Estado', ''], docs, 'Aún no has subido documentos médicos.')}
+      <h3 class="subir">Subir un documento</h3>
+      <form id="f-doc" class="form-row" novalidate>
+        <select id="doc-tipo" aria-label="Tipo de documento" required>
+          <option value="examen"${tieneExamen ? ' disabled' : ''}>Examen médico${tieneExamen ? ' (ya subido)' : ' (solo uno)'}</option>
+          <option value="receta"${tieneExamen ? ' selected' : ''}>Receta médica</option><option value="consulta">Consulta médica</option></select>
+        <label class="field inline"><span class="tiny muted">Fecha del documento</span><input id="doc-fecha" type="date" required max="${new Date().toISOString().slice(0, 10)}"></label>
+        <input id="doc-desc" placeholder="Descripción (médico, motivo…)" aria-label="Descripción" maxlength="120">
+        <input id="doc-archivo" type="file" accept="application/pdf,image/jpeg,image/png,.pdf,.jpg,.jpeg,.png" aria-label="Archivo" required>
+        <button class="btn" id="btn-doc" type="submit">Subir</button></form>
+      <div class="msg" id="msg-doc" role="status" aria-live="polite"></div>
+      <div class="note">PDF, JPG o PNG de hasta 3 MB. Solo puedes tener <strong>un examen médico</strong>; recetas y consultas puedes subir las que necesites. Solo tú ves tus archivos.</div></article>`;
+  $('f-doc').addEventListener('submit', async ev => {
+    ev.preventDefault(); const arch = $('doc-archivo').files[0];
+    if (!$('doc-fecha').value) return aviso('msg-doc', 'err', 'Indica la fecha del documento');
+    if (!arch) return aviso('msg-doc', 'err', 'Selecciona un archivo');
+    if (arch.size > 3 * 1048576) return aviso('msg-doc', 'err', 'El archivo pesa más de 3 MB');
+    const fd = new FormData(); fd.append('tipo', $('doc-tipo').value); fd.append('fecha_emision', $('doc-fecha').value); fd.append('descripcion', $('doc-desc').value); fd.append('archivo', arch);
+    $('btn-doc').disabled = true; aviso('msg-doc', 'info', 'Subiendo…');
+    let r; try { const resp = await fetch(API + 'documentos.php', { method: 'POST', headers: { 'X-CSRF': csrf }, body: fd, credentials: 'same-origin' }); r = await resp.json(); r.status = resp.status; }
+    catch { r = { ok: false, error: 'No hay conexión con el servidor' }; }
+    if (r.status === 401) { usuario = null; return mostrar(); }
+    if (r.ok) { await panelEstudiante(); toast('Documento subido'); } else { aviso('msg-doc', 'err', r.error || 'No se pudo subir el documento'); $('btn-doc').disabled = false; }
+  });
+  cont.querySelectorAll('[data-eliminar-doc]').forEach(b => b.addEventListener('click', async () => {
+    if (!confirm('¿Eliminar este documento? Esta acción no se puede deshacer.')) return;
+    const r = await api('documentos.php?eliminar=1', { num_oficio: b.dataset.eliminarDoc }); if (r.ok) { await panelEstudiante(); toast('Documento eliminado'); } else toast(r.error, 'err');
+  }));
   $('f-solicitud').addEventListener('submit', async ev => {
     ev.preventDefault(); if (!$('sol-act').value || !$('sol-motivo').value.trim()) return aviso('msg-sol', 'err', 'Elige una actividad y escribe el motivo');
     $('btn-sol').disabled = true;
