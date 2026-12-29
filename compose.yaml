@@ -20,4 +20,4 @@ services:
     working_dir: /work
     volumes:
       - .:/work:ro
-    command: ["bash", "practica9-12/scripts/correr-todo.sh"]
+    command: ["bash", "practicas/practica9-12/scripts/correr-todo.sh"]
