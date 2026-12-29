@@ -32,8 +32,8 @@ practicas/practica3/
 
 ## Enlace al issue de cada integrante (Ejercicio 8)
 
-- Alexis Cortés: [Integrar información de alertas sísmicas](https://github.com/alexcor7/BD-Practica2/issues/3)
-- Integrante 2: [Relacionar sismo principal con sus replicas para estudiar secuencias](https://github.com/alexcor7/BD-Practica2/issues/4)
+- Alexis Cortés: [Integrar información de alertas sísmicas](https://github.com/alexcor7/Base-de-datos/issues/3)
+- Integrante 2: [Relacionar sismo principal con sus replicas para estudiar secuencias](https://github.com/alexcor7/Base-de-datos/issues/4)
 
 ## Uso de inteligencia artificial generativa
 
