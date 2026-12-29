@@ -1,7 +1,7 @@
 
 # Practices 9–12 · Sports justification system (Bases de Datos, ISC/IIA)
 
-[![CI](https://github.com/alexcor7/BD-Practica2/actions/workflows/ci.yml/badge.svg)](https://github.com/alexcor7/BD-Practica2/actions/workflows/ci.yml)
+[![CI](https://github.com/alexcor7/Base-de-datos/actions/workflows/ci.yml/badge.svg)](https://github.com/alexcor7/Base-de-datos/actions/workflows/ci.yml)
 
 ## Run everything with ONE command (from the repository root)
 
@@ -33,8 +33,8 @@ All schema changes are numbered migrations (`practicas/practica9-12/migraciones/
 
 ## CI & Clean-clone verification
 
-- **CI failed PR:** https://github.com/alexcor7/BD-Practica2/pull/9
-- **CI passed PR:** https://github.com/alexcor7/BD-Practica2/pull/10
+- **CI failed PR:** https://github.com/alexcor7/Base-de-datos/pull/9
+- **CI passed PR:** https://github.com/alexcor7/Base-de-datos/pull/10
 
 ## Use of AI
 

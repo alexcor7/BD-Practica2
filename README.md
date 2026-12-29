@@ -1,7 +1,7 @@
 # Sistema Gestor Deportivo · ESCOM
 
-[![CI](https://github.com/alexcor7/BD-Practica2/actions/workflows/ci.yml/badge.svg)](https://github.com/alexcor7/BD-Practica2/actions/workflows/ci.yml)
-[![App tests](https://github.com/alexcor7/BD-Practica2/actions/workflows/app.yml/badge.svg)](https://github.com/alexcor7/BD-Practica2/actions/workflows/app.yml)
+[![CI](https://github.com/alexcor7/Base-de-datos/actions/workflows/ci.yml/badge.svg)](https://github.com/alexcor7/Base-de-datos/actions/workflows/ci.yml)
+[![App tests](https://github.com/alexcor7/Base-de-datos/actions/workflows/app.yml/badge.svg)](https://github.com/alexcor7/Base-de-datos/actions/workflows/app.yml)
 
 Aplicación web para las selecciones deportivas de la ESCOM: el estudiante solicita un justificante, el entrenador lo autoriza, el gestor lo valida y el sistema lo emite. También administra cuentas, deportes, selecciones, actividades y documentos médicos.
 
@@ -24,6 +24,7 @@ Nació en la materia de Bases de Datos. Este repositorio reúne la aplicación y
 
 | Práctica | Tema |
 |---|---|
+| [1](practicas/practica1/) | Git y GitHub, Docker con PostgreSQL, investigación, estado del arte y primer modelo entidad-relación |
 | [2](practicas/practica2/) | Modelo entidad-relación extendido, artículos, exposición y propuestas |
 | [3](practicas/practica3/) | Transformación al modelo relacional y esquema SQL |
 | [4](practicas/practica4/) | Dominios, carga de datos, roles y permisos |
