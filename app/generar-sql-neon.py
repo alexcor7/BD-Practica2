@@ -26,7 +26,7 @@ rd = lambda r: (raiz / r).read_text(encoding="utf-8")
 sorted_sql = lambda d: [rd(str(f.relative_to(raiz))) for f in sorted((raiz / d).glob("*.sql"))]
 
 # roles.sql usa variables y \gexec de psql; en el editor de Neon se reemplazan por SQL equivalente
-roles = rd("practica4/permisos/roles.sql").replace("\\set ON_ERROR_STOP on", "")
+roles = rd("practicas/practica4/permisos/roles.sql").replace("\\set ON_ERROR_STOP on", "")
 roles = re.sub(r"SELECT format\('CREATE ROLE.*?\\gexec",
  "DO $r$ DECLARE v record; BEGIN\n FOR v IN SELECT * FROM (VALUES ('app_deportes','%s','rol_app'),('consulta_deportes','%s','rol_consulta'),('admin_deportes','%s','rol_admin')) AS t(u,p,r) LOOP\n  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname=v.u) THEN EXECUTE format('CREATE ROLE %%I LOGIN PASSWORD %%L IN ROLE %%I', v.u, v.p, v.r); END IF;\n END LOOP;\nEND $r$;" % (app, cons, adm), roles, flags=re.S)
 roles = roles.replace(':"bd"', f'"{bd}"')
@@ -35,9 +35,9 @@ if re.search(r"^\\", roles, re.M) or ":'" in roles:
 
 cuentas = rd("app/db/05-personal-y-cuentas.sql").replace("__CLAVE_ADMIN__", clave_admin).replace("__CLAVE_PERSONAL__", clave_personal)
 
-partes = [rd("practica3/proyecto-propio/sql/esquema.sql"), rd("practica4/migraciones/001-dominios.sql"),
-          rd("practica4/migraciones/002-referencias.sql"), roles, rd("app/db/04-catalogos.sql"),
-          *sorted_sql("practica6-8/migraciones"), *sorted_sql("practica9-12/migraciones"), *sorted_sql("app/migraciones"), cuentas]
+partes = [rd("practicas/practica3/proyecto-propio/sql/esquema.sql"), rd("practicas/practica4/migraciones/001-dominios.sql"),
+          rd("practicas/practica4/migraciones/002-referencias.sql"), roles, rd("app/db/04-catalogos.sql"),
+          *sorted_sql("practicas/practica6-8/migraciones"), *sorted_sql("practicas/practica9-12/migraciones"), *sorted_sql("app/migraciones"), cuentas]
 for t in partes:
     if re.search(r"^\\[a-zA-Z]", t, re.M):
         sys.exit("Hay meta-comandos de psql (\\...) que el SQL Editor de Neon no entiende")

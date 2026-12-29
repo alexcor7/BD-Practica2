@@ -1,42 +1,55 @@
-
-# Practices 9–12 · Sports justification system (Bases de Datos, ISC/IIA)
+# Sistema Gestor Deportivo · ESCOM
 
 [![CI](https://github.com/alexcor7/BD-Practica2/actions/workflows/ci.yml/badge.svg)](https://github.com/alexcor7/BD-Practica2/actions/workflows/ci.yml)
+[![App tests](https://github.com/alexcor7/BD-Practica2/actions/workflows/app.yml/badge.svg)](https://github.com/alexcor7/BD-Practica2/actions/workflows/app.yml)
 
-## Run everything with ONE command (from the repository root)
+Aplicación web para las selecciones deportivas de la ESCOM: el estudiante solicita un justificante, el entrenador lo autoriza, el gestor lo valida y el sistema lo emite. También administra cuentas, deportes, selecciones, actividades y documentos médicos.
+
+Nació en la materia de Bases de Datos. Este repositorio reúne la aplicación y las prácticas con las que se construyó su base de datos.
+
+**Mantenido por:** Alexis Cortés Rios (`alexcor7`)
+
+## Estructura
+
+| Carpeta o archivo | Contenido |
+|---|---|
+| [`app/`](app/) | Aplicación: interfaz, API en PHP, migraciones 014 a 017, pruebas y [guía de despliegue](app/desplegar.md) |
+| [`practicas/`](practicas/) | Prácticas de la materia. La aplicación usa su esquema, sus permisos y sus migraciones 001 a 013 |
+| [`entorno/`](entorno/) | PostgreSQL local en Docker que se usó durante las prácticas |
+| `compose.yaml`, `.env.example` | Crean la base, muestran las consultas y corren las pruebas de las prácticas 9 a 12 |
+| `render.yaml` | Publicación en Render. Debe quedarse en la raíz |
+| `.github/workflows/` | Pruebas automáticas |
+
+## Prácticas
+
+| Práctica | Tema |
+|---|---|
+| [2](practicas/practica2/) | Modelo entidad-relación extendido, artículos, exposición y propuestas |
+| [3](practicas/practica3/) | Transformación al modelo relacional y esquema SQL |
+| [4](practicas/practica4/) | Dominios, carga de datos, roles y permisos |
+| [5](practicas/practica5/) | Integridad referencial y edición de valores |
+| [6 a 8](practicas/practica6-8/) | Álgebra relacional, consultas y normalización |
+| [9 a 12](practicas/practica9-12/) | Cálculo relacional, SQL avanzado, disparadores, procedimientos y permisos |
+
+Las carpetas `integrantes/` guardan el trabajo individual; los archivos `integrante-2` no son de Alexis.
+
+En cada práctica, *proyecto propio* es el sistema deportivo y *proyecto asignado* es el sistema de visualización de sismos.
+
+## Cómo ejecutarlo
+
+Aplicación, en http://localhost:8080:
+
+```bash
+cd app
+docker compose up --build
+```
+
+Base de datos, consultas y pruebas de las prácticas, desde la raíz:
 
 ```bash
 docker compose up --build --abort-on-container-exit --exit-code-from consultas
 ```
 
-It creates the database from scratch from the versioned scripts (schema, data, roles, migrations 003–013 with views, indexes, triggers and procedures), shows every query with its question and result, runs every test and **exits with an error if any test fails**. No prompts; the passwords are test values in `.env.example`.
+## Uso de inteligencia artificial
 
-Without Docker (PostgreSQL ≥ 16 running, `PGHOST/PGUSER/PGPASSWORD` set):
-
-```bash
-bash practica9-12/scripts/correr-todo.sh
-```
-
-## Where things are
-
-| **Part**                                    | **Files**                                                                                                                                                                                     |
-| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1 · Relational calculus                     | `practica9-12/calculo.md`, `practica9-12/calculo/`, `practica9-12/relax/grupo.txt`, `practica9-12/scripts/verificar-calculo.py`                                                               |
-| 2 · Views, rebuild, portability, batch edit | `practica9-12/migraciones/006-007`, `practica9-12/scripts/recrear-base.sh`, `practica9-12/portabilidad.md`, `practica9-12/pruebas/10-vistas.sh`, `practica9-12/pruebas/50-lote-archivado.sql` |
-| 3 · Queries and performance                 | `practica9-12/consultas.md`, `practica9-12/consultas/` (27 queries, `consultas/verifica/` alternative formulations), `practica9-12/rendimiento.md`, `practica9-12/rendimiento/`               |
-| 4 · Triggers, procedures, permissions       | `practica9-12/disparadores.md`, `practica9-12/procedimientos.md`, `practica9-12/permisos.md`, `practica9-12/migraciones/008-013`, `practica9-12/pruebas/`                                     |
-| 5 · Container and CI                        | `compose.yaml`, `practica9-12/scripts/correr-todo.sh`, `.github/workflows/ci.yml`                                                                                                             |
-| Individual work                             | `practica9-12/integrantes/`                                                                                                                                                                   |
-| Real outputs                                | `practica9-12/evidencias/`                                                                                                                                                                    |
-
-All schema changes are numbered migrations (`practica9-12/migraciones/006…013`) applied after the P6–8 ones (`003–005`). Every result shown in the `.md` files was returned by the database; nothing was typed by hand.
-
-## CI & Clean-clone verification
-
-- **CI failed PR:** https://github.com/alexcor7/BD-Practica2/pull/9
-- **CI passed PR:** https://github.com/alexcor7/BD-Practica2/pull/10
-
-## Use of AI
-
-Claude (Anthropic) and Gemini (Google) were used to help troubleshoot Docker, SQL syntax, and CI workflows during the construction of this practice.
-
+Se usaron Claude (Anthropic) y Gemini (Google) como apoyo con Docker, SQL y las pruebas automáticas.

@@ -23,12 +23,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Rebuild the database from the versioned scripts (schema, test data, roles, migrations)
-        run: bash practica9-12/scripts/recrear-base.sh
+        run: bash practicas/practica9-12/scripts/recrear-base.sh
       - name: Verify at least one query (and all the others) against the loaded test data
         run: |
           test "$(psql -X -At -c 'SELECT count(*) FROM estudiante')" -eq 320
-          bash practica9-12/scripts/mostrar-consultas.sh
+          bash practicas/practica9-12/scripts/mostrar-consultas.sh
       - name: Relational calculus expressions vs SQL
-        run: python3 practica9-12/scripts/verificar-calculo.py
+        run: python3 practicas/practica9-12/scripts/verificar-calculo.py
       - name: Tests (views, triggers, procedures, permissions, batch edit)
-        run: bash practica9-12/pruebas/correr.sh
+        run: bash practicas/practica9-12/pruebas/correr.sh
